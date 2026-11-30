@@ -274,3 +274,60 @@ path.newground { animation: ng 1.8s ease-out infinite; transform-box: fill-box; 
   .tb-read { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .callout .dot, path.flow, path.newground { animation: none; } }
+
+/* ---------- page nav (both pages) ---------- */
+.pagenav { display: flex; background: rgba(255,255,255,.06); border-radius: 999px; padding: 3px; margin-left: auto; margin-right: 10px; }
+.pagenav a { color: var(--text-2); font-size: 12.5px; font-weight: 500; padding: 5px 12px; border-radius: 999px; }
+.pagenav a:hover { color: #fff; text-decoration: none; }
+.pagenav a.on { background: #fff; color: #05060c; }
+
+/* ---------- global flows page ---------- */
+.flows-panel { display: block; }
+.linkbtn { margin-left: auto; background: none; border: 0; color: var(--ice); font-size: 11px; letter-spacing: 0; text-transform: none; cursor: pointer; font-weight: 500; }
+.clist { list-style: none; padding: 0; margin: 0 0 6px; display: grid; gap: 2px; }
+.clist button { width: 100%; display: flex; align-items: center; gap: 10px; background: none; border: 1px solid transparent; border-radius: 12px; padding: 7px 8px; cursor: pointer; text-align: left; }
+.clist button:hover { background: rgba(255,255,255,.05); }
+.clist button.on { border-color: rgba(255,255,255,.7); background: rgba(255,255,255,.06); }
+.clist button.off { opacity: .45; }
+.cname { font-weight: 600; font-size: 13px; }
+.cname small { display: block; font-weight: 400; color: var(--text-3); font-size: 11.5px; }
+.dcard { background: var(--glass-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 12px 0 4px; font-size: 13px; }
+.dcard > b { display: block; font-size: 15px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 4px; }
+.dcard p { margin: 0 0 8px; color: #d9deea; }
+.dcard h4 { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); margin: 12px 0 6px; }
+.rlist { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.rlist button { width: 100%; text-align: left; background: rgba(255,255,255,.03); border: 1px solid transparent; border-radius: 10px; padding: 6px 9px; cursor: pointer; }
+.rlist button:hover, .rlist button.on { border-color: rgba(255,255,255,.5); }
+.rlist b { display: block; font-size: 12.5px; font-weight: 600; }
+.rlist small { color: var(--text-2); font-size: 11.5px; }
+.llist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.llist li { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; }
+.llist .dot { width: 9px; height: 9px; border-radius: 50%; margin-top: 5px; flex: none; }
+.llist small { display: block; color: var(--text-2); font-size: 11.5px; margin-top: 2px; }
+.llist .conf, .dcard .conf { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.conf.high { color: #9fe3a8; } .conf.medium { color: #f0cf7a; } .conf.low { color: #f5a38a; }
+.pp .stat1 { font-size: 15px; font-weight: 700; letter-spacing: -.01em; margin: -2px 0 8px; color: #fff; }
+
+.toolbar.slim { right: auto; gap: 10px; padding: 6px 14px 6px 6px; }
+.tb-hint { font-size: 12px; color: var(--text-3); }
+.netpanel { position: absolute; z-index: 800; left: 16px; right: 16px; bottom: 16px; height: 278px; background: var(--glass); backdrop-filter: blur(14px);
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px 10px; box-shadow: 0 10px 30px rgba(0,0,0,.4); display: flex; flex-direction: column; }
+.netpanel header { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.netpanel header .kicker { font-size: 11px; margin: 0; }
+.netpanel header strong { display: block; font-size: 18px; font-weight: 800; letter-spacing: -.03em; }
+.net { position: relative; flex: 1; min-height: 0; }
+.net svg { display: block; overflow: visible; }
+.net .nd rect { fill: rgba(5,8,20,.85); stroke: rgba(255,255,255,.18); }
+.net .nd text { fill: #e8ecf5; font-size: 11.5px; font-weight: 600; font-family: var(--sans); }
+.net .nd-m rect { fill: rgba(255,255,255,.07); }
+.net .nd-c, .net .nd-a { cursor: pointer; }
+.net .nd-c:hover rect, .net .nd-a:hover rect { stroke: #fff; }
+.net .nd.dim { opacity: .35; }
+.net .colh { fill: var(--text-3); font-size: 10px; font-weight: 700; letter-spacing: .12em; font-family: var(--sans); }
+.net .lk { transition: opacity .2s; cursor: help; }
+.net .lk.hl { opacity: 1 !important; }
+.net .lk.fade { opacity: .06 !important; }
+.net-tip { transform: translate(-50%, -100%); max-width: 340px; white-space: normal; }
+.net-tip span { display: block; margin-top: 4px; color: #555; }
+.lbl.hub { font-size: 10.5px; }
+@media (max-width: 760px) { .flows-stage { height: 80vh; } .netpanel { height: 240px; } .tb-hint { display: none; } }

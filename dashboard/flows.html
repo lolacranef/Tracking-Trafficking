@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global flows · Sahel War Economies</title>
+<meta name="description" content="How gold, drugs, arms, fuel, cattle, timber, motorbikes and money move between the central Sahel and the world, and how each flow reaches JNIM, ISSP, the juntas and Russia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="flows-page">
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="app">
+  <aside class="side">
+    <header class="brand">
+      <div class="brand-row">
+        <span class="pill-label">Tracking Trafficking</span>
+        <nav class="pagenav" aria-label="Sections"><a href="index.html">Sahel map</a><a href="flows.html" class="on" aria-current="page">Global flows</a></nav>
+      </div>
+      <p class="kicker">From the Sahel to the world</p>
+      <h1>Global<br>Flows</h1>
+      <p class="lede">Gold, drugs, arms, fuel, cattle, timber, motorbikes and money: where they come from, where they go, and how each flow reaches the armed groups.</p>
+    </header>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="panel active flows-panel">
+      <h3>Filter by good <button class="linkbtn" id="showAll">Show all</button></h3>
+      <ul class="clist" id="clist"></ul>
+
+      <div id="detail" class="detail"></div>
+
+      <h3>Reading the map</h3>
+      <ul class="legend">
+        <li><span class="ico"><svg width="30" height="10"><line x1="1" y1="5" x2="29" y2="5" stroke="#fff" stroke-width="3.5"/></svg></span>Thicker line = larger flow or stronger evidence</li>
+        <li><span class="ico"><svg width="30" height="10"><line x1="1" y1="5" x2="29" y2="5" stroke="#fff" stroke-width="2" stroke-dasharray="3 4"/></svg></span>Animated dashes run in the direction goods move</li>
+        <li><span class="chip k-records">Records</span>Customs records (Sayari)</li>
+        <li><span class="chip k-reporting">Reporting</span>UN, NGO or press</li>
+        <li><span class="chip k-inferred">Inferred</span>A hypothesis to test</li>
+      </ul>
+      <p class="fine">Routes run through named hubs and show corridors, not roads. Legal trade (motorbikes, refined gold) is shown because it feeds or launders the war economy, not because the companies involved are accused of anything.</p>
+    </div>
+
+    <footer class="side-foot">Trade records Sayari · UNODC · Swissaid · EIA · GI-TOC · Conflict Armament Research · UN Monitoring Team. Imagery Esri.</footer>
+  </aside>
+
+  <main class="stage flows-stage">
+    <div id="map" aria-label="World map of trafficking flows"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="toolbar slim">
+      <div class="seg" id="tone"><button data-tone="midnight" class="on">Midnight</button><button data-tone="mono">Mono</button><button data-tone="natural">Natural</button></div>
+      <div class="seg" id="scope"><button data-scope="world" class="on">World</button><button data-scope="africa">Africa</button><button data-scope="sahel">Sahel</button></div>
+      <span class="tb-hint">Click a route or a good to trace it</span>
+    </div>
+
+    <section class="netpanel" aria-label="How flows connect to armed groups">
+      <header><div><span class="kicker">Connections</span><strong>How each flow reaches the groups</strong></div>
+        <span class="fine">Line weight = confidence · hover a line for the evidence</span></header>
+      <div class="net" id="net"></div>
+    </section>
+  </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="flows-data.js"></script>
+<script src="flows.js"></script>
+</body>
+</html>
