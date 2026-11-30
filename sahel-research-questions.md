@@ -119,7 +119,7 @@ The reporting reviewed here does not mention Mali. **A Mali-to-Uganda gold route
 
 ## Satellite imagery
 
-Free imagery from NASA's Global Imagery Browse Services (GIBS) is enough to check change at the scale of a corridor or a facility. Below are two before/after pairs from the **Harmonized Landsat–Sentinel-2 (HLS)** product at 30 m. The **[interactive viewer](https://lolacranef.github.io/Tracking-Trafficking/viewer/)** ([source](viewer/index.html)) shows the same layers on two side-by-side maps that move together, with a date picker for each and links out to Copernicus Browser (Sentinel-2 at 10 m), NASA Worldview and NASA FIRMS (fires).
+Free imagery from NASA's Global Imagery Browse Services (GIBS) is enough to check change at the scale of a corridor or a facility. Below are two before/after pairs from the **Harmonized Landsat–Sentinel-2 (HLS)** product at 30 m. The **[Sahel War Economies dashboard](https://lolacranef.github.io/Tracking-Trafficking/dashboard/)** ([source](dashboard/)) puts this imagery under a before/after swipe and overlays the research: zones of armed-group control and influence on a 0.25° grid, documented taxation points (gold, cattle, fuel), fuel-blockade and smuggling corridors, state and Africa Corps posts, and the gold export routes from Sayari. A timeline replays control changes since 2023, a ten-step guided tour walks through each finding, and every shape opens its sources, confidence level and type of evidence.
 
 **Why GIBS:** it is free, needs no account to view, has daily global coverage, and can be embedded as static images (below) or web-map tiles (the viewer). For finer detail, Copernicus Browser gives Sentinel-2 at 10 m with a free account; NASA FIRMS gives VIIRS fire detections at 375 m, the closest free proxy for burnings.
 
@@ -234,7 +234,7 @@ The output meets every rule in the Researcher prompt except one: it found too fe
 4. Load the ACLED and NASA FIRMS files into the Sahel dashboard and inspect one corridor (Dori–Sebba) before and after 2025.
 5. Line up three or four expert interviews, starting with authors at GI-TOC or Clingendael.
 6. Follow the Mali→Uganda gold lead: retrieve the source customs records in Sayari, compare Mali's declared gold exports to Uganda with Uganda's recorded imports in UN Comtrade (a direct test of RQ5), and ask the Bloomberg reporters whether Malian supply came up.
-7. In the [satellite viewer](https://lolacranef.github.io/Tracking-Trafficking/viewer/), step through 2025–2026 at Senou to date the start of refinery construction, and repeat the Dori–Sebba pair at 10 m in Copernicus Browser.
+7. In the [dashboard](https://lolacranef.github.io/Tracking-Trafficking/dashboard/), step through 2025–2026 at Senou to date the start of refinery construction, and repeat the Dori–Sebba pair at 10 m in Copernicus Browser.
 
 **Suggested updates to the CoLab tool**
 

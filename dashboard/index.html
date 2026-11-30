@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahel War Economies · Tracking Trafficking</title>
+<meta name="description" content="Satellite imagery, territorial control and taxation of commodities in the central Sahel, with sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Hatch patterns for contested zones, referenced by id from the map's SVG -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="patterns"></defs></svg>
+
+<div class="app">
+  <aside class="side" id="side">
+    <header class="brand">
+      <div class="brand-row">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <div class="eyebrow">Tracking Trafficking</div>
+          <h1>Sahel War Economies</h1>
+        </div>
+        <button class="icon-btn" id="helpBtn" title="How to read this map" aria-label="Help">?</button>
+      </div>
+      <p class="lede">Who holds the ground, where commodities are taxed, and what satellites can and cannot confirm. Mali, Burkina Faso, Niger and the coastal borderlands, as of November 2026.</p>
+    </header>
+
+    <div class="kpis" id="kpis"></div>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" class="tab active" data-tab="tour">Guided tour</button>
+      <button role="tab" class="tab" data-tab="layers">Layers &amp; legend</button>
+      <button role="tab" class="tab" data-tab="sources">Sources</button>
+    </nav>
+
+    <section class="panel active" id="panel-tour">
+      <div class="step-head">
+        <span class="step-count" id="stepCount"></span>
+        <div class="step-nav">
+          <button class="btn ghost" id="prevStep" aria-label="Previous step">← Back</button>
+          <button class="btn primary" id="nextStep">Next →</button>
+        </div>
+      </div>
+      <article class="step" id="stepBody"></article>
+      <ol class="step-dots" id="stepDots"></ol>
+    </section>
+
+    <section class="panel" id="panel-layers">
+      <h3>Overlays</h3>
+      <div class="toggles" id="toggles"></div>
+
+      <h3>Who holds the ground</h3>
+      <ul class="legend" id="legendActors"></ul>
+      <ul class="legend levels">
+        <li><span class="sw lvl-control"></span><b>Control</b> Governs, taxes, polices</li>
+        <li><span class="sw lvl-influence"></span><b>Influence</b> Moves freely, taxes or interdicts</li>
+        <li><span class="sw lvl-contested"></span><b>Contested</b> Stripes show both sides</li>
+      </ul>
+      <p class="fine">Zones are drawn on a 0.25° grid (about 27 km), never as site pins, so that miners and herders are not exposed.</p>
+
+      <h3>Taxation &amp; flows</h3>
+      <ul class="legend" id="legendMarks"></ul>
+
+      <h3>Evidence and confidence</h3>
+      <ul class="legend evidence">
+        <li><span class="chip k-satellite">Satellite</span>Visible in imagery</li>
+        <li><span class="chip k-records">Records</span>Customs or corporate records (Sayari)</li>
+        <li><span class="chip k-reporting">Reporting</span>UN, NGO or press with named sourcing</li>
+        <li><span class="chip k-inferred">Inferred</span>Our reading of the sources; treat as a hypothesis</li>
+      </ul>
+
+      <h3>Imagery</h3>
+      <label class="range-row">Brightness <input type="range" id="dim" min="40" max="110" value="85"></label>
+    </section>
+
+    <section class="panel" id="panel-sources">
+      <p class="fine">Every shape on the map cites at least one of these. Click a shape to see its own sources.</p>
+      <ol class="sources" id="sourceList"></ol>
+      <p class="fine">Research design, literature review and Red Team audit: <a href="../sahel-research-questions.md">sahel-research-questions.md</a>.</p>
+    </section>
+
+    <footer class="side-foot">
+      Imagery: NASA GIBS (HLS Sentinel-2/Landsat, VIIRS), Esri. Trade records: Sayari. Indicative, not authoritative; see the Red Team notes.
+    </footer>
+  </aside>
+
+  <main class="stage">
+    <div id="map" aria-label="Map"></div>
+
+    <!-- imagery toolbar -->
+    <div class="toolbar" id="toolbar">
+      <label class="tb-field">
+        <span>Imagery</span>
+        <select id="layer">
+          <option value="ESRI">High-res mosaic (Esri, undated)</option>
+          <option value="HLS_S30">Sentinel-2 · HLS 30 m (dated)</option>
+          <option value="HLS_L30">Landsat 8/9 · HLS 30 m (dated)</option>
+          <option value="VIIRS">VIIRS true colour · 375 m (daily)</option>
+          <option value="BM">Night lights · Black Marble</option>
+        </select>
+      </label>
+      <div class="tb-dates" id="tbDates">
+        <div class="date-pick"><span class="tag before">Before</span><button data-side="L" data-d="-1" aria-label="Day earlier">‹</button><input type="date" id="dateL"><button data-side="L" data-d="1" aria-label="Day later">›</button></div>
+        <div class="date-pick"><span class="tag after">After</span><button data-side="R" data-d="-1" aria-label="Day earlier">‹</button><input type="date" id="dateR"><button data-side="R" data-d="1" aria-label="Day later">›</button></div>
+      </div>
+      <div class="tb-links">
+        <span>Look closer</span>
+        <a id="lkCop" target="_blank" rel="noopener" title="Sentinel-2 at 10 m (free account)">Copernicus</a>
+        <a id="lkWv" target="_blank" rel="noopener">Worldview</a>
+        <a id="lkFirms" target="_blank" rel="noopener" title="Satellite fire detections">FIRMS fires</a>
+      </div>
+    </div>
+
+    <!-- swipe divider -->
+    <div class="swipe" id="swipe" role="slider" aria-label="Before / after divider" aria-valuemin="0" aria-valuemax="100" tabindex="0">
+      <div class="swipe-handle"><span>‹</span><span>›</span></div>
+    </div>
+
+    <!-- callout used by the tour to point at differences -->
+    <div class="callouts" id="callouts"></div>
+
+    <!-- time slider for overlays -->
+    <div class="timebar">
+      <div class="timebar-head">
+        <span class="eyebrow">Overlays as of</span>
+        <strong id="asOf"></strong>
+        <button class="btn ghost small" id="playBtn" aria-label="Play timeline">▶ Play</button>
+      </div>
+      <div class="timebar-track">
+        <input type="range" id="time" min="0" max="0" step="1" aria-label="Overlay date">
+        <div class="ticks" id="ticks"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- help modal -->
+<div class="modal" id="help" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <button class="icon-btn close" id="helpClose" aria-label="Close">×</button>
+    <h2 id="helpTitle">How to read this map</h2>
+    <ol class="howto">
+      <li><b>Follow the tour</b> on the left. Each step moves the map, sets the satellite dates and tells you what to look for.</li>
+      <li><b>Drag the divider</b> on the map. Left of it is the <span class="tag before">Before</span> date, right of it the <span class="tag after">After</span> date. Change either date in the toolbar; ‹ › step one day.</li>
+      <li><b>Blank imagery?</b> Sentinel-2 and Landsat are captured in strips every few days. Step ‹ › until the area fills in.</li>
+      <li><b>Move the timeline</b> at the bottom to see who held what on a given date. Shapes appear and disappear as control changes.</li>
+      <li><b>Click any shape</b> for what it is, how confident we are, what kind of evidence backs it, and the sources.</li>
+      <li><b>Look closer</b> opens the same place in Copernicus Browser (10 m), NASA Worldview or the FIRMS fire map.</li>
+    </ol>
+    <p class="fine">Control lines in the Sahel are fluid and contested, and the juntas restrict reporting. Treat the zones as an informed sketch of late 2026, not a front line. Items marked <span class="chip k-inferred">Inferred</span> are hypotheses to test.</p>
+    <button class="btn primary" id="helpGo">Start the tour</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="tour.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
