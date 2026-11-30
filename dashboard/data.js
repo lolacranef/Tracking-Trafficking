@@ -48,6 +48,8 @@ window.SAHEL = (() => {
     unMT: { t: 'UN Monitoring Team, 37th report S/2026/44', u: 'https://www.ecoi.net/en/document/2143431.html' },
     ransom: { t: 'Reuters via Al-Monitor, $50m ransom funded al-Qaeda’s Mali offensive (Aug 2026)', u: 'https://al-monitor.com/originals/2026/08/50-million-hostage-ransom-funded-al-qaedas-mali-offensive-un-says' },
     research: { t: 'Project document: sahel-research-questions.md', u: '../sahel-research-questions.md' },
+    ucdp: { t: 'UCDP Georeferenced Event Dataset 26.1 + Candidate Events (Jan–Oct 2026)', u: 'https://ucdp.uu.se/downloads/' },
+    commons: { t: 'Wikimedia Commons (freely licensed photographs; credits on each photo)', u: 'https://commons.wikimedia.org/' },
   };
 
   // Actors. Colours validated for colour-vision deficiency on the dark surface
@@ -198,11 +200,47 @@ window.SAHEL = (() => {
   ];
 
   const KPIS = [
-    { v: '61', l: 'gold shipments Mali → Uganda to a firm linked to a sanctioned refinery', s: 'sayariThaba' },
-    { v: '300+', l: 'fuel tankers destroyed by JNIM’s blockade, Sep 2025 – Jun 2026', s: 'escort' },
-    { v: '~$50m', l: 'ransom that, per the UN, partly reached al-Qaeda’s core', s: 'ransom' },
-    { v: '8 / 10', l: 'JNIM administrative regions (mantiqas) located in Mali', s: 'crisis' },
+    { v: '61', short: 'gold shipments Mali → Uganda', l: 'gold shipments Mali → Uganda to a firm linked to a sanctioned refinery', s: 'sayariThaba' },
+    { v: '300+', short: 'fuel tankers burned', l: 'fuel tankers destroyed by JNIM’s blockade, Sep 2025 – Jun 2026', s: 'escort' },
+    { v: '$50m', short: 'ransom, part to al-Qaeda core', l: 'ransom that, per the UN, partly reached al-Qaeda’s core', s: 'ransom' },
+    { v: '3,547', short: 'clashes mapped monthly', l: 'geolocated clashes & attacks mapped month by month, Jan 2023 – Oct 2026', s: 'ucdp' },
   ];
 
-  return { S, ACTORS, ZONES, LINES, POINTS, EVENTS, KPIS };
+  // Photographs: freely licensed (CC BY / CC BY-SA / public domain) from Wikimedia Commons,
+  // pinned only where the photographer recorded the place. They show places and livelihoods;
+  // nobody pictured is associated with any armed group.
+  const PHOTOS = [
+    { key: 'aid', at: [-4.194, 14.493], place: 'Mopti, central Mali', date: 'Dec 2010', title: 'Food aid unloaded at Mopti port',
+      cap: 'Mopti is the state-held hub of central Mali, the town JNIM’s countryside surrounds. Under the 2025–26 fuel blockade it got about five hours of electricity a day.',
+      by: 'DFID – UK Department for International Development', lic: 'CC BY 2.0', page: 'https://commons.wikimedia.org/wiki/File:Getting_UK_aid_to_those_who_need_it_most_(8511071806).jpg' },
+    { key: 'djenne', at: [-4.555, 13.906], place: 'Djenné, inner Niger delta', date: '2010', title: 'Market day in Djenné',
+      cap: 'Weekly markets in the inner delta are where JNIM’s zakat on livestock and crops meets the cash economy.',
+      by: 'Janneman', lic: 'CC BY 3.0', page: 'https://commons.wikimedia.org/wiki/File:Market_Djenn%C3%A9_-_panoramio.jpg' },
+    { key: 'sat', at: [-4.197, 14.487], place: 'Northern Mopti region, from orbit', date: 'Jan 2017', title: 'The inner Niger delta from a microsatellite',
+      cap: 'Seen from Hodoyoshi-1: the floodplain that sustains Katiba Macina’s heartland of herders, fishers and farmers.',
+      by: 'Axelspace Corporation', lic: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:Northern_Mopti,_Mali.jpg' },
+    { key: 'patrol', at: [-0.023, 16.313], place: 'Gao, northern Mali', date: 'Mar 2019', title: 'UN demining patrol outside Gao',
+      cap: 'A MINUSMA patrol before the UN mission left in 2023. Gao is now an army and Africa Corps hub, and where forces regrouped after leaving Kidal.',
+      by: 'MONUSCO Photos', lic: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:The_%E2%80%9Csearch_and_detect%E2%80%9D_Bangladeshi_team_is_backing_up_the_mission.jpg' },
+    { key: 'kidal', at: [1.41, 18.44], place: 'Kidal, Adrar des Ifoghas', date: 'Mar 2008', title: 'The road into Kidal',
+      cap: 'The town’s name in Tifinagh and Latin script. Kidal changed hands again in April 2026, when Africa Corps withdrew and the FLA took control.',
+      by: 'Alicroche', lic: 'CC BY-SA 2.0', page: 'https://commons.wikimedia.org/wiki/File:Kidal.jpg' },
+    { key: 'fada', at: [0.35, 12.06], place: 'Fada N’Gourma, eastern Burkina Faso', date: 'Oct 2007', title: 'Main market, Fada N’Gourma',
+      cap: 'The regional capital of the Est, now an island in JNIM-held countryside and the gateway to the parks and to Benin.',
+      by: 'Martin Wegmann Baliola', lic: 'CC BY-SA 3.0', page: 'https://commons.wikimedia.org/wiki/File:Fada_N_Gourma.JPG' },
+    { key: 'cattle', at: [-7.93, 12.6], place: 'Niamana livestock market, Bamako', date: 'Sep 2006', title: 'Mali’s largest livestock market',
+      cap: 'Zebu and N’Dama cattle for sale. Markets like this are where herds from the north and centre, including taxed or stolen animals, enter legal trade.',
+      by: 'ILRI', lic: 'CC BY 2.0', page: 'https://commons.wikimedia.org/wiki/File:Livestock_market_in_Mali.jpg' },
+    { key: 'gold', at: [-11.7, 13.89], place: 'Sadiola gold mine, Kayes region', date: 'n.d.', title: 'Industrial gold mining at Sadiola',
+      cap: 'Industrial mines like Sadiola produce most declared Malian gold. The artisanal sites JNIM taxes look nothing like this: hand-dug pits seen from space as scattered bare ground.',
+      by: 'Iamgold', lic: 'CC BY-SA 3.0', page: 'https://commons.wikimedia.org/wiki/File:Sadiola_mining.jpg' },
+    { key: 'fuel', at: null, place: 'Benin (exact place not recorded)', date: 'Nov 2017', title: 'Smuggled fuel crossing by pirogue',
+      cap: 'Nigerian fuel moving into Benin by boat. The same trade feeds the jerry-can route north through the W-Arly-Pendjari parks that supplies JNIM.',
+      by: 'Gbetongninougbo Joseph Hervé Ahissou', lic: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:Joseph_H_Ahissou_photo_gas_transportation.jpg' },
+    { key: 'fuel2', at: null, place: 'Benin (exact place not recorded)', date: 'Mar 2020', title: 'A roadside “kpayo” fuel seller',
+      cap: 'Smuggled fuel sold by the bottle at the roadside: the retail end of the trade the blockade turned into a weapon.',
+      by: 'Fabrice2020', lic: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:Un_vendeur_d%27essence_%22kpayo%22.jpg' },
+  ];
+
+  return { S, ACTORS, ZONES, LINES, POINTS, EVENTS, KPIS, PHOTOS };
 })();

@@ -1,26 +1,35 @@
 (() => {
 'use strict';
-const { S, ACTORS, ZONES, LINES, POINTS, EVENTS, KPIS } = window.SAHEL;
-const TOUR = window.TOUR;
+const { S, ACTORS, ZONES, LINES, POINTS, EVENTS, KPIS, PHOTOS } = window.SAHEL;
+const U = window.UCDP, TOUR = window.TOUR, BORDERS = window.BORDERS || [];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+// ---------------------------------------------------------------- months
+const MONTHS = [...U.months]; if (!MONTHS.includes('2026-11')) MONTHS.push('2026-11');
+const LAST_UCDP = U.months.length - 1;
+const fmtYM = (ym, short) => new Date(ym + '-15T00:00:00Z').toLocaleDateString('en-GB', { month: short ? 'short' : 'long', year: 'numeric', timeZone: 'UTC' });
+const dayOf = (ym) => `${ym}-28`;
+const active = (f, d) => (!f.since || f.since <= d) && (!f.until || d < f.until);
+
 // ---------------------------------------------------------------- state
 const state = {
-  layer: 'ESRI', L: '2024-11-11', R: '2026-11-01', swipe: false, ratio: 0.5,
-  ym: '2026-11', step: 0,
-  show: { zones: true, tax: true, fuel: true, trade: true, bases: true, gold: true, callouts: true, labels: true },
+  layer: 'ESRI', L: '2024-11-11', R: '2026-11-01', swipe: false, ratio: 0.5, tone: 'midnight',
+  mi: MONTHS.length - 1, step: 0,
+  show: { activity: true, zones: true, tax: true, fuel: true, trade: true, bases: true, gold: true, photos: true, callouts: true, labels: true },
 };
+const ym = () => MONTHS[state.mi];
 
 // ---------------------------------------------------------------- map + panes
 const map = L.map('map', { zoomControl: true, minZoom: 3, maxZoom: 15, worldCopyJump: true, zoomSnap: 0.25, attributionControl: true });
 map.attributionControl.setPrefix(false);
-map.setView([14.5, -3.5], 5); // initial frame; the tour re-frames immediately
+map.setView([14.5, -3.5], 5);
 function pane(name, z, cls) { const p = map.createPane(name); p.style.zIndex = z; if (cls) p.classList.add(cls); return p; }
 const paneL = pane('imgL', 210, 'img-pane');
 const paneR = pane('imgR', 220, 'img-pane');
-pane('zones', 405); pane('lines', 420);
-const pLabels = pane('ref', 430); pLabels.style.pointerEvents = 'none';
+pane('borders', 300).style.pointerEvents = 'none';
+pane('zones', 405); pane('lines', 420); pane('activity', 430);
+pane('ref', 440).style.pointerEvents = 'none';
 
 const GIBS = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/';
 const IMG = {
@@ -37,9 +46,21 @@ function tile(key, date, paneName) {
   return L.tileLayer(`${GIBS}${c.id}/default/${c.dated ? date : c.fixed}/${c.set}/{z}/{y}/{x}.${c.ext}`,
     { pane: paneName, maxNativeZoom: c.max, maxZoom: 15, attribution: c.attr });
 }
-const refLabels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
-  { pane: 'ref', maxZoom: 15, maxNativeZoom: 13, opacity: 0.85 });
+// Place names: our own labels (no third-party label tiles), styled to match the theme.
+const COUNTRIES = [['Mali', -2.2, 17.6], ['Burkina Faso', -1.7, 12.0], ['Niger', 6.5, 16.8], ['Mauritania', -10.6, 19.6], ['Senegal', -14.6, 14.6], ['Guinea', -10.9, 10.6],
+  ['Côte d’Ivoire', -5.6, 7.9], ['Ghana', -1.1, 7.6], ['Togo', 0.95, 8.4], ['Benin', 2.3, 9.4], ['Nigeria', 7.5, 10.2], ['Algeria', 1.5, 24.0]];
+const CAPITALS = [['Bamako', -8.0, 12.64], ['Ouagadougou', -1.53, 12.37], ['Niamey', 2.11, 13.51], ['Dakar', -17.44, 14.69], ['Abidjan', -4.01, 5.36], ['Accra', -0.19, 5.6]];
+const refLabels = L.layerGroup([
+  ...COUNTRIES.map(([n, x, y]) => L.marker([y, x], { pane: 'ref', interactive: false, icon: L.divIcon({ className: 'lbl country', html: `<span>${esc(n)}</span>`, iconSize: [0, 0] }) })),
+  ...CAPITALS.map(([n, x, y]) => L.marker([y, x], { pane: 'ref', interactive: false, icon: L.divIcon({ className: 'lbl capital', html: `<i></i>${esc(n)}`, iconSize: null, iconAnchor: [4, 4] }) })),
+]);
+const borders = L.layerGroup(BORDERS.map((ln) => L.polyline(ln.map(([x, y]) => [y, x]),
+  { pane: 'borders', color: '#e8eefc', weight: 1, opacity: 0.45, dashArray: '4 4', interactive: false })));
 let tL, tR;
+function applyTone() {
+  const c = map.getContainer(); c.classList.remove('tone-midnight', 'tone-natural', 'tone-mono'); c.classList.add('tone-' + state.tone);
+  document.querySelectorAll('#tone button').forEach((b) => b.classList.toggle('on', b.dataset.tone === state.tone));
+}
 function renderImagery() {
   if (tL) map.removeLayer(tL); if (tR) map.removeLayer(tR);
   tL = tile(state.layer, state.L, 'imgL').addTo(map);
@@ -47,119 +68,83 @@ function renderImagery() {
   $('layer').value = state.layer; $('dateL').value = state.L; $('dateR').value = state.R;
   const dated = IMG[state.layer].dated;
   $('tbDates').classList.toggle('off', !dated);
-  // An undated layer has nothing to compare, so the swipe is hidden.
-  const swipeOn = state.swipe && dated;
-  $('swipe').classList.toggle('hidden', !swipeOn);
-  paneL.style.display = swipeOn ? '' : 'none';
-  clip();
-  links();
+  const on = state.swipe && dated;
+  $('swipe').classList.toggle('hidden', !on);
+  paneL.style.display = on ? '' : 'none';
+  applyTone(); clip(); links();
 }
 function clip() {
-  const swipeOn = state.swipe && IMG[state.layer].dated;
-  if (!swipeOn) { paneR.style.clip = ''; return; }
-  const size = map.getSize();
-  const nw = map.containerPointToLayerPoint([0, 0]);
-  const se = map.containerPointToLayerPoint(size);
+  if (!(state.swipe && IMG[state.layer].dated)) { paneR.style.clip = ''; return; }
+  const size = map.getSize(), nw = map.containerPointToLayerPoint([0, 0]), se = map.containerPointToLayerPoint(size);
   const x = map.containerPointToLayerPoint([size.x * state.ratio, 0]).x;
   paneL.style.clip = `rect(${nw.y}px, ${x}px, ${se.y}px, ${nw.x}px)`;
   paneR.style.clip = `rect(${nw.y}px, ${se.x}px, ${se.y}px, ${x}px)`;
   $('swipe').style.left = (state.ratio * 100) + '%';
 }
 map.on('move zoom resize', clip);
-
-// swipe dragging
 (() => {
   const el = $('swipe'); let drag = false;
-  const set = (clientX) => { const r = $('map').getBoundingClientRect(); state.ratio = Math.min(0.98, Math.max(0.02, (clientX - r.left) / r.width)); clip(); };
+  const set = (cx) => { const r = $('map').getBoundingClientRect(); state.ratio = Math.min(.98, Math.max(.02, (cx - r.left) / r.width)); clip(); };
   el.addEventListener('pointerdown', (e) => { drag = true; el.setPointerCapture(e.pointerId); e.preventDefault(); });
   el.addEventListener('pointermove', (e) => { if (drag) set(e.clientX); });
   el.addEventListener('pointerup', () => { drag = false; });
-  el.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { state.ratio = Math.min(.98, Math.max(.02, state.ratio + (e.key === 'ArrowLeft' ? -.03 : .03))); clip(); }
-  });
+  el.addEventListener('keydown', (e) => { if (/Arrow(Left|Right)/.test(e.key)) { state.ratio = Math.min(.98, Math.max(.02, state.ratio + (e.key === 'ArrowLeft' ? -.03 : .03))); clip(); } });
 })();
 
-// ---------------------------------------------------------------- patterns for contested cells
-(() => {
-  const defs = $('patterns'); const keys = Object.keys(ACTORS); let html = '';
-  for (const a of keys) for (const b of keys) if (a !== b) {
-    html += `<pattern id="p-${a}-${b}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <rect width="4" height="8" fill="${ACTORS[a].color}"/><rect x="4" width="4" height="8" fill="${ACTORS[b].color}"/></pattern>`;
-  }
-  defs.innerHTML = html;
-})();
-
-// ---------------------------------------------------------------- time helpers
-const active = (f, d) => (!f.since || f.since <= d) && (!f.until || d < f.until);
-const dayOf = (ym) => `${ym}-28`;
-const MONTHS = []; for (let y = 2019; y <= 2026; y++) for (let m = 1; m <= 12; m++) { const ym = `${y}-${String(m).padStart(2, '0')}`; if (ym <= '2026-11') MONTHS.push(ym); }
-const fmtYM = (ym) => new Date(ym + '-15T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+// contested-zone stripes
+$('patterns').innerHTML = Object.keys(ACTORS).flatMap((a) => Object.keys(ACTORS).filter((b) => b !== a).map((b) =>
+  `<pattern id="p-${a}-${b}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.5" height="7" fill="${ACTORS[a].color}"/><rect x="3.5" width="3.5" height="7" fill="${ACTORS[b].color}"/></pattern>`)).join('');
 
 // ---------------------------------------------------------------- popups
+function srcList(keys) { return (keys || []).map((k) => `<li><a href="${S[k].u}" target="_blank" rel="noopener">${esc(S[k].t)}</a></li>`).join(''); }
 function popupHTML(f, extra) {
   const actors = (f.actors || (f.actor ? [f.actor] : [])).map((a) => `<span class="pp-actor"><i style="background:${ACTORS[a].color}"></i>${esc(ACTORS[a].name)}</span>`).join('');
   const when = [f.since && `since ${f.since}`, f.until && `until ${f.until}`].filter(Boolean).join(' · ');
-  const src = (f.src || []).map((k) => `<li><a href="${S[k].u}" target="_blank" rel="noopener">${esc(S[k].t)}</a></li>`).join('');
-  return `<div class="pp">${actors || '<span class="pp-actor">Trade & trafficking</span>'}
+  return `<div class="pp">${actors || '<span class="pp-actor">Trade &amp; trafficking</span>'}
     <h4>${esc(f.name)}</h4>
     <div class="meta">${extra ? `<span>${esc(extra)}</span>·` : ''}<span class="chip k-${f.kind}">${esc(f.kind)}</span>
-      <span>Confidence: <span class="conf ${f.conf}">${esc(f.conf)}</span></span>${when ? `<span>${esc(when)}</span>` : ''}</div>
-    <p>${esc(f.note)}</p><ul>${src}</ul></div>`;
+      <span>Confidence <span class="conf ${f.conf}">${esc(f.conf)}</span></span>${when ? `<span>${esc(when)}</span>` : ''}</div>
+    <p>${esc(f.note)}</p><ul>${srcList(f.src)}</ul></div>`;
 }
 
-// ---------------------------------------------------------------- zones as a coarse grid
-const CELL = 0.25, GAP = 0.018;
-const zoneGroup = L.layerGroup().addTo(map);
-const zoneLabels = L.layerGroup().addTo(map);
-function inPoly(x, y, poly) {
-  let inside = false;
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const [xi, yi] = poly[i], [xj, yj] = poly[j];
-    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
-  }
-  return inside;
-}
-function inZone(z, x, y) {
-  if (z.circle) { const [cx, cy, km] = z.circle; const dx = (x - cx) * 111 * Math.cos(cy * Math.PI / 180), dy = (y - cy) * 111; return Math.hypot(dx, dy) <= km; }
-  return inPoly(x, y, z.poly);
-}
+// ---------------------------------------------------------------- assessed control: soft fill + crisp outline
+const CELL = 0.25;
+const zoneGroup = L.layerGroup().addTo(map), zoneLabels = L.layerGroup().addTo(map);
+function inPoly(x, y, poly) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; }
+function inZone(z, x, y) { if (z.circle) { const [cx, cy, km] = z.circle; return Math.hypot((x - cx) * 111 * Math.cos(cy * Math.PI / 180), (y - cy) * 111) <= km; } return inPoly(x, y, z.poly); }
 function bbox(z) {
-  if (z.circle) { const [cx, cy, km] = z.circle; const d = km / 111 + CELL; return [cx - d / Math.cos(cy * Math.PI / 180), cy - d, cx + d / Math.cos(cy * Math.PI / 180), cy + d]; }
-  const xs = z.poly.map((p) => p[0]), ys = z.poly.map((p) => p[1]);
-  return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  if (z.circle) { const [cx, cy, km] = z.circle, d = km / 111 + CELL, k = Math.cos(cy * Math.PI / 180); return [cx - d / k, cy - d, cx + d / k, cy + d]; }
+  const xs = z.poly.map((p) => p[0]), ys = z.poly.map((p) => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
 }
-const LEVEL = { control: 0.58, influence: 0.22, contested: 0.7 };
-// Leaflet rewrites the fill attribute on every setStyle, so re-apply the stripes.
+const FILL = { control: 0.3, influence: 0.1, contested: 0.5 };
 const hatch = (r, z) => { if (z.level === 'contested' && r._path) r._path.setAttribute('fill', `url(#p-${z.actors[0]}-${z.actors[1]})`); };
 function renderZones() {
   zoneGroup.clearLayers(); zoneLabels.clearLayers();
   if (!state.show.zones) return;
-  const d = dayOf(state.ym);
-  const zs = ZONES.filter((z) => active(z, d));
-  const taken = new Set(); const cellsByZone = new Map();
-  for (const z of zs) {
-    const [w, s, e, n] = bbox(z); const cells = [];
+  const d = dayOf(ym()), taken = new Set();
+  for (const z of ZONES.filter((q) => active(q, d))) {
+    const [w, s, e, n] = bbox(z), cells = [], mine = new Set();
     for (let x = Math.floor(w / CELL) * CELL; x < e; x += CELL) for (let y = Math.floor(s / CELL) * CELL; y < n; y += CELL) {
-      const key = x.toFixed(2) + ',' + y.toFixed(2);
-      if (taken.has(key)) continue;
-      if (inZone(z, x + CELL / 2, y + CELL / 2)) { taken.add(key); cells.push([x, y]); }
+      const k = x.toFixed(2) + ',' + y.toFixed(2);
+      if (!taken.has(k) && inZone(z, x + CELL / 2, y + CELL / 2)) { taken.add(k); mine.add(k); cells.push([x, y]); }
     }
-    cellsByZone.set(z, cells);
-  }
-  for (const [z, cells] of cellsByZone) {
-    const c0 = ACTORS[z.actors[0]].color;
+    if (!cells.length) continue;
+    const col = ACTORS[z.actors[0]].color, fla = z.actors[0] === 'FLA';
     const g = L.featureGroup();
+    const fills = cells.map(([x, y]) => L.rectangle([[y, x], [y + CELL, x + CELL]], { pane: 'zones', stroke: false, fillColor: col, fillOpacity: FILL[z.level] }));
+    fills.forEach((r) => { r.on('add', () => hatch(r, z)); g.addLayer(r); });
+    // outline: cell edges not shared with another cell of the same zone
+    const segs = [], has = (x, y) => mine.has(x.toFixed(2) + ',' + y.toFixed(2));
     for (const [x, y] of cells) {
-      const r = L.rectangle([[y + GAP, x + GAP], [y + CELL - GAP, x + CELL - GAP]], {
-        pane: 'zones', stroke: z.actors[0] === 'FLA', color: '#fff', weight: 1, dashArray: '3 3', opacity: 0.6,
-        fillColor: c0, fillOpacity: LEVEL[z.level], className: 'zone-cell',
-      });
-      r.on('add', () => hatch(r, z));
-      g.addLayer(r);
+      if (!has(x, y - CELL)) segs.push([[y, x], [y, x + CELL]]);
+      if (!has(x, y + CELL)) segs.push([[y + CELL, x], [y + CELL, x + CELL]]);
+      if (!has(x - CELL, y)) segs.push([[y, x], [y + CELL, x]]);
+      if (!has(x + CELL, y)) segs.push([[y, x + CELL], [y + CELL, x + CELL]]);
     }
-    g.bindPopup(popupHTML(z, z.level[0].toUpperCase() + z.level.slice(1)), { maxWidth: 320 });
-    g.on('mouseover', () => g.eachLayer((l) => { l.setStyle({ fillOpacity: Math.min(0.85, LEVEL[z.level] + 0.2) }); hatch(l, z); }));
-    g.on('mouseout', () => g.eachLayer((l) => { l.setStyle({ fillOpacity: LEVEL[z.level] }); hatch(l, z); }));
+    g.addLayer(L.polyline(segs, { pane: 'zones', color: fla ? '#ffffff' : col, weight: z.level === 'influence' ? 1.2 : 1.8, opacity: z.level === 'influence' ? 0.7 : 0.95, dashArray: fla || z.level === 'influence' ? '4 3' : null, interactive: false }));
+    g.bindPopup(popupHTML(z, z.level[0].toUpperCase() + z.level.slice(1)), { maxWidth: 330 });
+    g.on('mouseover', () => fills.forEach((r) => { r.setStyle({ fillOpacity: Math.min(.7, FILL[z.level] + .18) }); hatch(r, z); }));
+    g.on('mouseout', () => fills.forEach((r) => { r.setStyle({ fillOpacity: FILL[z.level] }); hatch(r, z); }));
     zoneGroup.addLayer(g);
     if (cells.length > 12 && !z.circle) {
       const cx = cells.reduce((a, c) => a + c[0], 0) / cells.length + CELL / 2, cy = cells.reduce((a, c) => a + c[1], 0) / cells.length + CELL / 2;
@@ -168,90 +153,160 @@ function renderZones() {
   }
 }
 
+// ---------------------------------------------------------------- monthly activity (UCDP)
+const AKEY = U.actors; // ['JNIM','ISSP','STATE','FLA']
+const ACOL = { JNIM: ACTORS.JNIM.color, ISSP: ACTORS.ISSP.color, STATE: ACTORS.STATE.color, FLA: '#cfd4de' };
+const OFF = { JNIM: [-0.11, 0.11], ISSP: [0.11, 0.11], STATE: [-0.11, -0.11], FLA: [0.11, -0.11] };
+const byMonth = U.months.map(() => []); U.cells.forEach((c) => byMonth[c[1]].push(c));
+const actGroup = L.layerGroup().addTo(map);
+const rad = (n) => Math.min(20, 3 + 3.1 * Math.sqrt(n));
+function renderActivity() {
+  actGroup.clearLayers();
+  if (!state.show.activity || state.mi > LAST_UCDP) return;
+  for (const back of [2, 1, 0]) {
+    const i = state.mi - back; if (i < 0) continue;
+    for (const [a, , cx, cy, n, dth, ru, nw] of byMonth[i]) {
+      const k = AKEY[a], [ox, oy] = OFF[k], ll = [cy + oy, cx + ox], r = rad(n);
+      if (back) { actGroup.addLayer(L.circleMarker(ll, { pane: 'activity', radius: r, stroke: false, fillColor: ACOL[k], fillOpacity: back === 1 ? 0.3 : 0.13, interactive: false })); continue; }
+      if (nw) actGroup.addLayer(L.circleMarker(ll, { pane: 'activity', radius: r + 4.5, color: '#fff', weight: 1.6, fill: false, className: 'newground', interactive: false }));
+      const m = L.circleMarker(ll, { pane: 'activity', radius: r, color: '#070c1e', weight: 1.5, fillColor: ACOL[k], fillOpacity: 0.92 });
+      m.bindPopup(`<div class="pp"><span class="pp-actor"><i style="background:${ACOL[k]}"></i>${esc(ACTORS[k].name)}</span>
+        <h4>${esc(fmtYM(U.months[i]))}: ${n} recorded event${n > 1 ? 's' : ''}</h4>
+        <div class="stat"><div><b>${n}</b><span>events</span></div><div><b>${dth}</b><span>deaths (best est.)</span></div><div><b>${nw ? 'Yes' : 'No'}</b><span>new ground</span></div></div>
+        <div class="meta"><span class="chip k-records">records</span><span>0.5° cell centred ${cy.toFixed(2)}°N, ${Math.abs(cx).toFixed(2)}°${cx < 0 ? 'W' : 'E'}</span></div>
+        <p>${nw ? `No ${esc(k === 'STATE' ? 'state' : k)} activity was recorded in this cell in the previous 12 months.` : 'Activity here continues from earlier months.'}${ru ? ' Russian forces are recorded alongside the army in ' + ru + ' event(s).' : ''}</p>
+        <p class="fine">Activity is recorded violence (battles, remote violence, attacks on civilians), not control. Quiet areas can be firmly held.</p>
+        <ul>${srcList(['ucdp'])}</ul></div>`, { maxWidth: 330 });
+      actGroup.addLayer(m);
+      if (ru) actGroup.addLayer(L.circleMarker(ll, { pane: 'activity', radius: 2.2, stroke: false, fillColor: '#fff', fillOpacity: 1, interactive: false }));
+    }
+  }
+}
+
 // ---------------------------------------------------------------- lines
 const LINE_STYLE = {
-  'fuel-block':   { color: '#ff6b3d', weight: 3, dashArray: '8 6', group: 'fuel' },
-  'fuel-smuggle': { color: '#ff6b3d', weight: 2, dashArray: '2 6', group: 'fuel' },
-  cattle:         { color: '#7fd18b', weight: 2.5, dashArray: '1 6', lineCap: 'round', group: 'trade' },
-  timber:         { color: '#c39a6b', weight: 2.5, dashArray: '12 5', group: 'trade' },
-  convoy:         { color: '#ffffff', weight: 2.5, dashArray: '6 4', group: 'trade' },
-  'gold-export':  { color: '#e9b949', weight: 2.5, group: 'gold' },
+  'fuel-block':   { color: '#ff7a4d', weight: 2.6, dashArray: '10 6', group: 'fuel' },
+  'fuel-smuggle': { color: '#ff7a4d', weight: 2, dashArray: '2 8', lineCap: 'round', group: 'fuel', flow: true },
+  cattle:         { color: '#7fd18b', weight: 2.6, dashArray: '1 8', lineCap: 'round', group: 'trade', flow: true },
+  timber:         { color: '#c9a274', weight: 2.2, dashArray: '12 6', group: 'trade', flow: 'slow' },
+  convoy:         { color: '#ffffff', weight: 2.2, dashArray: '6 5', group: 'trade' },
+  'gold-export':  { color: '#f6e3a7', weight: 2.2, dashArray: '8 8', group: 'gold', flow: true },
 };
-function greatCircle([lon1, lat1], [lon2, lat2], n = 64) {
-  const r = Math.PI / 180, toV = (lo, la) => [Math.cos(la * r) * Math.cos(lo * r), Math.cos(la * r) * Math.sin(lo * r), Math.sin(la * r)];
-  const a = toV(lon1, lat1), b = toV(lon2, lat2); const om = Math.acos(Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]));
-  const out = [];
+function greatCircle([lon1, lat1], [lon2, lat2], n = 72) {
+  const r = Math.PI / 180, v = (lo, la) => [Math.cos(la * r) * Math.cos(lo * r), Math.cos(la * r) * Math.sin(lo * r), Math.sin(la * r)];
+  const a = v(lon1, lat1), b = v(lon2, lat2), om = Math.acos(Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])), out = [];
   for (let i = 0; i <= n; i++) {
-    const t = i / n, s1 = Math.sin((1 - t) * om) / Math.sin(om), s2 = Math.sin(t * om) / Math.sin(om);
-    const v = [s1 * a[0] + s2 * b[0], s1 * a[1] + s2 * b[1], s1 * a[2] + s2 * b[2]];
-    // bow the arc a little so flows read as flows, not borders
-    const lift = Math.sin(Math.PI * t) * 0.08;
-    const la = Math.atan2(v[2], Math.hypot(v[0], v[1])) / r + lift * 40, lo = Math.atan2(v[1], v[0]) / r;
-    out.push([la, lo]);
+    const t = i / n, s1 = Math.sin((1 - t) * om) / Math.sin(om), s2 = Math.sin(t * om) / Math.sin(om), p = [s1 * a[0] + s2 * b[0], s1 * a[1] + s2 * b[1], s1 * a[2] + s2 * b[2]];
+    out.push([Math.atan2(p[2], Math.hypot(p[0], p[1])) / r + Math.sin(Math.PI * t) * 3.2, Math.atan2(p[1], p[0]) / r]);
   }
   return out;
 }
 const lineGroups = { fuel: L.layerGroup().addTo(map), trade: L.layerGroup().addTo(map), gold: L.layerGroup().addTo(map) };
 function renderLines() {
   Object.values(lineGroups).forEach((g) => g.clearLayers());
-  const d = dayOf(state.ym);
+  const d = dayOf(ym());
   for (const f of LINES) {
-    const st = LINE_STYLE[f.type]; if (!state.show[st.group] || !active(f, d)) continue;
-    const latlngs = f.gc ? greatCircle(f.gc[0], f.gc[1]) : f.path.map(([x, y]) => [y, x]);
-    const halo = L.polyline(latlngs, { pane: 'lines', color: '#000', opacity: 0.45, weight: st.weight + 3, interactive: false });
-    const line = L.polyline(latlngs, { pane: 'lines', ...st, opacity: 0.95, interactive: false });
-    const hit = L.polyline(latlngs, { pane: 'lines', color: '#000', opacity: 0, weight: 16 });
-    hit.bindPopup(popupHTML(f), { maxWidth: 320 });
-    hit.bindTooltip(esc(f.name), { sticky: true, className: 'lbl hover', direction: 'top', opacity: 1 });
+    const st = LINE_STYLE[f.type]; if (!state.show[st.group]) continue;
+    const historic = f.until && d >= f.until;
+    if (!historic && !active(f, d)) continue;
+    const ll = f.gc ? greatCircle(f.gc[0], f.gc[1]) : f.path.map(([x, y]) => [y, x]);
+    const halo = L.polyline(ll, { pane: 'lines', color: st.color, opacity: historic ? 0.05 : 0.16, weight: st.weight + 7, interactive: false });
+    const line = L.polyline(ll, { pane: 'lines', ...st, opacity: historic ? 0.35 : 0.95, interactive: false, className: st.flow && !historic ? 'flow' + (st.flow === 'slow' ? ' slow' : '') : '' });
+    const hit = L.polyline(ll, { pane: 'lines', color: '#000', opacity: 0, weight: 16 });
+    hit.bindPopup(popupHTML(f, historic ? 'Historic route' : null), { maxWidth: 330 });
+    hit.bindTooltip(esc(f.name + (historic ? ' (historic)' : '')), { sticky: true, className: 'lbl hover', direction: 'top', opacity: 1 });
     hit.on('mouseover', () => line.setStyle({ weight: st.weight + 1.5 })).on('mouseout', () => line.setStyle({ weight: st.weight }));
     lineGroups[st.group].addLayer(halo).addLayer(line).addLayer(hit);
-    if (f.gc) lineGroups[st.group].addLayer(L.circleMarker(latlngs[latlngs.length - 1], { pane: 'lines', radius: 5, color: '#111', weight: 2, fillColor: st.color, fillOpacity: 1 }).bindPopup(popupHTML(f), { maxWidth: 320 }));
+    if (f.gc) lineGroups[st.group].addLayer(L.circleMarker(ll[ll.length - 1], { pane: 'lines', radius: 5, color: '#070c1e', weight: 2, fillColor: st.color, fillOpacity: historic ? .4 : 1 }).bindPopup(popupHTML(f), { maxWidth: 330 }));
   }
 }
 
-// ---------------------------------------------------------------- points
-const ICON = {
-  'tax-gold': (c) => `<svg width="22" height="22" viewBox="0 0 22 22"><path d="M5 15h12l-2.4-6H7.4z" fill="#e9b949" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.5 9 10 5h2l1.5 4" fill="none" stroke="#111" stroke-width="1.5"/></svg>`,
-  'tax-cattle': () => `<svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 6c2 2 3 2 5 2h6c2 0 3 0 5-2" fill="none" stroke="#7fd18b" stroke-width="2.4" stroke-linecap="round"/><path d="M7 8h8v5a4 4 0 0 1-8 0z" fill="#7fd18b" stroke="#111" stroke-width="1.5"/></svg>`,
-  'tax-fuel': () => `<svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 2c3 4 6 7 6 11a6 6 0 0 1-12 0c0-2 1-4 2-5 0 2 1 3 2 3 0-3 1-6 2-9z" fill="#ff6b3d" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>`,
-  market: () => `<svg width="22" height="22" viewBox="0 0 22 22"><rect x="3" y="7" width="16" height="11" rx="2" fill="#16181b" stroke="#7fd18b" stroke-width="2"/><path d="M3 9l2-5h12l2 5" fill="none" stroke="#7fd18b" stroke-width="2"/><circle cx="11" cy="13" r="2.2" fill="#7fd18b"/></svg>`,
-  timber: () => `<svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 2l6 9h-3l4 6H4l4-6H5z" fill="#c39a6b" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/><rect x="10" y="17" width="2" height="3" fill="#c39a6b"/></svg>`,
-  refinery: () => `<svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 19V10l5 3V10l5 3V5h4v14z" fill="#e9b949" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>`,
-  base: (c) => `<svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="${c}" stroke="#fff" stroke-width="2"/></svg>`,
-  town: (c) => `<svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="#fff" stroke="${c}" stroke-width="3"/><circle cx="9" cy="9" r="2" fill="${c}"/></svg>`,
-  'base-out': (c) => `<svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="rgba(0,0,0,.55)" stroke="${c}" stroke-width="2" stroke-dasharray="3 2"/><path d="M6.5 6.5l7 7M13.5 6.5l-7 7" stroke="#fff" stroke-width="2"/></svg>`,
-  event: (c) => `<svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 1l2.4 6.2L20 6l-4.3 5 4.3 5-6.6-1.2L11 21l-2.4-6.2L2 16l4.3-5L2 6l6.6 1.2z" fill="#fff" stroke="#111"/><circle cx="11" cy="11" r="3.2" fill="${c}"/></svg>`,
+// ---------------------------------------------------------------- badge icons
+const GLYPH = {
+  'tax-gold': (c) => `<path d="M7.5 17h11l-2.3-5.5H9.8z" fill="${c}"/><path d="M10.6 11.3l.9-2.6h3l.9 2.6" fill="none" stroke="${c}" stroke-width="1.4"/>`,
+  'tax-cattle': (c) => `<path d="M6.5 9c1.5 1.7 3 2.1 4.5 2.1h4c1.5 0 3-.4 4.5-2.1" stroke="${c}" fill="none" stroke-width="1.6" stroke-linecap="round"/><path d="M9.6 11h6.8v3.6a3.4 3.4 0 0 1-6.8 0z" fill="${c}"/>`,
+  'tax-fuel': (c) => `<path d="M13 6.2c2.3 3 4 5.1 4 7.5a4 4 0 0 1-8 0c0-2.4 1.7-4.5 4-7.5z" fill="${c}"/>`,
+  market: (c) => `<path d="M8 12.5h10V18H8z" fill="none" stroke="${c}" stroke-width="1.5"/><path d="M7 12.5l1.6-4h8.8l1.6 4" fill="none" stroke="${c}" stroke-width="1.5" stroke-linejoin="round"/>`,
+  timber: (c) => `<path d="M13 6.2l4.3 5.6h-2.4l2.9 4.4H8.2l2.9-4.4H8.7z" fill="${c}"/><rect x="12.2" y="16.2" width="1.6" height="2.6" fill="${c}"/>`,
+  refinery: (c) => `<path d="M7 18.5v-5.8l3.8 2.3v-2.3l3.8 2.3V8h3.4v10.5z" fill="${c}"/>`,
+  base: (c) => `<path d="M13 6.3l5.2 1.9v4.2c0 3-2.2 5.3-5.2 6.2-3-.9-5.2-3.2-5.2-6.2V8.2z" fill="${c}"/>`,
+  'base-out': (c) => `<path d="M13 6.3l5.2 1.9v4.2c0 3-2.2 5.3-5.2 6.2-3-.9-5.2-3.2-5.2-6.2V8.2z" fill="none" stroke="${c}" stroke-width="1.4"/><path d="M8.5 17.5l9-9" stroke="#fff" stroke-width="1.6"/>`,
+  town: (c) => `<circle cx="13" cy="13" r="4.6" fill="none" stroke="${c}" stroke-width="1.7"/><circle cx="13" cy="13" r="1.7" fill="${c}"/>`,
+  event: (c) => `<path d="M13 6l1.6 4.2 4.4-.8-2.9 3.6 2.9 3.6-4.4-.8L13 20l-1.6-4.2-4.4.8 2.9-3.6L7 9.4l4.4.8z" fill="${c}"/>`,
 };
+const RING = { 'tax-gold': '#f6d77a', 'tax-cattle': '#7fd18b', 'tax-fuel': '#ff7a4d', market: '#7fd18b', timber: '#c9a274', refinery: '#f6d77a' };
+function badge(type, c, size = 26) {
+  const ring = RING[type] || c;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.5" fill="rgba(5,8,20,.88)" stroke="${ring}" stroke-width="1.6"/>${GLYPH[type](ring)}</svg>`;
+}
 const PT_GROUP = { 'tax-gold': 'tax', 'tax-cattle': 'tax', 'tax-fuel': 'tax', market: 'trade', timber: 'trade', refinery: 'bases', base: 'bases', town: 'bases', 'base-out': 'bases', event: 'bases' };
-const RING = { 'tax-gold': '#e9b949', 'tax-cattle': '#7fd18b', 'tax-fuel': '#ff6b3d', market: '#7fd18b', timber: '#c39a6b', refinery: '#e9b949' };
 const ptGroup = L.layerGroup().addTo(map);
 function renderPoints() {
-  ptGroup.clearLayers(); const d = dayOf(state.ym);
+  ptGroup.clearLayers(); const d = dayOf(ym());
   for (const f of POINTS) {
     if (!state.show[PT_GROUP[f.type]] || !active(f, d)) continue;
-    const c = f.actor ? ACTORS[f.actor].color : '#e9b949';
-    const latlng = [f.at[1], f.at[0]];
-    if (f.r) ptGroup.addLayer(L.circle(latlng, { radius: f.r * 1000, pane: 'lines', color: RING[f.type] || c, weight: 1.5, dashArray: '4 4', fillColor: RING[f.type] || c, fillOpacity: 0.08 }).bindPopup(popupHTML(f), { maxWidth: 320 }));
+    const c = f.actor ? ACTORS[f.actor].color : '#f6d77a', ll = [f.at[1], f.at[0]], ring = RING[f.type] || c;
+    if (f.r) ptGroup.addLayer(L.circle(ll, { radius: f.r * 1000, pane: 'lines', color: ring, weight: 1.2, dashArray: '3 5', fillColor: ring, fillOpacity: 0.06 }).bindPopup(popupHTML(f), { maxWidth: 330 }));
     if (f.ring) continue;
-    const m = L.marker(latlng, { icon: L.divIcon({ className: 'mk', html: ICON[f.type](c), iconSize: [22, 22], iconAnchor: [11, 11] }), riseOnHover: true, keyboard: true, title: f.name });
-    m.bindPopup(popupHTML(f), { maxWidth: 320 });
-    const perm = f.type === 'base' || f.type === 'base-out' || f.type === 'town';
-    m.bindTooltip(esc(f.name), { direction: 'right', offset: [10, 0], className: perm ? 'lbl pt' : 'lbl hover', opacity: 1, permanent: perm });
+    const small = ['base', 'town', 'base-out'].includes(f.type), sz = small ? 22 : 26;
+    const m = L.marker(ll, { icon: L.divIcon({ className: 'mk', html: badge(f.type, c, sz), iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] }), riseOnHover: true, title: f.name });
+    m.bindPopup(popupHTML(f), { maxWidth: 330 });
+    m.bindTooltip(esc(f.name), { direction: 'right', offset: [12, 0], className: small ? 'lbl pt' : 'lbl hover', opacity: 1, permanent: small });
     ptGroup.addLayer(m);
   }
-  labelZoom();
+  declutter();
 }
-// Zoom-dependent declutter: labels appear as you zoom in; the control grid fades
-// so it never hides the imagery you are inspecting; gold arcs only make sense zoomed out.
-function labelZoom() {
+
+// ---------------------------------------------------------------- photos
+const photoGroup = L.layerGroup().addTo(map);
+const photoMarkers = {};
+function photoPopup(p) {
+  return `<div class="pp"><span class="pp-actor">Photograph · ${esc(p.date)}</span><h4>${esc(p.title)}</h4>
+    <img src="photos/${p.key}.jpg" alt="${esc(p.title)}" data-lb="${p.key}">
+    <p>${esc(p.cap)}</p><p class="fine">${esc(p.place)} · Photo: ${esc(p.by)} · <a href="${p.page}" target="_blank" rel="noopener">${esc(p.lic)}, Wikimedia Commons</a></p></div>`;
+}
+function renderPhotos() {
+  photoGroup.clearLayers();
+  if (!state.show.photos) return;
+  for (const p of PHOTOS) {
+    if (!p.at) continue;
+    const m = L.marker([p.at[1], p.at[0]], { icon: L.divIcon({ className: '', html: `<div class="ph"><img src="photos/${p.key}.jpg" alt=""></div>`, iconSize: [36, 36], iconAnchor: [18, 18] }), title: p.title, zIndexOffset: 500 });
+    m.bindPopup(photoPopup(p), { maxWidth: 330 });
+    photoMarkers[p.key] = m; photoGroup.addLayer(m);
+  }
+}
+function openLightbox(key) {
+  const p = PHOTOS.find((x) => x.key === key); if (!p) return;
+  $('lbImg').src = `photos/${p.key}.jpg`; $('lbImg').alt = p.title;
+  $('lbCap').innerHTML = `<b>${esc(p.title)}</b>${esc(p.cap)}<br><span class="fine">${esc(p.place)} · ${esc(p.date)} · Photo: ${esc(p.by)} · <a href="${p.page}" target="_blank" rel="noopener">${esc(p.lic)}</a></span>`;
+  $('lightbox').hidden = false;
+}
+document.addEventListener('click', (e) => { const im = e.target.closest('[data-lb]'); if (im) openLightbox(im.dataset.lb); });
+$('lbClose').addEventListener('click', () => { $('lightbox').hidden = true; });
+$('lightbox').addEventListener('click', (e) => { if (e.target.id === 'lightbox') $('lightbox').hidden = true; });
+$('gallery').innerHTML = PHOTOS.map((p) => `<button data-photo="${p.key}"><img src="photos/${p.key}.jpg" alt="${esc(p.title)}" loading="lazy"><span>${esc(p.title)}<small>${esc(p.place)}</small></span></button>`).join('');
+$('gallery').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-photo]'); if (!b) return;
+  const p = PHOTOS.find((x) => x.key === b.dataset.photo);
+  if (p.at && photoMarkers[p.key]) { map.flyTo([p.at[1], p.at[0]], Math.max(map.getZoom(), 7), { duration: 0.9 }); setTimeout(() => photoMarkers[p.key].openPopup(), 950); }
+  else openLightbox(p.key);
+});
+
+// ---------------------------------------------------------------- declutter by zoom
+function declutter() {
   const z = map.getZoom();
   document.querySelectorAll('.leaflet-tooltip.pt').forEach((t) => { t.style.display = z >= 6.25 ? '' : 'none'; });
   document.querySelectorAll('.zl').forEach((t) => { t.style.display = z >= 5.75 && z <= 8 ? '' : 'none'; });
+  map.getPane('zones').style.opacity = z < 7 ? 1 : z < 9 ? 0.45 : 0.12;
+  map.getPane('activity').style.opacity = z < 9 ? 1 : 0.35;
   map.getPane('lines').style.opacity = z < 10 ? 1 : 0.35;
-  map.getPane('zones').style.opacity = z < 7 ? 1 : z < 9 ? 0.4 : 0.12;
   if (state.show.gold) (z <= 4.75 ? map.addLayer(lineGroups.gold) : map.removeLayer(lineGroups.gold));
+  if (state.show.photos) (z >= 4.75 ? map.addLayer(photoGroup) : map.removeLayer(photoGroup));
+  document.querySelectorAll('.lbl.country').forEach((t) => { t.style.display = z >= 3.75 && z <= 8 ? '' : 'none'; });
+  document.querySelectorAll('.lbl.capital').forEach((t) => { t.style.display = z >= 4.5 ? '' : 'none'; });
+  map.getPane('markerPane').style.display = z >= 4.5 ? '' : 'none';
 }
-map.on('zoomend', labelZoom);
+map.on('zoomend', declutter);
 
 // ---------------------------------------------------------------- callouts
 let callouts = [];
@@ -269,8 +324,8 @@ function placeCallouts() {
   const size = map.getSize();
   document.querySelectorAll('.callout').forEach((el) => {
     const p = map.latLngToContainerPoint(el._ll);
-    const inView = p.x > 40 && p.x < size.x - 40 && p.y > 120 && p.y < size.y - 90;
-    el.style.display = inView ? '' : 'none'; el.style.left = p.x + 'px'; el.style.top = (p.y + 6) + 'px';
+    el.style.display = p.x > 40 && p.x < size.x - 40 && p.y > 130 && p.y < size.y - 150 ? '' : 'none';
+    el.style.left = p.x + 'px'; el.style.top = (p.y + 5) + 'px';
   });
 }
 map.on('move zoom resize', placeCallouts);
@@ -284,120 +339,165 @@ function links() {
 }
 map.on('moveend', links);
 
-// ---------------------------------------------------------------- timeline
-const time = $('time');
-time.max = MONTHS.length - 1;
-function setYM(ym, fromSlider) {
-  state.ym = ym; if (!fromSlider) time.value = MONTHS.indexOf(ym);
-  $('asOf').textContent = fmtYM(ym);
-  document.querySelectorAll('.ticks button').forEach((b) => b.classList.toggle('past', b.dataset.ym <= ym));
-  renderZones(); renderLines(); renderPoints();
-}
-time.addEventListener('input', () => setYM(MONTHS[+time.value], true));
-(() => {
-  const ticks = $('ticks'); const n = MONTHS.length - 1;
-  for (let y = 2019; y <= 2026; y++) { const s = document.createElement('span'); s.className = 'yr'; s.style.left = (MONTHS.indexOf(`${y}-01`) / n * 100) + '%'; s.textContent = y; ticks.appendChild(s); }
-  for (const [date, label] of EVENTS) {
-    const ym = date.slice(0, 7); const b = document.createElement('button');
-    b.dataset.ym = ym; b.style.left = (MONTHS.indexOf(ym) / n * 100) + '%'; b.innerHTML = '<i></i>'; b.setAttribute('aria-label', `${label} (${date})`);
-    b.addEventListener('mouseenter', () => { const t = document.createElement('div'); t.className = 'tick-tip'; t.textContent = `${date}: ${label}`; t.style.left = b.style.left; ticks.parentNode.appendChild(t); b._t = t; });
-    b.addEventListener('mouseleave', () => b._t && b._t.remove());
-    b.addEventListener('click', () => setYM(ym));
-    ticks.appendChild(b);
+// ---------------------------------------------------------------- month chart (also the scrubber)
+const evByMonth = {}; EVENTS.forEach(([d, l]) => { (evByMonth[d.slice(0, 7)] = evByMonth[d.slice(0, 7)] || []).push(l); });
+const SERIES = ['JNIM', 'STATE', 'ISSP', 'FLA'];
+let chartGeom = null;
+function drawChart() {
+  const box = $('chart'), w = box.clientWidth, h = box.clientHeight, padL = 6, padR = 6, top = 10, plotH = 52, base = top + plotH;
+  const n = MONTHS.length, x = (i) => padL + i * (w - padL - padR) / (n - 1);
+  const max = Math.max(...SERIES.flatMap((k) => U.totals[k]));
+  const y = (v) => base - (v / max) * plotH;
+  let s = `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">`;
+  [0.5, 1].forEach((f) => { s += `<line class="grid" x1="${padL}" x2="${w - padR}" y1="${base - f * plotH}" y2="${base - f * plotH}"/>`; });
+  s += `<text class="axis" x="${padL + 2}" y="${base - plotH - 2}">${max} events / month</text>`;
+  const cw = (w - padL - padR) / (n - 1);
+  s += `<rect class="sel" x="${x(state.mi) - cw / 2}" y="${top - 4}" width="${cw}" height="${plotH + 8}" rx="3"/>`;
+  for (const k of SERIES) {
+    const pts = U.totals[k].map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+    s += `<polyline points="${pts}" fill="none" stroke="${ACOL[k]}" stroke-width="${k === 'FLA' ? 1.5 : 2}" stroke-linejoin="round" ${k === 'FLA' ? 'stroke-dasharray="3 3"' : ''} opacity="${state.show.activity ? 1 : .5}"/>`;
   }
+  if (state.mi > LAST_UCDP) s += `<text class="axis" x="${x(state.mi) - 6}" y="${base - 6}" text-anchor="end">No UCDP data yet</text>`;
+  s += `<line class="selline" x1="${x(state.mi)}" x2="${x(state.mi)}" y1="${top - 4}" y2="${base + 4}"/>`;
+  MONTHS.forEach((m, i) => {
+    if (evByMonth[m]) s += `<path class="flag" d="M${x(i)} ${top - 8} l3.5 3.5 -3.5 3.5 -3.5 -3.5z"/>`;
+    const mo = +m.slice(5);
+    s += `<line class="grid" x1="${x(i)}" x2="${x(i)}" y1="${base + 2}" y2="${base + (mo === 1 ? 10 : 5)}"/>`;
+    if (cw > 14) s += `<text class="axis" x="${x(i)}" y="${base + 17}" text-anchor="middle" ${i === state.mi ? 'style="fill:#fff;font-weight:700"' : ''}>${'JFMAMJJASOND'[mo - 1]}</text>`;
+    if (mo === 1 || i === 0) s += `<text class="yr" x="${x(i) - cw / 2 + 1}" y="${base + 29}">${m.slice(0, 4)}</text>`;
+  });
+  s += `<line class="hover" id="hoverLine" x1="-10" x2="-10" y1="${top - 4}" y2="${base + 4}"/></svg>`;
+  box.innerHTML = s; chartGeom = { x, n, padL, padR, w };
+}
+function monthAt(clientX) { const r = $('chart').getBoundingClientRect(), g = chartGeom; return Math.max(0, Math.min(g.n - 1, Math.round((clientX - r.left - g.padL) / ((g.w - g.padL - g.padR) / (g.n - 1))))); }
+(() => {
+  const box = $('chart'); let tip = null;
+  box.addEventListener('mousemove', (e) => {
+    const i = monthAt(e.clientX), m = MONTHS[i], hl = $('hoverLine');
+    if (hl) { hl.setAttribute('x1', chartGeom.x(i)); hl.setAttribute('x2', chartGeom.x(i)); }
+    if (!tip) { tip = document.createElement('div'); tip.className = 'chart-tip'; box.appendChild(tip); }
+    const vals = i <= LAST_UCDP ? SERIES.map((k) => `<span><i style="background:${ACOL[k]}"></i>${k === 'STATE' ? 'State' : k} ${U.totals[k][i]}</span>`).join(' &nbsp;') : 'No UCDP data yet';
+    tip.innerHTML = `<b>${fmtYM(m)}</b>${vals}${evByMonth[m] ? `<em>◆ ${esc(evByMonth[m].join(' · '))}</em>` : ''}`;
+    tip.style.left = Math.max(120, Math.min(chartGeom.w - 120, chartGeom.x(i))) + 'px';
+  });
+  box.addEventListener('mouseleave', () => { if (tip) { tip.remove(); tip = null; } const hl = $('hoverLine'); if (hl) { hl.setAttribute('x1', -10); hl.setAttribute('x2', -10); } });
+  box.addEventListener('click', (e) => setMonth(monthAt(e.clientX)));
+  box.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { setMonth(state.mi - 1); e.preventDefault(); } if (e.key === 'ArrowRight') { setMonth(state.mi + 1); e.preventDefault(); } });
+  window.addEventListener('resize', () => drawChart());
 })();
+function readout() {
+  const i = state.mi;
+  $('tbRead').innerHTML = i > LAST_UCDP ? '<span>UCDP monthly data runs to Oct 2026</span>' :
+    SERIES.map((k) => `<span><i style="background:${ACOL[k]}"></i>${esc(ACTORS[k].name.split(' (')[0])} <b>${U.totals[k][i]}</b></span>`).join('') +
+    `<span>New ground <b>${byMonth[i].filter((c) => c[7]).length}</b></span>`;
+}
+function setMonth(i) {
+  state.mi = Math.max(0, Math.min(MONTHS.length - 1, typeof i === 'string' ? MONTHS.indexOf(i) : i));
+  $('asOf').textContent = fmtYM(ym());
+  $('mPrev').disabled = state.mi === 0; $('mNext').disabled = state.mi === MONTHS.length - 1;
+  document.querySelectorAll('[data-time]').forEach((b) => b.classList.toggle('on', b.dataset.time === ym()));
+  renderZones(); renderLines(); renderPoints(); renderActivity(); drawChart(); readout();
+}
+$('mPrev').addEventListener('click', () => setMonth(state.mi - 1));
+$('mNext').addEventListener('click', () => setMonth(state.mi + 1));
 let playing = null;
-$('playBtn').addEventListener('click', () => {
-  if (playing) { clearInterval(playing); playing = null; $('playBtn').textContent = '▶ Play'; return; }
-  let i = MONTHS.indexOf('2023-01'); $('playBtn').textContent = '❚❚ Pause';
-  playing = setInterval(() => { setYM(MONTHS[i]); if (++i >= MONTHS.length) { clearInterval(playing); playing = null; $('playBtn').textContent = '▶ Play'; } }, 260);
-});
+function stopPlay() { clearInterval(playing); playing = null; $('playBtn').textContent = 'Play'; }
+function play() {
+  if (playing) return stopPlay();
+  if (state.mi >= LAST_UCDP) setMonth(0);
+  $('playBtn').textContent = 'Pause';
+  playing = setInterval(() => { if (state.mi >= LAST_UCDP) return stopPlay(); setMonth(state.mi + 1); }, 650);
+}
+$('playBtn').addEventListener('click', play);
 
 // ---------------------------------------------------------------- toolbar
 $('layer').addEventListener('change', (e) => { state.layer = e.target.value; renderImagery(); });
 $('dateL').addEventListener('change', (e) => { state.L = e.target.value; renderImagery(); });
 $('dateR').addEventListener('change', (e) => { state.R = e.target.value; renderImagery(); });
 document.querySelectorAll('.date-pick button').forEach((b) => b.addEventListener('click', () => {
-  const k = b.dataset.side; const t = new Date(state[k] + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + (+b.dataset.d));
+  const k = b.dataset.side, t = new Date(state[k] + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + (+b.dataset.d));
   state[k] = t.toISOString().slice(0, 10); renderImagery();
 }));
-$('dim').addEventListener('input', (e) => document.documentElement.style.setProperty('--img-b', e.target.value / 100));
+$('tone').addEventListener('click', (e) => { const b = e.target.closest('[data-tone]'); if (b) { state.tone = b.dataset.tone; applyTone(); } });
 
-// ---------------------------------------------------------------- sidebar: kpis, toggles, legend, sources
-$('kpis').innerHTML = KPIS.map((k) => `<div class="kpi"><b>${esc(k.v)}</b><span>${esc(k.l)}</span><a href="${S[k.s].u}" target="_blank" rel="noopener">Source ↗</a></div>`).join('');
+// ---------------------------------------------------------------- sidebar
+$('kpis').innerHTML = KPIS.map((k) => `<a class="kpi" href="${S[k.s].u}" target="_blank" rel="noopener" title="${esc(k.l)} (source)"><b>${esc(k.v)}</b><span>${esc(k.s_ || k.short)}</span></a>`).join('');
 const TOGGLES = [
-  ['zones', 'Control & influence zones', 'grid'], ['tax', 'Where taxation happens', 'gold · cattle · fuel'],
-  ['fuel', 'Fuel blockade & smuggling', 'corridors'], ['trade', 'Cattle, timber & convoy routes', 'corridors'],
-  ['bases', 'Bases, towns & events', 'state · Russia'], ['gold', 'Gold export routes', 'customs records'],
-  ['callouts', 'Tour callouts', ''], ['labels', 'Borders & place names', 'Esri'],
+  ['activity', 'Monthly activity', 'UCDP events'], ['zones', 'Assessed control', 'Nov 2026 sketch'], ['tax', 'Where taxation happens', 'gold · cattle · fuel'],
+  ['fuel', 'Fuel blockade & smuggling', 'corridors'], ['trade', 'Cattle, timber & convoys', 'corridors'], ['bases', 'Bases, towns & events', 'state · Russia'],
+  ['gold', 'Gold export routes', 'zoom out'], ['photos', 'Photographs', 'Commons'], ['callouts', 'Tour callouts', ''], ['labels', 'Borders & place names', ''],
 ];
 $('toggles').innerHTML = TOGGLES.map(([k, l, s]) => `<label class="toggle"><input type="checkbox" data-k="${k}" ${state.show[k] ? 'checked' : ''}>${esc(l)}<small>${esc(s)}</small></label>`).join('');
 $('toggles').addEventListener('change', (e) => {
   const k = e.target.dataset.k; state.show[k] = e.target.checked;
-  if (k === 'labels') { state.show.labels ? refLabels.addTo(map) : map.removeLayer(refLabels); return; }
-  if (k === 'callouts') { renderCallouts(); return; }
-  renderZones(); renderLines(); renderPoints();
+  if (k === 'labels') { [refLabels, borders].forEach((l) => (state.show.labels ? l.addTo(map) : map.removeLayer(l))); return; }
+  if (k === 'callouts') return renderCallouts();
+  if (k === 'photos') return renderPhotos();
+  setMonth(state.mi);
 });
 $('legendActors').innerHTML = Object.entries(ACTORS).map(([k, a]) =>
-  `<li><span class="sw" style="background:${a.color};${k === 'FLA' ? 'outline:1px dashed #fff;outline-offset:-3px' : ''}"></span>${esc(a.name)}</li>`).join('');
-const MARKS = [
-  ['tax-gold', 'Gold taxed (zakat on miners)'], ['tax-cattle', 'Cattle taken as zakat'], ['tax-fuel', 'Fuel interdiction / smuggling'],
-  ['market', 'Laundering market'], ['timber', 'Rosewood (kosso) source'], ['refinery', 'Refinery / state gold'],
-  ['base', 'State-held base or town'], ['town', 'Besieged state town'], ['base-out', 'Post abandoned (2026)'], ['event', 'Key event'],
-];
-$('legendMarks').innerHTML = MARKS.map(([t, l]) => `<li><span class="ico">${ICON[t](ACTORS.STATE.color)}</span>${esc(l)}</li>`).join('') +
-  Object.entries({ 'fuel-block': 'Fuel axis under blockade', cattle: 'Cattle corridor (inferred)', timber: 'Rosewood export route', convoy: 'Convoy route', 'gold-export': 'Gold export, customs records (zoom out)' })
-    .map(([t, l]) => { const s = LINE_STYLE[t]; return `<li><span class="ico"><svg width="22" height="8"><line x1="1" y1="4" x2="21" y2="4" stroke="${s.color}" stroke-width="${s.weight}" stroke-dasharray="${s.dashArray || ''}" stroke-linecap="${s.lineCap || 'butt'}"/></svg></span>${esc(l)}</li>`; }).join('');
+  `<li><span class="sw" style="background:${a.color};${k === 'FLA' ? 'box-shadow:inset 0 0 0 1.5px #fff' : ''}"></span>${esc(a.name)}</li>`).join('');
+const MARKS = [['tax-gold', 'Gold taxed: zakat on miners'], ['tax-cattle', 'Cattle taken as zakat'], ['tax-fuel', 'Fuel interdiction or smuggling'], ['market', 'Laundering market'],
+  ['timber', 'Rosewood (kosso) source'], ['refinery', 'Refinery / state gold'], ['base', 'State-held base or town'], ['town', 'Besieged state town'], ['base-out', 'Post abandoned in 2026'], ['event', 'Key event']];
+$('legendMarks').innerHTML = MARKS.map(([t, l]) => `<li><span class="ico">${badge(t, ACTORS.STATE.color, 24)}</span>${esc(l)}</li>`).join('') +
+  `<li><span class="ico"><span class="ph" style="width:24px;height:24px;border-width:1.5px"><img src="photos/cattle.jpg" alt=""></span></span>Photograph (click to open)</li>` +
+  Object.entries({ 'fuel-block': 'Fuel axis under blockade', 'fuel-smuggle': 'Fuel smuggling (moves toward JNIM)', cattle: 'Cattle corridor (inferred)', timber: 'Rosewood export route', convoy: 'Convoy route', 'gold-export': 'Gold exports (customs records)' })
+    .map(([t, l]) => { const s = LINE_STYLE[t]; return `<li><span class="ico"><svg width="30" height="8"><line x1="1" y1="4" x2="29" y2="4" stroke="${s.color}" stroke-width="${s.weight}" stroke-dasharray="${s.dashArray || ''}" stroke-linecap="${s.lineCap || 'butt'}"/></svg></span>${esc(l)}</li>`; }).join('');
 $('sourceList').innerHTML = Object.values(S).map((s) => `<li><a href="${s.u}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join('');
-
 document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
   document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('active', x === t));
   document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === 'panel-' + t.dataset.tab));
 }));
 
 // ---------------------------------------------------------------- tour
-function fit(b) {
-  map.fitBounds([[b[1], b[0]], [b[3], b[2]]], { paddingTopLeft: [20, 70], paddingBottomRight: [20, 100], animate: true, duration: 0.8 });
-}
+function fit(b) { map.fitBounds([[b[1], b[0]], [b[3], b[2]]], { paddingTopLeft: [20, 80], paddingBottomRight: [20, 170], animate: true, duration: 0.8 }); }
 function goTo(i) {
+  stopPlay();
   state.step = Math.max(0, Math.min(TOUR.length - 1, i));
   const s = TOUR[state.step];
   map.closePopup();
   state.layer = s.imagery; state.swipe = !!s.swipe; if (s.L) state.L = s.L; if (s.R) state.R = s.R; state.ratio = 0.5;
-  renderImagery(); fit(s.bounds); setYM(s.asOf);
+  state.tone = s.tone || 'midnight';
+  renderImagery(); fit(s.bounds);
   callouts = s.callouts || []; renderCallouts();
-  $('stepCount').textContent = `Step ${state.step + 1} of ${TOUR.length}`;
+  $('stepCount').textContent = `${String(state.step + 1).padStart(2, '0')} / ${String(TOUR.length).padStart(2, '0')}`;
   $('stepBody').innerHTML = `<h2>${esc(s.title)}</h2>${s.html}`;
+  setMonth(s.month || '2026-10');
   $('prevStep').disabled = state.step === 0;
-  $('nextStep').textContent = state.step === TOUR.length - 1 ? 'Back to start' : 'Next →';
+  $('nextStep').textContent = state.step === TOUR.length - 1 ? 'Start over' : 'Next';
   document.querySelectorAll('#stepDots button').forEach((b, k) => b.classList.toggle('on', k === state.step));
   history.replaceState(null, '', '#step-' + (state.step + 1));
+  if (s.autoplay) setTimeout(play, 900);
 }
 $('stepDots').innerHTML = TOUR.map((s, k) => `<li><button aria-label="Step ${k + 1}: ${esc(s.title)}" title="${esc(s.title)}"></button></li>`).join('');
 document.querySelectorAll('#stepDots button').forEach((b, k) => b.addEventListener('click', () => goTo(k)));
 $('prevStep').addEventListener('click', () => goTo(state.step - 1));
 $('nextStep').addEventListener('click', () => goTo(state.step === TOUR.length - 1 ? 0 : state.step + 1));
-$('stepBody').addEventListener('click', (e) => { const b = e.target.closest('[data-time]'); if (b) setYM(b.dataset.time); });
+$('stepBody').addEventListener('click', (e) => {
+  const t = e.target.closest('[data-time]'); if (t) { stopPlay(); setMonth(t.dataset.time); }
+  if (e.target.closest('[data-play]')) play();
+  const ph = e.target.closest('[data-photo]'); if (ph) openLightbox(ph.dataset.photo);
+});
 
-// ---------------------------------------------------------------- help modal
+// ---------------------------------------------------------------- help
 const help = $('help');
 const openHelp = () => { help.hidden = false; $('helpGo').focus(); };
-const closeHelp = () => { help.hidden = true; try { localStorage.setItem('sahel-help-seen', '1'); } catch (_) {} };
+const closeHelp = () => { help.hidden = true; try { localStorage.setItem('sahel-help-seen', '2'); } catch (_) {} };
 $('helpBtn').addEventListener('click', openHelp);
 $('helpClose').addEventListener('click', closeHelp);
 $('helpGo').addEventListener('click', () => { closeHelp(); goTo(0); });
 help.addEventListener('click', (e) => { if (e.target === help) closeHelp(); });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !help.hidden) closeHelp();
-  if (e.target.matches('input, select, textarea')) return;
+  if (e.key === 'Escape') { if (!help.hidden) closeHelp(); $('lightbox').hidden = true; }
+  if (e.target.matches('input, select, textarea, #chart')) return;
   if (e.key === 'ArrowRight' && e.altKey) goTo(state.step + 1);
   if (e.key === 'ArrowLeft' && e.altKey) goTo(state.step - 1);
 });
 
 // ---------------------------------------------------------------- boot
-refLabels.addTo(map);
+refLabels.addTo(map); borders.addTo(map); renderPhotos();
 const m = location.hash.match(/step-(\d+)/);
 goTo(m ? +m[1] - 1 : 0);
-let seen = false; try { seen = !!localStorage.getItem('sahel-help-seen'); } catch (_) {}
+let seen = false; try { seen = localStorage.getItem('sahel-help-seen') === '2'; } catch (_) {}
 if (!seen && !m) openHelp();
 })();
