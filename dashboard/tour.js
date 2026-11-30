@@ -39,18 +39,18 @@ window.TOUR = [
       <p><b style="color:var(--jnim)">JNIM</b> controls the countryside of central Mali and northern and eastern Burkina Faso. <b style="color:var(--issp)">ISSP</b> holds most of the Ménaka region. The <b style="color:var(--state)">juntas and Africa Corps</b> hold capitals and garrison towns, which are often islands in jihadist-held countryside.</p>
       <div class="look"><b>What to look for</b><ul>
         <li>A solid outline marks <i>control</i>, a dashed outline <i>influence</i>, and stripes <i>contested</i> ground.</li>
-        <li>Compare the outlines with the bubbles. Central Mali is held <i>and</i> violent; the Kidal region is held by the FLA and comparatively quiet.</li>
+        <li>Compare the outlines with the bubbles. Central Mali is held <i>and</i> violent; the Kidal countryside stays a rebel and JNIM support zone even after the army retook the town in October.</li>
         <li>Photo: ${P('fada', 'Fada N’Gourma’s market')}, a regional capital surrounded by JNIM territory.</li>
       </ul></div>
       <p class="limits">Crisis Group: JNIM holds “vast areas in northern, central, southern and western Mali”. Estimates for Burkina range from 40% to 60% depending on how “control” is defined.</p>`,
     callouts: [
       { at: [-4.1, 14.9], t: 'JNIM heartland', d: 'Katiba Macina governs the inner Niger delta.' },
       { at: [2.9, 16.3], t: 'ISSP territory', d: 'Most of Ménaka region since 2023.' },
-      { at: [1.6, 19.4], t: 'FLA holds Kidal', d: 'Since April 2026.' },
+      { at: [1.6, 19.4], t: 'Kidal', d: 'FLA-held Apr–Oct 2026; army back in town since 6 Oct.' },
     ],
   },
   {
-    title: 'April 2026: the north changes hands',
+    title: '2026: Kidal changes hands twice',
     bounds: [-3.5, 14.2, 5.0, 21.0], imagery: 'ESRI', month: '2026-03',
     html: `
       <p>On 25–26 April 2026 JNIM and the FLA launched a coordinated offensive. Africa Corps negotiated its own exit from Kidal, Aguelhok and Tessalit; Tessit and Ber were abandoned; ISSP took the Labbezanga border fort.</p>
@@ -59,10 +59,11 @@ window.TOUR = [
         <li>${T('2026-04', 'Apr 2026')}: the offensive; state activity peaks at 113 events.</li>
         <li>${T('2026-05', 'May 2026')}: Kidal is FLA-held and abandoned posts appear as struck-through shields.</li>
         <li>${T('2026-07', 'Jul 2026')}: FLA activity surges to 18 events around the Anéfis siege.</li>
+        <li>${T('2026-10', 'Oct 2026')}: the army and Africa Corps re-enter Kidal on 6 Oct after the FLA withdraws. Analysts call it symbolic: the countryside stays contested.</li>
       </ul></div>
-      <p class="limits">This is the clearest test of what Russia’s presence buys the junta: Africa Corps protected its own people and left. Photo: ${P('kidal', 'the road into Kidal')}.</p>`,
+      <p class="limits">Kidal is the clearest test of what Russia’s presence buys the junta: Africa Corps negotiated its own exit in April, then returned with the army in October. Photo: ${P('kidal', 'the road into Kidal')}.</p>`,
     callouts: [
-      { at: [1.41, 18.44], t: 'Kidal', d: 'Africa Corps left on 27 Apr under FLA escort.' },
+      { at: [1.41, 18.44], t: 'Kidal', d: 'Lost 27 Apr; retaken 6 Oct 2026.' },
       { at: [0.99, 14.96], t: 'Labbezanga', d: 'Fort taken by ISSP, 28 Apr.' },
     ],
   },
