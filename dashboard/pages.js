@@ -90,16 +90,18 @@ function timeline() {
     s += `<line x1="${padL}" x2="${W - padR}" y1="${base}" y2="${base}" class="tl-base"/>`;
     U.totals[a].forEach((v, i) => {
       const h = v ? Math.max(1.5, (v / max) * (rowH - 4)) : 0;
-      s += `<rect class="tl-bar" style="--i:${i}" x="${x(i) + 1}" y="${base - h}" width="${Math.max(1, bw - 2)}" height="${h}" rx="${Math.min(2, h / 2)}" fill="${c}" ${a === 'FLA' ? 'fill-opacity=".85"' : ''}/>`;
+      s += `<rect class="tl-bar" style="--i:${i}" data-m="${i}" x="${x(i) + 1}" y="${base - h}" width="${Math.max(1, bw - 2)}" height="${h}" rx="${Math.min(2, h / 2)}" fill="${c}" ${a === 'FLA' ? 'fill-opacity=".85"' : ''}/>`;
       s += `<rect class="tl-hit" x="${x(i)}" y="${y0}" width="${bw}" height="${rowH}" data-a="${a}" data-i="${i}"/>`;
     });
   });
   // event markers
   TIMELINE.forEach((e, k) => { const i = mIdx(e.date); if (i < 0) return;
     const cx = x(i) + bw / 2, col = e.actor && ACTORS[e.actor] ? ACTORS[e.actor].color : '#c9ced9';
-    s += `<g class="tl-ev" data-k="${k}"><line x1="${cx}" x2="${cx}" y1="${top - 4}" y2="${H - 22}" stroke="${col}" stroke-opacity=".28" stroke-dasharray="2 3"/><circle cx="${cx}" cy="${top - 12}" r="5" fill="${col}" stroke="#05060c" stroke-width="2"/><title>${esc(fmtDate(e.date, e.prec) + ' · ' + e.label)}</title></g>`; });
+    s += `<g class="tl-ev" data-k="${k}" data-m="${i}"><line x1="${cx}" x2="${cx}" y1="${top - 4}" y2="${H - 22}" stroke="${col}" stroke-opacity=".28" stroke-dasharray="2 3"/><circle cx="${cx}" cy="${top - 12}" r="5" fill="${col}" stroke="#05060c" stroke-width="2"/><title>${esc(fmtDate(e.date, e.prec) + ' · ' + e.label)}</title></g>`; });
+  s += `<g class="tl-head" id="tlHead"><line x1="0" x2="0" y1="${top - 22}" y2="${H - 22}"/><rect x="-34" y="${H - 21}" width="68" height="18" rx="9"/><text id="tlHeadT" x="0" y="${H - 8}" text-anchor="middle"></text></g>`;
   s += '</svg>';
   $('tlChart').innerHTML = s + '<div class="tl-tip" id="tlTip" hidden></div>';
+  player();
   $('tlNote').innerHTML = `Bars: monthly UCDP events involving each actor (same scale in every row). An event between two actors counts in both rows, so rows overlap and should not be added. Dots: the dated events listed below. ${esc(U.source)}. ${cite(['ucdp'])}`;
   const tip = $('tlTip');
   $('tlChart').addEventListener('mousemove', (e) => {
@@ -121,6 +123,47 @@ function timeline() {
     const set = b.dataset.fa !== undefined ? st.actors : st.cats, key = b.dataset.fa !== undefined ? b.dataset.fa : b.dataset.fc;
     set.has(key) ? set.delete(key) : set.add(key); b.classList.toggle('on', set.has(key)); list();
   });
+  function player() {
+    const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const svg = $('tlChart').querySelector('svg'), bars = [...svg.querySelectorAll('.tl-bar')], evs = [...svg.querySelectorAll('.tl-ev')];
+    const el = document.createElement('div'); el.className = 'tl-player';
+    el.innerHTML = `<button class="tl-pp" id="tlPP" aria-label="Play the timeline"><svg viewBox="0 0 20 20"><path id="tlPPi" d="M6 4l10 6-10 6z"/></svg></button>
+      <div class="tl-scrub"><input type="range" id="tlRange" min="0" max="${n - 1}" value="${n - 1}" aria-label="Month"><div class="tl-yrs">${M.map((m, i) => m.endsWith('-01') ? `<span style="left:${(i / (n - 1)) * 100}%">${m.slice(0, 4)}</span>` : '').join('')}</div></div>
+      <div class="tl-now" id="tlNow"></div>`;
+    $('tlChart').after(el);
+    let cur = n - 1, playing = false, t = null, lastEv = null;
+    const evAt = (i) => TIMELINE.filter((e) => mIdx(e.date) === i);
+    function setM(i, fromPlay) {
+      cur = i;
+      bars.forEach((b) => { const m = +b.dataset.m; b.classList.toggle('fut', m > i); b.classList.toggle('now', m === i && (playing || i < n - 1)); });
+      evs.forEach((g) => { const m = +g.dataset.m; g.classList.toggle('past', m <= i); g.classList.remove('pop'); });
+      const here = evAt(i);
+      if (here.length) { lastEv = here[here.length - 1]; if (fromPlay) evs.filter((g) => +g.dataset.m === i).forEach((g) => { void g.getBBox(); g.classList.add('pop'); }); }
+      else if (!lastEv || mIdx(lastEv.date) > i) lastEv = [...TIMELINE].reverse().find((e) => { const k = mIdx(e.date); return k >= 0 && k <= i; }) || null;
+      $('tlHead').style.transform = `translateX(${x(i) + bw / 2}px)`; $('tlHeadT').textContent = `${MON[+M[i].slice(5) - 1]} ${M[i].slice(2, 4)}`;
+      svg.classList.toggle('tl-idle', i === n - 1 && !playing);
+      $('tlRange').value = i;
+      const [yy, mm] = M[i].split('-');
+      const ev = lastEv, fresh = ev && mIdx(ev.date) === i;
+      $('tlNow').innerHTML = `<div class="tn-m"><b>${MON[+mm - 1]}</b><span>${yy}</span></div>
+        <div class="tn-c">${ACT_ORDER.map((a) => `<span>${dot(a)}<b>${U.totals[a][i]}</b></span>`).join('')}<small>events this month</small></div>
+        <div class="tn-e${fresh ? ' fresh' : ''}">${ev ? `<small>${fresh ? 'This month' : 'Latest turning point · ' + esc(fmtDate(ev.date, ev.prec))}</small><b>${dot(ev.actor)}${esc(ev.label)}</b>${fresh ? `<p>${esc(ev.note)}</p>` : ''}` : '<small>No turning point yet</small>'}</div>`;
+    }
+    function step() {
+      if (!playing) return;
+      if (window.ROUTER.current !== 'timeline') { stop(); return; }
+      if (cur >= n - 1) { stop(); return; }
+      setM(cur + 1, true);
+      t = setTimeout(step, evAt(cur).length ? 2200 : 360);
+    }
+    function play() { if (cur >= n - 1) { lastEv = null; setM(0, true); } playing = true; el.classList.add('on'); $('tlPPi').setAttribute('d', 'M5 4h3.5v12H5zM11.5 4H15v12h-3.5z'); clearTimeout(t); t = setTimeout(step, 500); }
+    function stop() { playing = false; clearTimeout(t); el.classList.remove('on'); $('tlPPi').setAttribute('d', 'M6 4l10 6-10 6z'); setM(cur); }
+    $('tlPP').addEventListener('click', () => (playing ? stop() : play()));
+    $('tlRange').addEventListener('input', (e) => { if (playing) stop(); setM(+e.target.value); });
+    setM(n - 1);
+    window.ROUTER.onShow('timeline', (first) => { if (first && !REDUCED) setTimeout(play, 700); else if (!playing) setM(cur); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && playing) stop(); });
+  }
   function list() {
     const rows = TIMELINE.map((e, k) => [e, k]).filter(([e]) => st.actors.has(e.actor || '') && st.cats.has(e.cat));
     let yr = '', h = '';
