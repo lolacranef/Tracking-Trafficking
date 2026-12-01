@@ -9,7 +9,7 @@ const VIEWS = [
   ['map', 'Map', 'Territory, monthly activity, taxation and satellite comparison'],
   ['flows', 'Flows', 'Gold, drugs, arms, fuel, cattle, timber, motorbikes and money worldwide'],
   ['actors', 'Actors', 'Profiles of JNIM, the Islamic State, the juntas and the FLA, and how each is organised'],
-  ['cases', 'Case files', 'Seven evidence chains traced step by step, with what is known and unknown'],
+  ['cases', 'Case files', 'Eight evidence chains, including crypto, traced step by step, with what is known and unknown'],
   ['timeline', 'Timeline', 'Monthly conflict activity and thirty dated turning points, 2017–2026'],
   ['research', 'Research', 'Six research questions, their status and evidence'],
   ['report', 'Report', 'The full research guide with figures and citations'],

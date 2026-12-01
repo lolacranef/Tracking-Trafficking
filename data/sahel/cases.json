@@ -4,25 +4,94 @@
   "title": "Sahel gold to Entebbe",
   "dek": "From JNIM-taxed mining areas to a Ugandan buyer that Sayari links to a sanctioned refinery",
   "period": "Nov 2024 – Feb 2026",
-  "actors": ["JNIM", "STATE"],
+  "actors": [
+   "JNIM",
+   "STATE"
+  ],
   "good": "gold",
   "grade": "partly",
   "grade_label": "Ends documented · middle missing",
   "photo": "gold",
-  "map": [13.6, -2.4, 6, "2026-02"],
-  "rq": ["RQ1", "RQ5"],
+  "map": [
+   13.6,
+   -2.4,
+   6,
+   "2026-02"
+  ],
+  "rq": [
+   "RQ1",
+   "RQ5"
+  ],
   "lede": "This chain has documented evidence at both ends and none in the middle. JNIM’s zakat on miners is well reported, and the customs shipments to Uganda are on record. No document links gold from a taxed site to a particular export.",
   "chain": [
-   {"t": "JNIM levies zakat on artisanal miners at sites in Koro–Douentza, N’Abaw and eastern Burkina Faso, often at lower rates than officials charged.", "kind": "reporting", "conf": "high", "src": ["jied", "gitocJNIM"]},
-   {"t": "Artisanal gold is aggregated by traders and enters the formal export chain in Bamako or Ouagadougou.", "kind": "inferred", "conf": "low", "src": ["research"]},
-   {"t": "61 shipments of unwrought gold (HS 7108) leave Mali for Thaba Investments in Entebbe, Nov 2024 – Feb 2026. Burkina Faso adds more: 186 Sahel shipments in total to one Ugandan refinery.", "kind": "records", "conf": "high", "src": ["sayariThaba", "sayariBFA"]},
-   {"t": "Sayari’s graph marks Thaba as “possibly the same as” African Gold Refinery, sanctioned by OFAC in 2022 (SDN 32791). Thaba and Alain Goetz deny any link.", "kind": "records", "conf": "medium", "src": ["sayariAGR", "treasury", "bloomberg"]},
-   {"t": "Uganda’s own statistics record $361m of gold from Mali and $432m from Burkina Faso in 2024, none of it declared by the exporting countries.", "kind": "records", "conf": "high", "src": ["comtrade"]},
-   {"t": "Thaba’s buyers include Istanbul refiners, UAE logistics firms, and consignees in Germany and Hong Kong.", "kind": "records", "conf": "medium", "src": ["thabaTR", "thabaAE", "thabaDE", "thabaHK"]}
+   {
+    "t": "JNIM levies zakat on artisanal miners at sites in Koro–Douentza, N’Abaw and eastern Burkina Faso, often at lower rates than officials charged.",
+    "kind": "reporting",
+    "conf": "high",
+    "src": [
+     "jied",
+     "gitocJNIM"
+    ]
+   },
+   {
+    "t": "Artisanal gold is aggregated by traders and enters the formal export chain in Bamako or Ouagadougou.",
+    "kind": "inferred",
+    "conf": "low",
+    "src": [
+     "research"
+    ]
+   },
+   {
+    "t": "61 shipments of unwrought gold (HS 7108) leave Mali for Thaba Investments in Entebbe, Nov 2024 – Feb 2026. Burkina Faso adds more: 186 Sahel shipments in total to one Ugandan refinery.",
+    "kind": "records",
+    "conf": "high",
+    "src": [
+     "sayariThaba",
+     "sayariBFA"
+    ]
+   },
+   {
+    "t": "Sayari’s graph marks Thaba as “possibly the same as” African Gold Refinery, sanctioned by OFAC in 2022 (SDN 32791). Thaba and Alain Goetz deny any link.",
+    "kind": "records",
+    "conf": "medium",
+    "src": [
+     "sayariAGR",
+     "treasury",
+     "bloomberg"
+    ]
+   },
+   {
+    "t": "Uganda’s own statistics record $361m of gold from Mali and $432m from Burkina Faso in 2024, none of it declared by the exporting countries.",
+    "kind": "records",
+    "conf": "high",
+    "src": [
+     "comtrade"
+    ]
+   },
+   {
+    "t": "Thaba’s buyers include Istanbul refiners, UAE logistics firms, and consignees in Germany and Hong Kong.",
+    "kind": "records",
+    "conf": "medium",
+    "src": [
+     "thabaTR",
+     "thabaAE",
+     "thabaDE",
+     "thabaHK"
+    ]
+   }
   ],
-  "known": ["The Uganda corridor exists in two independent datasets, customs records and mirror statistics.", "JNIM taxes miners and controls some sites outright."],
-  "unknown": ["Whether any gold in these shipments came from JNIM-taxed sites.", "Whether Thaba and AGR are in fact the same company."],
-  "next": ["Pull the source customs records behind the shipments, including exporter names on the Malian side.", "Compare shipment months with the months JNIM took new ground near gold areas (RQ2)."],
+  "known": [
+   "The Uganda corridor exists in two independent datasets, customs records and mirror statistics.",
+   "JNIM taxes miners and controls some sites outright."
+  ],
+  "unknown": [
+   "Whether any gold in these shipments came from JNIM-taxed sites.",
+   "Whether Thaba and AGR are in fact the same company."
+  ],
+  "next": [
+   "Pull the source customs records behind the shipments, including exporter names on the Malian side.",
+   "Compare shipment months with the months JNIM took new ground near gold areas (RQ2)."
+  ],
   "caution": "A trade link implies no wrongdoing. Only OFAC-designated entities are described as sanctioned."
  },
  {
@@ -30,48 +99,243 @@
   "title": "The fuel blockade",
   "dek": "How fuel became JNIM’s revenue in the parks and its weapon against Bamako",
   "period": "Sep 2025 – now",
-  "actors": ["JNIM", "STATE"],
+  "actors": [
+   "JNIM",
+   "STATE"
+  ],
   "good": "fuel",
   "grade": "strong",
   "grade_label": "Well documented",
   "photo": "fuel",
-  "map": [12.4, -7.6, 6, "2026-01"],
-  "rq": ["RQ3"],
+  "map": [
+   12.4,
+   -7.6,
+   6,
+   "2026-01"
+  ],
+  "rq": [
+   "RQ3"
+  ],
   "lede": "Fuel shows both sides of JNIM’s economy. In the W-Arly-Pendjari parks it trades passage for supplies. Since September 2025 it has blockaded the fuel that southern Mali imports by road.",
   "chain": [
-   {"t": "Subsidised Nigerian fuel is smuggled through Benin and carried across the W-Arly-Pendjari parks. Smugglers supply JNIM in exchange for passage. UNODC maps four fuel routes into the Sahel.", "kind": "reporting", "conf": "high", "src": ["gitocRB6", "unodcFuelFull"]},
-   {"t": "3 Sep 2025: JNIM declares a blockade of fuel imports into southern and western Mali.", "kind": "reporting", "conf": "high", "src": ["blockadeWiki"]},
-   {"t": "14 Sep 2025: 80+ tankers ambushed near Kayes on the Dakar axis. 6 Nov 2025: tankers hit at Fachoribougou on the Côte d’Ivoire axis.", "kind": "reporting", "conf": "medium", "src": ["asaKayes", "blockadeWiki"]},
-   {"t": "29 Jan 2026: a convoy is destroyed between Diboli and Kayes. More than 300 tankers had been destroyed by Jun 2026.", "kind": "reporting", "conf": "medium", "src": ["seneweb", "escort"]},
-   {"t": "The state answers with escorted convoys: 1,200+ tankers by early 2026, and 900+ on 30 Aug 2026 alone. Mopti still has five hours of electricity a day in September.", "kind": "reporting", "conf": "medium", "src": ["escort"]}
+   {
+    "t": "Subsidised Nigerian fuel is smuggled through Benin and carried across the W-Arly-Pendjari parks. Smugglers supply JNIM in exchange for passage. UNODC maps four fuel routes into the Sahel.",
+    "kind": "reporting",
+    "conf": "high",
+    "src": [
+     "gitocRB6",
+     "unodcFuelFull"
+    ]
+   },
+   {
+    "t": "3 Sep 2025: JNIM declares a blockade of fuel imports into southern and western Mali.",
+    "kind": "reporting",
+    "conf": "high",
+    "src": [
+     "blockadeWiki"
+    ]
+   },
+   {
+    "t": "14 Sep 2025: 80+ tankers ambushed near Kayes on the Dakar axis. 6 Nov 2025: tankers hit at Fachoribougou on the Côte d’Ivoire axis.",
+    "kind": "reporting",
+    "conf": "medium",
+    "src": [
+     "asaKayes",
+     "blockadeWiki"
+    ]
+   },
+   {
+    "t": "29 Jan 2026: a convoy is destroyed between Diboli and Kayes. More than 300 tankers had been destroyed by Jun 2026.",
+    "kind": "reporting",
+    "conf": "medium",
+    "src": [
+     "seneweb",
+     "escort"
+    ]
+   },
+   {
+    "t": "The state answers with escorted convoys: 1,200+ tankers by early 2026, and 900+ on 30 Aug 2026 alone. Mopti still has five hours of electricity a day in September.",
+    "kind": "reporting",
+    "conf": "medium",
+    "src": [
+     "escort"
+    ]
+   }
   ],
-  "known": ["The blockade’s geography and timeline are well documented.", "Fuel passage in the parks is a recurring revenue source."],
-  "unknown": ["How much JNIM earns from fuel taxation, compared with what the blockade costs the state.", "Who supplies the escorted convoys, and on what terms."],
-  "next": ["Comtrade mirror data for fuel (HS 2710) into Mali, before and after Sep 2025.", "Match UCDP events on the RN1 and Sikasso axes month by month."],
+  "known": [
+   "The blockade’s geography and timeline are well documented.",
+   "Fuel passage in the parks is a recurring revenue source."
+  ],
+  "unknown": [
+   "How much JNIM earns from fuel taxation, compared with what the blockade costs the state.",
+   "Who supplies the escorted convoys, and on what terms."
+  ],
+  "next": [
+   "Comtrade mirror data for fuel (HS 2710) into Mali, before and after Sep 2025.",
+   "Match UCDP events on the RN1 and Sikasso axes month by month."
+  ],
   "caution": "The blockade belt on the map shows where JNIM can interdict traffic. It does not mean JNIM administers that area."
+ },
+ {
+  "id": "crypto",
+  "title": "Crypto: where the trail goes cold",
+  "dek": "Can gold or ransom money be followed onto the blockchain? What the public ledger can and can’t show",
+  "period": "2025 – 2026",
+  "actors": [
+   "JNIM",
+   "ISSP"
+  ],
+  "good": "money",
+  "grade": "open",
+  "grade_label": "No public on-chain trail",
+  "photo": "",
+  "map": null,
+  "rq": [
+   "RQ6",
+   "RQ4"
+  ],
+  "lede": "Blockchains are public, so a payment can in principle be traced from wallet to wallet. You need a starting point, though: a wallet known to belong to someone. For the Sahel groups and the gold networks around them, no such wallet has been made public. The evidence points to conversion happening at the export and settlement end, not at the mine.",
+  "chain": [
+   {
+    "t": "OFAC designates JNIM, its leaders, ISIS-West Africa, the Goetz/AGR gold network, Wagner and Ivan Maslov. None of these 52 entries lists a digital-currency address, although the full list carries 531.",
+    "kind": "records",
+    "conf": "high",
+    "src": [
+     "ofacSDN"
+    ]
+   },
+   {
+    "t": "The UN Monitoring Team says terrorist financing relies on extortion and taxation and “increasingly cryptocurrencies/hawala”. It asks for a digital-currency-address field on the UN sanctions list (S/2026/651).",
+    "kind": "reporting",
+    "conf": "high",
+    "src": [
+     "unMT38"
+    ]
+   },
+   {
+    "t": "For JNIM, analysts find “little evidence” of crypto adoption. Its revenue is collected in cash, livestock and kind.",
+    "kind": "reporting",
+    "conf": "medium",
+    "src": [
+     "itiJNIM"
+    ]
+   },
+   {
+    "t": "For the Islamic State, the Nigeria-based al-Furqan office moves ISWAP funds mostly by hawala and online remittance. The US Treasury reports expanding virtual-asset use by the Islamic State in Africa, and TRM documents USDT-on-Tron campaigns for fighters in Nigeria.",
+    "kind": "reporting",
+    "conf": "medium",
+    "src": [
+     "gnetIS",
+     "fatf25",
+     "ntfra26",
+     "trmNigeria",
+     "trmIS"
+    ]
+   },
+   {
+    "t": "The plausible conversion point is where gold is sold. Dubai’s commodity free zone (DMCC) signed a USDT settlement pilot with Tether in June 2026, and smuggled gold has been sold for USDT elsewhere. That is a place to look, not evidence of a Sahel link.",
+    "kind": "inferred",
+    "conf": "low",
+    "src": [
+     "dmccTether",
+     "swissaid26"
+    ]
+   },
+   {
+    "t": "Exchange identity (KYC) records and IP logs could tie wallets to people, but they are available to authorities only through legal process. This project does not attempt to trace private individuals.",
+    "kind": "inferred",
+    "conf": "high",
+    "src": [
+     "research"
+    ]
+   }
+  ],
+  "known": [
+   "No Sahel-linked wallet is public, on sanctions lists or in the UN reporting.",
+   "The Islamic State uses stablecoins elsewhere in Africa. JNIM shows little sign of it."
+  ],
+  "unknown": [
+   "Whether any Sahel gold is settled in USDT in Dubai or Istanbul.",
+   "Whether blockchain-analytics firms hold unpublished Sahel-linked wallet clusters."
+  ],
+  "next": [
+   "Watch new OFAC and UN listings for digital-currency addresses on Sahel entries.",
+   "Ask Chainalysis/TRM researchers whether Sahel-linked clusters exist.",
+   "Map stablecoin settlement in the Dubai and Istanbul gold trade from public reporting."
+  ],
+  "caution": "Ordinary diaspora remittances and crypto users are not linked to armed groups here. On-chain analysis starts only from publicly attributed addresses."
  },
  {
   "id": "kidal",
   "title": "Kidal changes hands",
   "dek": "Three changes of control in three years, and what each meant on the ground",
   "period": "Nov 2023 – Oct 2026",
-  "actors": ["STATE", "FLA", "JNIM"],
+  "actors": [
+   "STATE",
+   "FLA",
+   "JNIM"
+  ],
   "good": "",
   "grade": "strong",
   "grade_label": "Well documented",
   "photo": "kidal",
-  "map": [18.6, 1.2, 7, "2026-05"],
-  "rq": ["RQ2"],
+  "map": [
+   18.6,
+   1.2,
+   7,
+   "2026-05"
+  ],
+  "rq": [
+   "RQ2"
+  ],
   "lede": "Kidal is the symbolic capital of the northern rebellions. Its control changed three times, and each change is dated, which makes it a natural test case for the takeover method in RQ2.",
   "chain": [
-   {"t": "14 Nov 2023: the army and Wagner retake Kidal town and the Tessalit–Aguelhok posts. The separatists keep the countryside.", "kind": "reporting", "conf": "high", "src": ["offensives"]},
-   {"t": "25–26 Apr 2026: JNIM and the FLA launch a coordinated offensive. Africa Corps negotiates its exit from Kidal, Aguelhok and Tessalit, and about 400 Russian personnel leave under FLA escort.", "kind": "reporting", "conf": "high", "src": ["offensives", "bbcKidal"]},
-   {"t": "Jul 2026: JNIM and the FLA besiege Anéfis. A Russian helicopter is shot down.", "kind": "reporting", "conf": "medium", "src": ["anefis"]},
-   {"t": "6 Oct 2026: the FLA announces a “controlled withdrawal” and the army re-enters Kidal with Africa Corps. Control Risks calls it “symbolic”, not “decisive”.", "kind": "reporting", "conf": "high", "src": ["dwKidal"]}
+   {
+    "t": "14 Nov 2023: the army and Wagner retake Kidal town and the Tessalit–Aguelhok posts. The separatists keep the countryside.",
+    "kind": "reporting",
+    "conf": "high",
+    "src": [
+     "offensives"
+    ]
+   },
+   {
+    "t": "25–26 Apr 2026: JNIM and the FLA launch a coordinated offensive. Africa Corps negotiates its exit from Kidal, Aguelhok and Tessalit, and about 400 Russian personnel leave under FLA escort.",
+    "kind": "reporting",
+    "conf": "high",
+    "src": [
+     "offensives",
+     "bbcKidal"
+    ]
+   },
+   {
+    "t": "Jul 2026: JNIM and the FLA besiege Anéfis. A Russian helicopter is shot down.",
+    "kind": "reporting",
+    "conf": "medium",
+    "src": [
+     "anefis"
+    ]
+   },
+   {
+    "t": "6 Oct 2026: the FLA announces a “controlled withdrawal” and the army re-enters Kidal with Africa Corps. Control Risks calls it “symbolic”, not “decisive”.",
+    "kind": "reporting",
+    "conf": "high",
+    "src": [
+     "dwKidal"
+    ]
+   }
   ],
-  "known": ["Dates of each change of control.", "The FLA and JNIM fought together but are separate organisations."],
-  "unknown": ["Who taxes the trans-Saharan routes through the Adrar des Ifoghas under each regime.", "Whether the gold economy near Kidal changed after each takeover."],
-  "next": ["Run the change detector on Kidal’s outskirts, before and after Apr 2026.", "Compare UCDP activity across the three periods."],
+  "known": [
+   "Dates of each change of control.",
+   "The FLA and JNIM fought together but are separate organisations."
+  ],
+  "unknown": [
+   "Who taxes the trans-Saharan routes through the Adrar des Ifoghas under each regime.",
+   "Whether the gold economy near Kidal changed after each takeover."
+  ],
+  "next": [
+   "Run the change detector on Kidal’s outskirts, before and after Apr 2026.",
+   "Compare UCDP activity across the three periods."
+  ],
   "caution": "Each control zone is an analyst sketch on a 0.25° grid. It does not mark a front line."
  },
  {
@@ -79,23 +343,73 @@
   "title": "Senou: a refinery seen from space",
   "dek": "The state–Russia side of the gold economy, traced in public satellite imagery",
   "period": "Nov 2024 – Nov 2026",
-  "actors": ["STATE"],
+  "actors": [
+   "STATE"
+  ],
   "good": "gold",
   "grade": "partly",
   "grade_label": "Construction visible · payments unknown",
-  "photo": "", "img": "../assets/satellite/senou-bamako_2026-11-07_hls-s30.jpg", "img_caption": "Senou, 7 Nov 2026 · NASA HLS 30 m",
-  "map": [12.54, -7.95, 13, "2026-10"],
-  "rq": ["RQ1"],
+  "photo": "",
+  "img": "../assets/satellite/senou-bamako_2026-11-07_hls-s30.jpg",
+  "img_caption": "Senou, 7 Nov 2026 · NASA HLS 30 m",
+  "map": [
+   12.54,
+   -7.95,
+   13,
+   "2026-10"
+  ],
+  "rq": [
+   "RQ1"
+  ],
   "lede": "Most of the state’s gold deals happen in contracts rather than on the ground. The Senou refinery is an exception, because construction can be seen from space.",
   "chain": [
-   {"t": "16 Jun 2025: the cornerstone is laid for a 200 t/yr gold refinery, 62% owned by the Malian state and partly by Russia’s Yadran Group.", "kind": "reporting", "conf": "high", "src": ["bbcRefinery", "biRefinery"]},
-   {"t": "30 m HLS imagery shows a new perimeter track north-west of the runway between Nov 2024 and Nov 2026. The building itself cannot be resolved at this resolution.", "kind": "satellite", "conf": "medium", "src": ["research"]},
-   {"t": "CSIS satellite analysis documents the Russian base at Bamako airport, and C4ADS tracks Africa Corps flights in and out.", "kind": "reporting", "conf": "high", "src": ["csis", "c4ads"]},
-   {"t": "How Russian forces are paid, whether in gold access, state revenue or both, is disputed. No document or trade record shows it.", "kind": "inferred", "conf": "low", "src": ["research"]}
+   {
+    "t": "16 Jun 2025: the cornerstone is laid for a 200 t/yr gold refinery, 62% owned by the Malian state and partly by Russia’s Yadran Group.",
+    "kind": "reporting",
+    "conf": "high",
+    "src": [
+     "bbcRefinery",
+     "biRefinery"
+    ]
+   },
+   {
+    "t": "30 m HLS imagery shows a new perimeter track north-west of the runway between Nov 2024 and Nov 2026. The building itself cannot be resolved at this resolution.",
+    "kind": "satellite",
+    "conf": "medium",
+    "src": [
+     "research"
+    ]
+   },
+   {
+    "t": "CSIS satellite analysis documents the Russian base at Bamako airport, and C4ADS tracks Africa Corps flights in and out.",
+    "kind": "reporting",
+    "conf": "high",
+    "src": [
+     "csis",
+     "c4ads"
+    ]
+   },
+   {
+    "t": "How Russian forces are paid, whether in gold access, state revenue or both, is disputed. No document or trade record shows it.",
+    "kind": "inferred",
+    "conf": "low",
+    "src": [
+     "research"
+    ]
+   }
   ],
-  "known": ["The refinery’s ownership and site.", "Physical change at the site in imagery."],
-  "unknown": ["When the refinery will operate, and whose gold it will refine.", "Any payment link to Africa Corps."],
-  "next": ["Re-image at 10 m (Sentinel-2) month by month to date construction.", "Watch Comtrade for refined gold (HS 7108.12) exports from Mali once production starts."],
+  "known": [
+   "The refinery’s ownership and site.",
+   "Physical change at the site in imagery."
+  ],
+  "unknown": [
+   "When the refinery will operate, and whose gold it will refine.",
+   "Any payment link to Africa Corps."
+  ],
+  "next": [
+   "Re-image at 10 m (Sentinel-2) month by month to date construction.",
+   "Watch Comtrade for refined gold (HS 7108.12) exports from Mali once production starts."
+  ],
   "caution": "Use the swipe tool on the map to compare the before and after imagery yourself."
  },
  {
@@ -103,23 +417,70 @@
   "title": "Cattle: zakat to coastal markets",
   "dek": "Herds taken in Burkina Faso, laundered through border markets in Ghana and Côte d’Ivoire",
   "period": "2019 – now",
-  "actors": ["JNIM", "STATE"],
+  "actors": [
+   "JNIM",
+   "STATE"
+  ],
   "good": "cattle",
   "grade": "partly",
   "grade_label": "Source documented · coastal leg a gap",
   "photo": "cattle",
-  "map": [11.3, -1.2, 6, "2025-12"],
-  "rq": ["RQ3"],
+  "map": [
+   11.3,
+   -1.2,
+   6,
+   "2025-12"
+  ],
+  "rq": [
+   "RQ3"
+  ],
   "lede": "Cattle are wealth, savings and social standing across the Sahel, which makes them easy to tax and to steal. JNIM is not the only group taking them: state-armed VDP militias do too.",
   "chain": [
-   {"t": "JNIM takes livestock as zakat. In Jan 2023, fighters seized whole herds in villages around Diapaga.", "kind": "reporting", "conf": "medium", "src": ["gitocJNIM"]},
-   {"t": "GI-TOC/ACLED estimates from Youwarou suggest livestock theft and zakat yield millions of dollars a year across JNIM areas.", "kind": "reporting", "conf": "medium", "src": ["gitocJNIM"]},
-   {"t": "Stolen cattle are laundered through markets in Upper West Ghana and Bounkani (Côte d’Ivoire).", "kind": "reporting", "conf": "medium", "src": ["gitocCattle", "clingCattle"]},
-   {"t": "The leg to coastal consumer markets is a knowledge gap, so the route drawn on the map is illustrative.", "kind": "inferred", "conf": "low", "src": ["clingCattle", "research"]}
+   {
+    "t": "JNIM takes livestock as zakat. In Jan 2023, fighters seized whole herds in villages around Diapaga.",
+    "kind": "reporting",
+    "conf": "medium",
+    "src": [
+     "gitocJNIM"
+    ]
+   },
+   {
+    "t": "GI-TOC/ACLED estimates from Youwarou suggest livestock theft and zakat yield millions of dollars a year across JNIM areas.",
+    "kind": "reporting",
+    "conf": "medium",
+    "src": [
+     "gitocJNIM"
+    ]
+   },
+   {
+    "t": "Stolen cattle are laundered through markets in Upper West Ghana and Bounkani (Côte d’Ivoire).",
+    "kind": "reporting",
+    "conf": "medium",
+    "src": [
+     "gitocCattle",
+     "clingCattle"
+    ]
+   },
+   {
+    "t": "The leg to coastal consumer markets is a knowledge gap, so the route drawn on the map is illustrative.",
+    "kind": "inferred",
+    "conf": "low",
+    "src": [
+     "clingCattle",
+     "research"
+    ]
+   }
   ],
-  "known": ["Theft and zakat on livestock are documented. So is laundering through border markets."],
-  "unknown": ["The size of the trade, and how much of it reaches JNIM rather than militias or bandits."],
-  "next": ["Comtrade mirror data for live cattle (HS 0102).", "Field interviews at the Wa and Bouna markets."],
+  "known": [
+   "Theft and zakat on livestock are documented. So is laundering through border markets."
+  ],
+  "unknown": [
+   "The size of the trade, and how much of it reaches JNIM rather than militias or bandits."
+  ],
+  "next": [
+   "Comtrade mirror data for live cattle (HS 0102).",
+   "Field interviews at the Wa and Bouna markets."
+  ],
   "caution": "Herders and traders at these markets are not implicated. The data cannot say which animals were stolen."
  },
  {
@@ -127,23 +488,69 @@
   "title": "A ransom that reached al-Qaeda",
   "dek": "The UN’s ~$50m case, and why it doesn’t yet answer the commodity question",
   "period": "2025 – 2026",
-  "actors": ["JNIM"],
+  "actors": [
+   "JNIM"
+  ],
   "good": "money",
   "grade": "open",
   "grade_label": "One reported transfer",
   "photo": "",
-  "map": [14.5, -4.0, 5, "2026-06"],
-  "rq": ["RQ4"],
+  "map": [
+   14.5,
+   -4.0,
+   5,
+   "2026-06"
+  ],
+  "rq": [
+   "RQ4"
+  ],
   "lede": "Usually al-Qaeda’s core funds its affiliates. Here the UN reports money moving the other way, from the Sahel affiliate up the chain. That finding rests on a ransom, though, not on commodity revenue.",
   "chain": [
-   {"t": "The UN Monitoring Team reports a ~$50m ransom that financed JNIM’s 2026 offensive in Mali.", "kind": "reporting", "conf": "medium", "src": ["unMT38", "ransom"]},
-   {"t": "Part was “likely channelled to the broader Al-Qaida network” (S/2026/651).", "kind": "reporting", "conf": "medium", "src": ["unMT38"]},
-   {"t": "Routing is not described. The Actors diagram draws the transfer direct from JNIM and marks it “reported”.", "kind": "inferred", "conf": "low", "src": ["research"]},
-   {"t": "Nothing yet links gold, cattle or fuel revenue to transfers to the core. Cash and hawala leave no trace.", "kind": "inferred", "conf": "low", "src": ["research"]}
+   {
+    "t": "The UN Monitoring Team reports a ~$50m ransom that financed JNIM’s 2026 offensive in Mali.",
+    "kind": "reporting",
+    "conf": "medium",
+    "src": [
+     "unMT38",
+     "ransom"
+    ]
+   },
+   {
+    "t": "Part was “likely channelled to the broader Al-Qaida network” (S/2026/651).",
+    "kind": "reporting",
+    "conf": "medium",
+    "src": [
+     "unMT38"
+    ]
+   },
+   {
+    "t": "Routing is not described. The Actors diagram draws the transfer direct from JNIM and marks it “reported”.",
+    "kind": "inferred",
+    "conf": "low",
+    "src": [
+     "research"
+    ]
+   },
+   {
+    "t": "Nothing yet links gold, cattle or fuel revenue to transfers to the core. Cash and hawala leave no trace.",
+    "kind": "inferred",
+    "conf": "low",
+    "src": [
+     "research"
+    ]
+   }
   ],
-  "known": ["One reported upward transfer, from a UN source."],
-  "unknown": ["Any commodity-to-core link.", "The channel: cash, hawala or anything else."],
-  "next": ["Code every documented transfer in UN reports and designations into a network.", "Watch for digital-currency addresses on new UN or OFAC listings (RQ6)."],
+  "known": [
+   "One reported upward transfer, from a UN source."
+  ],
+  "unknown": [
+   "Any commodity-to-core link.",
+   "The channel: cash, hawala or anything else."
+  ],
+  "next": [
+   "Code every documented transfer in UN reports and designations into a network.",
+   "Watch for digital-currency addresses on new UN or OFAC listings (RQ6)."
+  ],
   "caution": "Diaspora remittances are not linked to armed groups in the sources and are not treated as such here."
  },
  {
@@ -151,24 +558,79 @@
   "title": "The Islamic State’s money chain",
   "dek": "How ISSP is funded through a Nigeria-based regional office",
   "period": "2023 – 2026",
-  "actors": ["ISSP"],
+  "actors": [
+   "ISSP"
+  ],
   "good": "money",
   "grade": "partly",
   "grade_label": "Structure documented · Sahel taxation thin",
   "photo": "",
-  "map": [15.0, 2.6, 7, "2026-10"],
-  "rq": ["RQ4", "RQ6"],
+  "map": [
+   15.0,
+   2.6,
+   7,
+   "2026-10"
+  ],
+  "rq": [
+   "RQ4",
+   "RQ6"
+  ],
   "lede": "The Islamic State’s Sahel branch is the poorer of the two jihadist economies. Its money comes partly through a managed chain from Nigeria, which sanctions now target.",
   "chain": [
-   {"t": "The Islamic State’s General Directorate of Provinces manages its affiliates. Its West Africa and Sahel office, Maktab al-Furqan, is likely Nigeria-based.", "kind": "reporting", "conf": "medium", "src": ["stateGDP", "gnetIS"]},
-   {"t": "Al-Furqan collects about half of ISWAP’s funds and redistributes some to the Sahel, mostly by hawala and online remittance.", "kind": "reporting", "conf": "medium", "src": ["gnetIS", "fatf25"]},
-   {"t": "22 Jun 2026: the US designates Islamic State financiers, including three Nigerian exchange firms. The head of the General Directorate, al-Minuki, was killed on 16 May 2026.", "kind": "records", "conf": "high", "src": ["isWAfin26"]},
-   {"t": "ISSP’s own taxation of the Ménaka and Tillabéri countryside is thinly documented. Weapons come through southern Libya.", "kind": "reporting", "conf": "low", "src": ["soufan", "armsSW"]},
-   {"t": "The Islamic State has used crypto (USDT on Tron) for fighters in Nigeria, but no Sahel wallet is public.", "kind": "reporting", "conf": "medium", "src": ["trmNigeria", "trmIS"]}
+   {
+    "t": "The Islamic State’s General Directorate of Provinces manages its affiliates. Its West Africa and Sahel office, Maktab al-Furqan, is likely Nigeria-based.",
+    "kind": "reporting",
+    "conf": "medium",
+    "src": [
+     "stateGDP",
+     "gnetIS"
+    ]
+   },
+   {
+    "t": "Al-Furqan collects about half of ISWAP’s funds and redistributes some to the Sahel, mostly by hawala and online remittance.",
+    "kind": "reporting",
+    "conf": "medium",
+    "src": [
+     "gnetIS",
+     "fatf25"
+    ]
+   },
+   {
+    "t": "22 Jun 2026: the US designates Islamic State financiers, including three Nigerian exchange firms. The head of the General Directorate, al-Minuki, was killed on 16 May 2026.",
+    "kind": "records",
+    "conf": "high",
+    "src": [
+     "isWAfin26"
+    ]
+   },
+   {
+    "t": "ISSP’s own taxation of the Ménaka and Tillabéri countryside is thinly documented. Weapons come through southern Libya.",
+    "kind": "reporting",
+    "conf": "low",
+    "src": [
+     "soufan",
+     "armsSW"
+    ]
+   },
+   {
+    "t": "The Islamic State has used crypto (USDT on Tron) for fighters in Nigeria, but no Sahel wallet is public.",
+    "kind": "reporting",
+    "conf": "medium",
+    "src": [
+     "trmNigeria",
+     "trmIS"
+    ]
+   }
   ],
-  "known": ["The structure of the chain, and the 2026 designations."],
-  "unknown": ["How much reaches ISSP, and through which channel."],
-  "next": ["Track OFAC listings for digital-currency addresses on al-Furqan entities."],
+  "known": [
+   "The structure of the chain, and the 2026 designations."
+  ],
+  "unknown": [
+   "How much reaches ISSP, and through which channel."
+  ],
+  "next": [
+   "Track OFAC listings for digital-currency addresses on al-Furqan entities."
+  ],
   "caution": "Nigerian exchange firms are described as sanctioned only where OFAC has designated them."
  }
 ]

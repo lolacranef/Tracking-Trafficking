@@ -57,7 +57,7 @@ function cases() {
         </aside>
       </div>
       <footer class="case-foot"><p class="fine">⚑ ${esc(c.caution)}</p>
-        <div class="case-acts"><button class="pill solid" data-mapview="${c.map.join(',')}">See it on the map →</button>${good}${c.rq.map((q) => `<button class="pill ghostpill" data-rq="${q}">${q}</button>`).join('')}</div></footer>
+        <div class="case-acts">${c.map ? `<button class="pill solid" data-mapview="${c.map.join(',')}">See it on the map →</button>` : ''}${good}${c.rq.map((q) => `<button class="pill ghostpill" data-rq="${q}">${q}</button>`).join('')}</div></footer>
     </article>`;
   }).join('');
   // highlight the case in view
