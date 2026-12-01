@@ -66,7 +66,7 @@ function renderImagery() {
   if (tL) map.removeLayer(tL); if (tR) map.removeLayer(tR);
   tL = tile(state.layer, state.L, 'imgL').addTo(map);
   tR = tile(state.layer, state.R, 'imgR').addTo(map);
-  $('layer').value = state.layer; $('dateL').value = state.L; $('dateR').value = state.R;
+  $('dateL').value = state.L; $('dateR').value = state.R; syncImgUI();
   const dated = IMG[state.layer].dated;
   $('tbDates').classList.toggle('off', !dated);
   const on = state.swipe && dated;
@@ -417,7 +417,29 @@ function play() {
 $('playBtn').addEventListener('click', play);
 
 // ---------------------------------------------------------------- toolbar
-$('layer').addEventListener('change', (e) => { state.layer = e.target.value; renderImagery(); });
+// ---------------------------------------------------------------- compact imagery control
+const IMGNAME = { ESRI: 'High-res mosaic', HLS_S30: 'Sentinel-2', HLS_L30: 'Landsat 8/9', VIIRS: 'VIIRS true colour', BM: 'Night lights' };
+const fmtD = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+function syncImgUI() {
+  const dated = IMG[state.layer].dated;
+  document.querySelectorAll('#layerList input').forEach((r) => { r.checked = r.value === state.layer; });
+  $('imgName').textContent = IMGNAME[state.layer]; $('imgSw').className = 'tb-sw lsw sw-' + state.layer;
+  $('dateChip').hidden = !dated; $('chipL').textContent = state.swipe ? fmtD(state.L) : ''; $('chipR').textContent = fmtD(state.R);
+  $('dateChip').classList.toggle('single', !state.swipe);
+  $('dateSec').hidden = !dated; $('swipeToggle').checked = state.swipe;
+  $('detectBtn').hidden = !dated;
+}
+function togglePanel(open) { const p = $('imgPanel'), o = open === undefined ? p.hidden : open; p.hidden = !o; $('imgBtn').setAttribute('aria-expanded', o); }
+$('imgBtn').addEventListener('click', (e) => { e.stopPropagation(); togglePanel(); });
+$('dateChip').addEventListener('click', (e) => { e.stopPropagation(); togglePanel(true); $('dateL').focus(); });
+$('imgPanel').addEventListener('click', (e) => e.stopPropagation());
+document.addEventListener('click', () => togglePanel(false));
+$('layerList').addEventListener('change', (e) => {
+  const was = IMG[state.layer].dated; state.layer = e.target.value;
+  if (IMG[state.layer].dated && !was) state.swipe = true;   // dated imagery: start in compare mode
+  renderImagery();
+});
+$('swipeToggle').addEventListener('change', (e) => { state.swipe = e.target.checked; renderImagery(); });
 $('dateL').addEventListener('change', (e) => { state.L = e.target.value; renderImagery(); });
 $('dateR').addEventListener('change', (e) => { state.R = e.target.value; renderImagery(); });
 document.querySelectorAll('.date-pick button').forEach((b) => b.addEventListener('click', () => {
@@ -494,7 +516,7 @@ $('helpClose').addEventListener('click', closeHelp);
 $('helpGo').addEventListener('click', () => { closeHelp(); goTo(0); });
 help.addEventListener('click', (e) => { if (e.target === help) closeHelp(); });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { if (!help.hidden) closeHelp(); $('lightbox').hidden = true; $('orgModal').hidden = true; }
+  if (e.key === 'Escape') { togglePanel(false); if (!help.hidden) closeHelp(); $('lightbox').hidden = true; $('orgModal').hidden = true; }
   if (e.target.matches('input, select, textarea, #chart')) return;
   if (e.key === 'ArrowRight' && e.altKey) goTo(state.step + 1);
   if (e.key === 'ArrowLeft' && e.altKey) goTo(state.step - 1);
@@ -576,7 +598,7 @@ map.createPane('change').style.zIndex = 300;
 let changeLayer = null, changeCache = null;
 const WMS3857 = 'https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:3857&FORMAT=image/png';
 function loadImg(url) { return new Promise((ok, no) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => ok(im); im.onerror = no; im.src = url; }); }
-function detectEnabled() { const on = IMG[state.layer].dated && map.getZoom() >= 7.5; $('detectBtn').disabled = !on; $('detectBtn').title = on ? 'Compare the Before and After images pixel by pixel' : 'Choose dated imagery (Sentinel-2 or Landsat) and zoom in to use'; }
+function detectEnabled() { const on = IMG[state.layer].dated && map.getZoom() >= 7.5; $('detectBtn').hidden = !IMG[state.layer].dated; $('detectBtn').disabled = !on; $('detectBtn').title = on ? 'Compare the Before and After images pixel by pixel' : 'Choose dated imagery (Sentinel-2 or Landsat) and zoom in to use'; }
 map.on('zoomend', detectEnabled);
 async function detectChange() {
   const c = IMG[state.layer]; if (!c.dated) return;
@@ -630,8 +652,8 @@ function viewHash() {
 $('shareBtn').addEventListener('click', () => {
   const url = location.href.split('#')[0] + viewHash();
   history.replaceState(null, '', viewHash());
-  (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => { $('shareBtn').textContent = 'Link copied'; }, () => { $('shareBtn').textContent = 'Link in address bar'; });
-  setTimeout(() => { $('shareBtn').textContent = 'Share view'; }, 1800);
+  (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => { $('shareLbl').textContent = 'Copied'; }, () => { $('shareLbl').textContent = 'In address bar'; });
+  setTimeout(() => { $('shareLbl').textContent = 'Share'; }, 1800);
 });
 function applyHash() {
   const h = new URLSearchParams(location.hash.slice(1)); if (!h.get('v')) return false;
