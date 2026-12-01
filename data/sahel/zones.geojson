@@ -1,0 +1,922 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "bamako",
+    "name": "Bamako and its ring",
+    "actors": [
+     "STATE"
+    ],
+    "level": "control",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "The capital stays under junta control, protected by Africa Corps, but JNIM’s fuel blockade (since Sep 2025) and the 25 Apr 2026 attack that killed the defence minister show the ring is porous.",
+    "src": [
+     "blockadeWiki",
+     "offensives"
+    ],
+    "radius_km": 70
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8,
+     12.64
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "ouaga",
+    "name": "Ouagadougou",
+    "actors": [
+     "STATE"
+    ],
+    "level": "control",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "Burkinabè junta seat.",
+    "src": [
+     "crisis"
+    ],
+    "radius_km": 50
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.53,
+     12.37
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "niamey",
+    "name": "Niamey",
+    "actors": [
+     "STATE"
+    ],
+    "level": "control",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "Nigerien junta seat.",
+    "src": [
+     "crisis"
+    ],
+    "radius_km": 45
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.11,
+     13.51
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "kidal-pre",
+    "name": "Kidal region (Adrar des Ifoghas)",
+    "actors": [
+     "FLA",
+     "STATE"
+    ],
+    "level": "contested",
+    "until": "2026-04-26",
+    "conf": "medium",
+    "kind": "reporting",
+    "note": "From Nov 2023 the army and Wagner/Africa Corps held Kidal town and the Tessalit–Aguelhok posts; the separatists kept the countryside.",
+    "src": [
+     "offensives"
+    ]
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1,
+       17.7
+      ],
+      [
+       2,
+       17.3
+      ],
+      [
+       4.2,
+       18.3
+      ],
+      [
+       4.2,
+       19.8
+      ],
+      [
+       3.2,
+       20.6
+      ],
+      [
+       1.2,
+       21.2
+      ],
+      [
+       -0.8,
+       20
+      ],
+      [
+       -1,
+       17.7
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "kidal-post",
+    "name": "Kidal region (Adrar des Ifoghas)",
+    "actors": [
+     "FLA"
+    ],
+    "level": "control",
+    "since": "2026-04-26",
+    "until": "2026-10-06",
+    "conf": "medium",
+    "kind": "reporting",
+    "note": "After the coordinated JNIM–FLA offensive of 25–26 Apr 2026, Africa Corps negotiated its exit from Kidal, Aguelhok and Tessalit. The FLA holds Kidal; JNIM fights alongside it but the two are distinct.",
+    "src": [
+     "offensives",
+     "bbcKidal"
+    ]
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1,
+       17.7
+      ],
+      [
+       2,
+       17.3
+      ],
+      [
+       4.2,
+       18.3
+      ],
+      [
+       4.2,
+       19.8
+      ],
+      [
+       3.2,
+       20.6
+      ],
+      [
+       1.2,
+       21.2
+      ],
+      [
+       -0.8,
+       20
+      ],
+      [
+       -1,
+       17.7
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "kidal-oct",
+    "name": "Kidal region (Adrar des Ifoghas)",
+    "actors": [
+     "FLA",
+     "STATE"
+    ],
+    "level": "contested",
+    "since": "2026-10-06",
+    "conf": "medium",
+    "kind": "reporting",
+    "note": "On 6 Oct 2026 the FLA announced a “controlled withdrawal” and the army re-entered Kidal town with Africa Corps after air–ground operations. Analysts call it symbolic: the countryside, Tessalit and Tinzaouaten remain rebel and JNIM support zones.",
+    "src": [
+     "dwKidal",
+     "offensives"
+    ]
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1,
+       17.7
+      ],
+      [
+       2,
+       17.3
+      ],
+      [
+       4.2,
+       18.3
+      ],
+      [
+       4.2,
+       19.8
+      ],
+      [
+       3.2,
+       20.6
+      ],
+      [
+       1.2,
+       21.2
+      ],
+      [
+       -0.8,
+       20
+      ],
+      [
+       -1,
+       17.7
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "menaka",
+    "name": "Ménaka region (countryside)",
+    "actors": [
+     "ISSP"
+    ],
+    "level": "control",
+    "since": "2023-03-01",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "ISSP has held most of the region since early 2023; Ménaka town itself stays with the army and Africa Corps. ISSP killed at least 48 people in villages here in Oct 2026.",
+    "src": [
+     "soufan",
+     "menaka"
+    ]
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       1.3,
+       14.95
+      ],
+      [
+       2.6,
+       14.75
+      ],
+      [
+       4.2,
+       15.6
+      ],
+      [
+       4.3,
+       17
+      ],
+      [
+       3,
+       17.2
+      ],
+      [
+       1.8,
+       16.6
+      ],
+      [
+       1,
+       15.8
+      ],
+      [
+       1.3,
+       14.95
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "oudalan",
+    "name": "Oudalan / Séno (NE Burkina Faso)",
+    "actors": [
+     "JNIM",
+     "ISSP"
+    ],
+    "level": "contested",
+    "conf": "medium",
+    "kind": "reporting",
+    "note": "Both jihadist groups contest this area and clash with each other (inter-jihadi skirmishes).",
+    "src": [
+     "ctp",
+     "sahelwatch"
+    ]
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -0.4,
+       14.2
+      ],
+      [
+       0.4,
+       14
+      ],
+      [
+       1.1,
+       14.6
+      ],
+      [
+       0.7,
+       15.1
+      ],
+      [
+       -0.3,
+       15.1
+      ],
+      [
+       -0.4,
+       14.2
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "tillaberi",
+    "name": "Tillabéri north / Ansongo–Labbezanga",
+    "actors": [
+     "ISSP",
+     "JNIM"
+    ],
+    "level": "contested",
+    "conf": "medium",
+    "kind": "reporting",
+    "note": "Niger’s deadliest region. ISSP is strongest here, and its rivalry with JNIM shifted to Tillabéri and Dosso in 2026.",
+    "src": [
+     "sahelwatch",
+     "soufan"
+    ]
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0.2,
+       14.05
+      ],
+      [
+       1.4,
+       13.65
+      ],
+      [
+       2.8,
+       14.2
+      ],
+      [
+       4,
+       15.1
+      ],
+      [
+       2.6,
+       14.75
+      ],
+      [
+       1.3,
+       14.95
+      ],
+      [
+       0.5,
+       15
+      ],
+      [
+       0.2,
+       14.05
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "central-mali",
+    "name": "Central Mali: inner Niger delta, Bandiagara, Koro, Douentza",
+    "actors": [
+     "JNIM"
+    ],
+    "level": "control",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "Katiba Macina’s heartland. JNIM governs the countryside (courts, zakat, movement rules); the army holds towns such as Mopti–Sévaré, Bandiagara and Douentza.",
+    "src": [
+     "crisis",
+     "ctp",
+     "jied"
+    ]
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -6,
+       13.6
+      ],
+      [
+       -4.6,
+       13.3
+      ],
+      [
+       -3,
+       13.4
+      ],
+      [
+       -1.9,
+       14.2
+      ],
+      [
+       -1.6,
+       15.2
+      ],
+      [
+       -2.6,
+       15.7
+      ],
+      [
+       -4.4,
+       15.7
+      ],
+      [
+       -5.6,
+       15.2
+      ],
+      [
+       -6.3,
+       14.4
+      ],
+      [
+       -6,
+       13.6
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "n-burkina",
+    "name": "Northern & north-central Burkina Faso (Soum, Sahel)",
+    "actors": [
+     "JNIM"
+    ],
+    "level": "control",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "Djibo and Dori remain state-held but besieged; JNIM moves freely through Soum. Estimates of JNIM control in Burkina range from ~40% “effective control” to 60% “influence or control”, depending on definition.",
+    "src": [
+     "ctp",
+     "crisis",
+     "research"
+    ]
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2.4,
+       13.2
+      ],
+      [
+       -0.9,
+       12.9
+      ],
+      [
+       0.4,
+       13.3
+      ],
+      [
+       0.3,
+       14
+      ],
+      [
+       -0.4,
+       14.2
+      ],
+      [
+       -1,
+       14.8
+      ],
+      [
+       -2,
+       14.6
+      ],
+      [
+       -2.6,
+       14
+      ],
+      [
+       -2.4,
+       13.2
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "e-burkina",
+    "name": "Eastern Burkina Faso (Est region, Arly)",
+    "actors": [
+     "JNIM"
+    ],
+    "level": "control",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "JNIM’s launchpad toward Benin and Togo; Crisis Group reports it may become a mantiqa (administrative region) of its own.",
+    "src": [
+     "crisis",
+     "acledBenin",
+     "adf"
+    ]
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -0.2,
+       11.1
+      ],
+      [
+       1,
+       11
+      ],
+      [
+       2.3,
+       11.4
+      ],
+      [
+       2.4,
+       12.3
+      ],
+      [
+       1.6,
+       13
+      ],
+      [
+       0.4,
+       13.1
+      ],
+      [
+       -0.3,
+       12.4
+      ],
+      [
+       -0.2,
+       11.1
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "sw-niger",
+    "name": "South-west Niger (Torodi, Say, Park W)",
+    "actors": [
+     "JNIM"
+    ],
+    "level": "influence",
+    "conf": "medium",
+    "kind": "reporting",
+    "note": "JNIM stages regular attacks here and uses it as a staging ground toward the Benin–Nigeria border.",
+    "src": [
+     "acledBenin",
+     "crisis"
+    ]
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       1.2,
+       12.2
+      ],
+      [
+       2.4,
+       12.3
+      ],
+      [
+       2.9,
+       13
+      ],
+      [
+       1.9,
+       13.4
+      ],
+      [
+       1.1,
+       13
+      ],
+      [
+       1.2,
+       12.2
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "wap",
+    "name": "W-Arly-Pendjari parks, northern Benin & Togo",
+    "actors": [
+     "JNIM"
+    ],
+    "level": "influence",
+    "since": "2022-01-01",
+    "conf": "medium",
+    "kind": "reporting",
+    "note": "JNIM took near-complete control of Benin’s part of Park W in 2022 and has consolidated in northern Benin and southern Dosso since 2024. Attacks in northern Benin rose from 22 (2021) to 176 (2024).",
+    "src": [
+     "acledBenin",
+     "clingWAP",
+     "adf"
+    ]
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       0,
+       11.1
+      ],
+      [
+       1,
+       11
+      ],
+      [
+       2.3,
+       11.4
+      ],
+      [
+       2.4,
+       12.2
+      ],
+      [
+       3,
+       11.9
+      ],
+      [
+       3.7,
+       11.6
+      ],
+      [
+       3.6,
+       10.9
+      ],
+      [
+       2.4,
+       10.5
+      ],
+      [
+       1,
+       10.4
+      ],
+      [
+       0.2,
+       10.6
+      ],
+      [
+       0,
+       11.1
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "w-burkina",
+    "name": "Western Burkina Faso (Boucle du Mouhoun)",
+    "actors": [
+     "JNIM"
+    ],
+    "level": "influence",
+    "conf": "medium",
+    "kind": "reporting",
+    "note": "Katiba Macina operates into western Burkina; Crisis Group lists the west among JNIM’s held swathes.",
+    "src": [
+     "ctp",
+     "crisis"
+    ]
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -5.2,
+       11.5
+      ],
+      [
+       -3.6,
+       11
+      ],
+      [
+       -2.6,
+       11.6
+      ],
+      [
+       -2.6,
+       13
+      ],
+      [
+       -3.6,
+       13.6
+      ],
+      [
+       -4.6,
+       13.3
+      ],
+      [
+       -5.4,
+       12.4
+      ],
+      [
+       -5.2,
+       11.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "n-mali",
+    "name": "Timbuktu countryside & Gourma",
+    "actors": [
+     "JNIM"
+    ],
+    "level": "influence",
+    "conf": "medium",
+    "kind": "reporting",
+    "note": "JNIM controls “vast areas in northern Mali”; the army and Africa Corps hold Timbuktu and Gao towns. Tessit (Apr 2026) and Ber were abandoned by the state.",
+    "src": [
+     "crisis",
+     "offensives"
+    ]
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -5.5,
+       15.7
+      ],
+      [
+       -2.6,
+       15.7
+      ],
+      [
+       -1.6,
+       15.2
+      ],
+      [
+       -0.2,
+       15.4
+      ],
+      [
+       0.4,
+       16.6
+      ],
+      [
+       -1,
+       17.6
+      ],
+      [
+       -3,
+       17.4
+      ],
+      [
+       -5,
+       16.8
+      ],
+      [
+       -5.5,
+       15.7
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "sw-mali",
+    "name": "Southern & western Mali (the blockade belt)",
+    "actors": [
+     "JNIM"
+    ],
+    "level": "influence",
+    "since": "2025-09-03",
+    "conf": "low",
+    "kind": "inferred",
+    "note": "INFERRED: the area across which JNIM has enforced its fuel blockade on the Senegal, Guinea and Côte d’Ivoire road axes since Sep 2025. It marks interdiction reach, not administration.",
+    "src": [
+     "blockadeWiki",
+     "seneweb",
+     "crisis"
+    ]
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -12,
+       13
+      ],
+      [
+       -10.5,
+       12.2
+      ],
+      [
+       -8.6,
+       11.2
+      ],
+      [
+       -6.6,
+       10.6
+      ],
+      [
+       -5.2,
+       10.6
+      ],
+      [
+       -5,
+       11.6
+      ],
+      [
+       -5.6,
+       12.8
+      ],
+      [
+       -6.3,
+       13.6
+      ],
+      [
+       -7.5,
+       14.6
+      ],
+      [
+       -9.5,
+       15.4
+      ],
+      [
+       -11.5,
+       15.2
+      ],
+      [
+       -12,
+       13
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

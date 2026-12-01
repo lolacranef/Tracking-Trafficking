@@ -1,0 +1,392 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "rn1",
+    "type": "fuel-block",
+    "name": "Dakar–Kayes–Bamako fuel axis (RN1)",
+    "actor": "JNIM",
+    "since": "2025-09-14",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "JNIM ambushed 80+ tankers near Kayes on 14 Sep 2025 and wiped out a convoy between Diboli and Kayes on 29 Jan 2026. More than 300 tankers had been destroyed across the blockade by Jun 2026.",
+    "src": [
+     "asaKayes",
+     "seneweb",
+     "escort"
+    ],
+    "greatCircle": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -12.22,
+      14.46
+     ],
+     [
+      -11.98,
+      14.53
+     ],
+     [
+      -11.43,
+      14.45
+     ],
+     [
+      -10.3,
+      13.9
+     ],
+     [
+      -9.49,
+      13.04
+     ],
+     [
+      -8,
+      12.64
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "ci-axis",
+    "type": "fuel-block",
+    "name": "Côte d’Ivoire–Sikasso–Bamako fuel axis",
+    "actor": "JNIM",
+    "since": "2025-09-03",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "Attack geolocated to Fachoribougou (6 Nov 2025). Escorted convoys from Côte d’Ivoire via Bougouni kept Bamako supplied: 1,200+ tankers by early 2026, 900+ on 30 Aug 2026 alone.",
+    "src": [
+     "blockadeWiki",
+     "escort"
+    ],
+    "greatCircle": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -5.62,
+      10.48
+     ],
+     [
+      -5.65,
+      10.9
+     ],
+     [
+      -5.67,
+      11.32
+     ],
+     [
+      -7.48,
+      11.42
+     ],
+     [
+      -8,
+      12.64
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "wap-fuel",
+    "type": "fuel-smuggle",
+    "name": "Benin → Burkina fuel smuggling via the parks",
+    "actor": "JNIM",
+    "conf": "medium",
+    "kind": "reporting",
+    "note": "Subsidised Nigerian fuel is smuggled through Benin and carried in jerry cans across the W-Arly-Pendjari parks; smugglers supply JNIM in exchange for passage. UNODC maps four such fuel routes into the Sahel.",
+    "src": [
+     "gitocRB6",
+     "unodcFuel"
+    ],
+    "greatCircle": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      3.39,
+      11.86
+     ],
+     [
+      2.7,
+      11.7
+     ],
+     [
+      1.79,
+      12.07
+     ],
+     [
+      0.35,
+      12.06
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "cattle",
+    "type": "cattle",
+    "name": "Stolen-cattle corridor to coastal markets",
+    "actor": "JNIM",
+    "conf": "low",
+    "kind": "inferred",
+    "note": "INFERRED route: cattle taken in Burkina (by JNIM and also by state-armed VDP militias) are laundered through markets in Upper West Ghana and Bounkani, then sold south. Clingendael calls the coastal leg a knowledge gap, so this line is illustrative.",
+    "src": [
+     "gitocCattle",
+     "clingCattle",
+     "research"
+    ],
+    "greatCircle": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -1.6,
+      13.8
+     ],
+     [
+      -2.3,
+      12.6
+     ],
+     [
+      -2.9,
+      11.4
+     ],
+     [
+      -2.62,
+      10.99
+     ],
+     [
+      -2.5,
+      10.06
+     ],
+     [
+      -1.9,
+      8.2
+     ],
+     [
+      -1.62,
+      6.69
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "cattle-bouna",
+    "type": "cattle",
+    "name": "Branch via Bounkani (Côte d’Ivoire)",
+    "actor": "JNIM",
+    "conf": "low",
+    "kind": "inferred",
+    "note": "See main cattle corridor.",
+    "src": [
+     "gitocCattle"
+    ],
+    "greatCircle": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -2.9,
+      11.4
+     ],
+     [
+      -3.1,
+      10.3
+     ],
+     [
+      -3,
+      9.27
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "timber",
+    "type": "timber",
+    "name": "Kosso rosewood: Bamako depots → port of Dakar → China",
+    "actor": null,
+    "conf": "high",
+    "kind": "reporting",
+    "note": "EIA: kosso grows in Kayes, Koulikoro and Sikasso; logs were trucked from depots outside Bamako to Dakar (a three-day trip) and shipped to China despite a 2020 ban: ~148,000 t (≈220,000 trees) from May 2020 to Mar 2022. The beneficiaries named are traders and officials, not JNIM.",
+    "src": [
+     "eia"
+    ],
+    "greatCircle": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -8,
+      12.64
+     ],
+     [
+      -9.49,
+      13.04
+     ],
+     [
+      -11.43,
+      14.45
+     ],
+     [
+      -12.22,
+      14.46
+     ],
+     [
+      -14.5,
+      14.6
+     ],
+     [
+      -17.44,
+      14.69
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "dori-sebba",
+    "type": "convoy",
+    "name": "Dori–Sebba convoy route",
+    "actor": "JNIM",
+    "conf": "medium",
+    "kind": "satellite",
+    "note": "Human Rights Watch documented burned hamlets along this route with satellite imagery. Free 30 m imagery here shows only burn scars, so use 10 m Sentinel-2 or FIRMS fire data to test it.",
+    "src": [
+     "hrw",
+     "research"
+    ],
+    "greatCircle": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.03,
+      14.03
+     ],
+     [
+      0.2,
+      13.75
+     ],
+     [
+      0.53,
+      13.43
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "g-uga",
+    "type": "gold-export",
+    "name": "Gold: Mali → Entebbe, Uganda (Thaba Investments)",
+    "actor": null,
+    "since": "2024-11-07",
+    "conf": "medium",
+    "kind": "records",
+    "note": "61 customs shipments of unwrought gold (HS 7108), Nov 2024 – Feb 2026, all to Thaba Investments. Sayari marks Thaba as “possibly the same as” African Gold Refinery (OFAC SDN 32791). Thaba and Alain Goetz deny any link. Treat as a lead.",
+    "src": [
+     "sayariThaba",
+     "sayariAGR",
+     "treasury",
+     "bloomberg"
+    ],
+    "greatCircle": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -8,
+      12.64
+     ],
+     [
+      32.44,
+      0.05
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "g-ind",
+    "type": "gold-export",
+    "name": "Gold doré: Mali → Indian refiners",
+    "actor": null,
+    "since": "2023-05-24",
+    "until": "2024-01-01",
+    "conf": "medium",
+    "kind": "records",
+    "note": "26 shipments in 2023 to Bright Metal Refiners, Precious Metals Refiners and Agnis Bullion House (destination city approximate).",
+    "src": [
+     "sayariIndia"
+    ],
+    "greatCircle": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -8,
+      12.64
+     ],
+     [
+      72.88,
+      19.08
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "g-tur",
+    "type": "gold-export",
+    "name": "Gold: Mali → Istanbul",
+    "actor": null,
+    "since": "2019-05-30",
+    "until": "2022-07-01",
+    "conf": "medium",
+    "kind": "records",
+    "note": "17 shipments, 2019–2022, mainly Raffinerie d’Or Marena Gold Mali → Turan Kıymetli Madenler.",
+    "src": [
+     "sayariTurkey"
+    ],
+    "greatCircle": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -8,
+      12.64
+     ],
+     [
+      28.98,
+      41.01
+     ]
+    ]
+   }
+  }
+ ]
+}

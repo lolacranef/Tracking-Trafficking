@@ -81,7 +81,89 @@ function list() {
 }
 $('clist').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (!b) return; select(state.c === b.dataset.c ? null : b.dataset.c); });
 $('showAll').addEventListener('click', () => select(null));
-function select(c) { state.c = c; state.route = null; list(); render(); detail(); drawNet(); if (c) fitTo(ROUTES.filter((r) => r.c === c)); }
+function select(c) { state.c = c; state.route = null; 
+// ---------------------------------------------------------------- mirror statistics (UN Comtrade, HS 7108)
+function mirrorHTML() {
+  const M = window.MIRROR, yrs = M.years, rows = Object.values(M.reporters).map((r) => {
+    const by = Object.fromEntries(yrs.map((y) => [y, { d: 0, p: 0 }]));
+    r.pairs.forEach((p) => { const b = by[p.year]; if (b) { b.d += p.declared_exports_usd; b.p += p.partner_imports_usd; } });
+    const top = r.pairs.filter((p) => p.partner_imports_usd - p.declared_exports_usd > 1e8).sort((a, b) => (b.partner_imports_usd - b.declared_exports_usd) - (a.partner_imports_usd - a.declared_exports_usd)).slice(0, 2);
+    return { name: r.name, by, top };
+  });
+  const max = Math.max(...rows.flatMap((r) => yrs.map((y) => Math.max(r.by[y].d, r.by[y].p))));
+  const W = 268, H = 64, bw = (W - 10) / yrs.length;
+  const chart = (r) => `<svg width="${W}" height="${H + 14}" class="mchart">${yrs.map((y, i) => {
+    const x = 6 + i * bw, hd = (r.by[y].d / max) * H, hp = (r.by[y].p / max) * H;
+    return `<g><title>${y}: declared $${(r.by[y].d / 1e9).toFixed(2)}bn · partners recorded $${(r.by[y].p / 1e9).toFixed(2)}bn</title>
+      <rect x="${x}" y="${H - hd}" width="${bw / 2 - 2}" height="${Math.max(hd, 1)}" rx="2" fill="#9aa3b5"/>
+      <rect x="${x + bw / 2}" y="${H - hp}" width="${bw / 2 - 2}" height="${Math.max(hp, 1)}" rx="2" fill="#f6e3a7"/>
+      <text x="${x + bw / 2 - 1}" y="${H + 12}" text-anchor="middle">${String(y).slice(2)}</text></g>`;
+  }).join('')}</svg>`;
+  return `<h4>Mirror check · UN Comtrade (RQ5)</h4>
+    <p class="fine"><span class="lg" style="background:#9aa3b5"></span>What the country declared exporting · <span class="lg" style="background:#f6e3a7"></span>What partners recorded importing from it. Bars share one scale (max $${(max / 1e9).toFixed(1)}bn). Hover for values.</p>
+    ${rows.map((r) => `<div class="mrow"><b>${esc(r.name)}</b>${chart(r)}${r.top.map((p) => `<small>${p.year} · ${esc(p.partner)}: declared $${(p.declared_exports_usd / 1e6).toFixed(0)}m, recorded $${(p.partner_imports_usd / 1e6).toFixed(0)}m</small>`).join('')}</div>`).join('')}
+    <p class="fine">Gaps can also reflect transit, re-exports and valuation differences; 2024 partner data are incomplete. <a href="downloads/gold-mirror-statistics.csv" download>Download the table</a>.</p>`;
+}
+
+// ---------------------------------------------------------------- companies (Sayari + OFAC)
+const ENT = window.ENTITIES || { nodes: [], edges: [] };
+const EN = Object.fromEntries(ENT.nodes.map((n) => [n.id, n]));
+let netMode = 'goods', entSel = null;
+const sanctioned = (n) => n.flags.some((f) => /OFAC SDN/.test(f));
+const linked = (n) => n.flags.some((f) => /sanctioned|Possibly same/i.test(f)) && !sanctioned(n);
+function entList(filter = '') {
+  const q = filter.toLowerCase();
+  $('entList').innerHTML = ENT.nodes.filter((n) => (n.name + n.role + n.country).toLowerCase().includes(q)).map((n) => `
+    <li><button data-ent="${n.id}" class="${entSel === n.id ? 'on' : ''}"><span class="eflag ${sanctioned(n) ? 'sdn' : linked(n) ? 'lnk' : ''}"></span>
+      <span><b>${esc(n.name)}</b><small>${esc(n.role)} · ${esc(n.country)}</small></span></button></li>`).join('');
+}
+function entDetail(id) {
+  entSel = id; entList($('entSearch').value); const n = EN[id]; if (!n) return;
+  const rel = ENT.edges.filter((e) => e.from === id || e.to === id);
+  $('entDetail').innerHTML = `<div class="dcard"><span class="pp-actor">${esc(n.role)} · ${esc(n.country)}</span><h4 style="text-transform:none;letter-spacing:-.02em;font-size:16px;color:#fff">${esc(n.name)}</h4>
+    <div class="eflags">${n.flags.map((f) => `<span class="echip ${/OFAC SDN/.test(f) ? 'sdn' : /sanction|Possibly/i.test(f) ? 'lnk' : ''}">${esc(f)}</span>`).join('')}</div>
+    <p>${esc(n.note)}</p>
+    <h4>Connections</h4><ul class="llist">${rel.map((e) => { const o = EN[e.from === id ? e.to : e.from]; return `<li><span class="dot" style="background:${e.type === 'ships_to' ? '#f6e3a7' : '#ff6b6b'}"></span><div><button class="linkbtn inl" data-ent="${o.id}">${esc(o.name)}</button> · ${esc(e.type.replace(/_/g, ' '))}${e.from === id ? ' →' : ' ←'}<small>${esc(e.detail)}</small></div></li>`; }).join('')}</ul>
+    ${n.sayari ? `<p class="fine"><a href="https://graph.sayari.com/resource/entity/${n.sayari}" target="_blank" rel="noopener">Open in Sayari Graph ↗</a></p>` : ''}</div>`;
+  drawCompanyNet();
+}
+const COLS = [['mli-consignors', 'bfa-consignors', 'diamant', 'africagold', 'memas', 'marena'], ['thaba', 'bright', 'pmr', 'agnis', 'turan', 'soroma'],
+  ['ferrari-me', 'elite', 'konti', 'rona', 'nil', 'zirve', 'berolina', 'ferrari-asia'], ['agr', 'goetz', 'goetzgold']];
+const COLH = ['EXPORTERS', 'REFINERS & BUYERS', 'ONWARD CONSIGNEES', 'SANCTIONED NETWORK (OFAC)'];
+function drawCompanyNet() {
+  const box = $('net'), w = box.clientWidth, h = box.clientHeight, pos = {}, nw = Math.min(210, w / 4 - 24);
+  COLS.forEach((col, ci) => { const top = 20, gap = (h - top) / col.length; col.forEach((id, i) => { pos[id] = { x: 8 + ci * (w - nw - 16) / 3, y: top + gap * i + gap / 2 }; }); });
+  const curve = (a, b) => { const x1 = a.x + nw, x2 = b.x, back = x2 < x1; const xa = back ? a.x : x1, xb = back ? b.x + nw : x2; return `M${xa},${a.y} C${(xa + xb) / 2},${a.y} ${(xa + xb) / 2},${b.y} ${xb},${b.y}`; };
+  let s = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">`;
+  ENT.edges.forEach((e) => {
+    const a = pos[e.from], b = pos[e.to]; if (!a || !b) return;
+    const on = !entSel || e.from === entSel || e.to === entSel, col = e.type === 'ships_to' ? '#f6e3a7' : '#ff6b6b';
+    s += `<path d="${curve(a, b)}" stroke="${col}" stroke-width="${on ? 1.8 : 1}" fill="none" opacity="${on ? .9 : .12}" ${e.type === 'possibly_same_as' ? 'stroke-dasharray="4 4"' : ''}><title>${esc(EN[e.from].name)} → ${esc(EN[e.to].name)}: ${esc(e.detail)}</title></path>`;
+  });
+  Object.entries(pos).forEach(([id, p]) => {
+    const n = EN[id], cls = sanctioned(n) ? 'sdn' : linked(n) ? 'lnk' : '', on = !entSel || id === entSel || ENT.edges.some((e) => (e.from === entSel && e.to === id) || (e.to === entSel && e.from === id));
+    s += `<g class="en ${cls}${id === entSel ? ' sel' : ''}" data-ent="${id}" style="opacity:${on ? 1 : .35}"><rect x="${p.x}" y="${p.y - 11}" width="${nw}" height="22" rx="11"/><text x="${p.x + 12}" y="${p.y + 4}">${esc(n.name.length > 30 ? n.name.slice(0, 29) + '…' : n.name)}</text></g>`;
+  });
+  COLS.forEach((c, ci) => { s += `<text class="colh" x="${8 + ci * (w - nw - 16) / 3}" y="10">${COLH[ci]}</text>`; });
+  box.innerHTML = s + '</svg>';
+}
+function drawNet() { if (netMode === 'companies') drawCompanyNet(); else drawGoodsNet(); }
+$('net').addEventListener('click', (e) => { if (netMode !== 'companies') return; const g = e.target.closest('[data-ent]'); if (g) entDetail(g.dataset.ent); });
+document.addEventListener('click', (e) => { const b = e.target.closest('#entList [data-ent], #entDetail [data-ent]'); if (b) entDetail(b.dataset.ent); });
+$('entSearch').addEventListener('input', (e) => entList(e.target.value));
+document.querySelectorAll('[data-ftab]').forEach((t) => t.addEventListener('click', () => {
+  document.querySelectorAll('[data-ftab]').forEach((x) => x.classList.toggle('active', x === t));
+  document.querySelectorAll('.flows-panel').forEach((p) => p.classList.toggle('active', p.id === 'fpanel-' + t.dataset.ftab));
+  netMode = t.dataset.ftab === 'companies' ? 'companies' : 'goods';
+  $('netKicker').textContent = netMode === 'companies' ? 'Company network' : 'Connections';
+  $('netTitle').textContent = netMode === 'companies' ? 'Who buys Sahel gold, and who they are linked to' : 'How each flow reaches the groups';
+  $('netHint').textContent = netMode === 'companies' ? 'Gold lines = trade records · red = control or identity links · click a company' : 'Line weight = confidence · hover a line for the evidence';
+  if (netMode === 'companies' && state.c !== 'gold') select('gold');
+  drawNet();
+}));
+entList();
+
+list(); render(); detail(); drawNet(); if (c) fitTo(ROUTES.filter((r) => r.c === c)); }
 function fitTo(rs) { const ll = rs.flatMap((r) => r.path.map(([x, y]) => [y, x])); if (ll.length) map.fitBounds(L.latLngBounds(ll).pad(0.15), PAD); }
 function detail() {
   const box = $('detail');
@@ -93,7 +175,8 @@ function detail() {
   const c = C[state.c], rs = ROUTES.filter((r) => r.c === state.c), ls = LINKS.filter((l) => l[0] === state.c);
   box.innerHTML = `<div class="dcard"><span class="pp-actor"><i style="background:${c.color}"></i>${esc(c.name)}</span>
     <h4>Routes</h4><ol class="rlist">${rs.map((r) => `<li><button data-r="${r.id}" class="${state.route === r.id ? 'on' : ''}"><b>${esc(r.name)}</b><small>${esc(r.stat)}</small></button></li>`).join('')}</ol>
-    <h4>How it reaches the groups</h4><ul class="llist">${ls.map(([, m, a, conf, note]) => `<li><span class="dot" style="background:${ACT[a].color}"></span><div><b>${esc(ACT[a].name)}</b> · ${esc(MECH[m])} <span class="conf ${conf}">${conf}</span><small>${esc(note)}</small></div></li>`).join('')}</ul></div>`;
+    <h4>How it reaches the groups</h4><ul class="llist">${ls.map(([, m, a, conf, note]) => `<li><span class="dot" style="background:${ACT[a].color}"></span><div><b>${esc(ACT[a].name)}</b> · ${esc(MECH[m])} <span class="conf ${conf}">${conf}</span><small>${esc(note)}</small></div></li>`).join('')}</ul>
+    ${state.c === 'gold' && window.MIRROR ? mirrorHTML() : ''}</div>`;
 }
 $('detail').addEventListener('click', (e) => {
   const b = e.target.closest('[data-r]'); if (!b) return;
@@ -102,7 +185,7 @@ $('detail').addEventListener('click', (e) => {
 });
 
 // ---------------------------------------------------------------- connections diagram
-function drawNet() {
+function drawGoodsNet() {
   const box = $('net'), w = box.clientWidth, h = box.clientHeight;
   const cols = { c: Object.keys(C), m: Object.keys(MECH), a: Object.keys(ACT) };
   const X = { c: 8, m: w * 0.42, a: w - 8 }, NW = { c: Math.min(200, w * 0.2), m: Math.min(210, w * 0.22), a: Math.min(190, w * 0.19) };
@@ -141,6 +224,7 @@ function drawNet() {
   box.addEventListener('mousemove', (e) => {
     const g = e.target.closest('.lk'), n = e.target.closest('.nd');
     box.querySelectorAll('.lk').forEach((x) => x.classList.remove('hl', 'fade'));
+    if (netMode !== 'goods') return;
     if (n && n.dataset.k !== 'm') {
       const key = n.dataset.k === 'a' ? 'a' : 'c';
       box.querySelectorAll('.lk').forEach((x) => x.classList.add(x.dataset[key] === n.dataset.id ? 'hl' : 'fade'));
@@ -153,7 +237,7 @@ function drawNet() {
     const r = box.getBoundingClientRect(); tip.style.left = Math.min(r.width - 170, Math.max(170, e.clientX - r.left)) + 'px'; tip.style.top = (e.clientY - r.top - 10) + 'px';
   });
   box.addEventListener('mouseleave', hide);
-  box.addEventListener('click', (e) => { const n = e.target.closest('.nd-c'); if (n) select(state.c === n.dataset.id ? null : n.dataset.id); });
+  box.addEventListener('click', (e) => { if (netMode !== 'goods') return; const n = e.target.closest('.nd-c'); if (n) select(state.c === n.dataset.id ? null : n.dataset.id); });
   window.addEventListener('resize', drawNet);
 })();
 
@@ -169,6 +253,89 @@ $('scope').addEventListener('click', (e) => {
   document.querySelectorAll('#scope button').forEach((x) => x.classList.toggle('on', x === b));
 });
 
+
+// ---------------------------------------------------------------- mirror statistics (UN Comtrade, HS 7108)
+function mirrorHTML() {
+  const M = window.MIRROR, yrs = M.years, rows = Object.values(M.reporters).map((r) => {
+    const by = Object.fromEntries(yrs.map((y) => [y, { d: 0, p: 0 }]));
+    r.pairs.forEach((p) => { const b = by[p.year]; if (b) { b.d += p.declared_exports_usd; b.p += p.partner_imports_usd; } });
+    const top = r.pairs.filter((p) => p.partner_imports_usd - p.declared_exports_usd > 1e8).sort((a, b) => (b.partner_imports_usd - b.declared_exports_usd) - (a.partner_imports_usd - a.declared_exports_usd)).slice(0, 2);
+    return { name: r.name, by, top };
+  });
+  const max = Math.max(...rows.flatMap((r) => yrs.map((y) => Math.max(r.by[y].d, r.by[y].p))));
+  const W = 268, H = 64, bw = (W - 10) / yrs.length;
+  const chart = (r) => `<svg width="${W}" height="${H + 14}" class="mchart">${yrs.map((y, i) => {
+    const x = 6 + i * bw, hd = (r.by[y].d / max) * H, hp = (r.by[y].p / max) * H;
+    return `<g><title>${y}: declared $${(r.by[y].d / 1e9).toFixed(2)}bn · partners recorded $${(r.by[y].p / 1e9).toFixed(2)}bn</title>
+      <rect x="${x}" y="${H - hd}" width="${bw / 2 - 2}" height="${Math.max(hd, 1)}" rx="2" fill="#9aa3b5"/>
+      <rect x="${x + bw / 2}" y="${H - hp}" width="${bw / 2 - 2}" height="${Math.max(hp, 1)}" rx="2" fill="#f6e3a7"/>
+      <text x="${x + bw / 2 - 1}" y="${H + 12}" text-anchor="middle">${String(y).slice(2)}</text></g>`;
+  }).join('')}</svg>`;
+  return `<h4>Mirror check · UN Comtrade (RQ5)</h4>
+    <p class="fine"><span class="lg" style="background:#9aa3b5"></span>What the country declared exporting · <span class="lg" style="background:#f6e3a7"></span>What partners recorded importing from it. Bars share one scale (max $${(max / 1e9).toFixed(1)}bn). Hover for values.</p>
+    ${rows.map((r) => `<div class="mrow"><b>${esc(r.name)}</b>${chart(r)}${r.top.map((p) => `<small>${p.year} · ${esc(p.partner)}: declared $${(p.declared_exports_usd / 1e6).toFixed(0)}m, recorded $${(p.partner_imports_usd / 1e6).toFixed(0)}m</small>`).join('')}</div>`).join('')}
+    <p class="fine">Gaps can also reflect transit, re-exports and valuation differences; 2024 partner data are incomplete. <a href="downloads/gold-mirror-statistics.csv" download>Download the table</a>.</p>`;
+}
+
+// ---------------------------------------------------------------- companies (Sayari + OFAC)
+const ENT = window.ENTITIES || { nodes: [], edges: [] };
+const EN = Object.fromEntries(ENT.nodes.map((n) => [n.id, n]));
+let netMode = 'goods', entSel = null;
+const sanctioned = (n) => n.flags.some((f) => /OFAC SDN/.test(f));
+const linked = (n) => n.flags.some((f) => /sanctioned|Possibly same/i.test(f)) && !sanctioned(n);
+function entList(filter = '') {
+  const q = filter.toLowerCase();
+  $('entList').innerHTML = ENT.nodes.filter((n) => (n.name + n.role + n.country).toLowerCase().includes(q)).map((n) => `
+    <li><button data-ent="${n.id}" class="${entSel === n.id ? 'on' : ''}"><span class="eflag ${sanctioned(n) ? 'sdn' : linked(n) ? 'lnk' : ''}"></span>
+      <span><b>${esc(n.name)}</b><small>${esc(n.role)} · ${esc(n.country)}</small></span></button></li>`).join('');
+}
+function entDetail(id) {
+  entSel = id; entList($('entSearch').value); const n = EN[id]; if (!n) return;
+  const rel = ENT.edges.filter((e) => e.from === id || e.to === id);
+  $('entDetail').innerHTML = `<div class="dcard"><span class="pp-actor">${esc(n.role)} · ${esc(n.country)}</span><h4 style="text-transform:none;letter-spacing:-.02em;font-size:16px;color:#fff">${esc(n.name)}</h4>
+    <div class="eflags">${n.flags.map((f) => `<span class="echip ${/OFAC SDN/.test(f) ? 'sdn' : /sanction|Possibly/i.test(f) ? 'lnk' : ''}">${esc(f)}</span>`).join('')}</div>
+    <p>${esc(n.note)}</p>
+    <h4>Connections</h4><ul class="llist">${rel.map((e) => { const o = EN[e.from === id ? e.to : e.from]; return `<li><span class="dot" style="background:${e.type === 'ships_to' ? '#f6e3a7' : '#ff6b6b'}"></span><div><button class="linkbtn inl" data-ent="${o.id}">${esc(o.name)}</button> · ${esc(e.type.replace(/_/g, ' '))}${e.from === id ? ' →' : ' ←'}<small>${esc(e.detail)}</small></div></li>`; }).join('')}</ul>
+    ${n.sayari ? `<p class="fine"><a href="https://graph.sayari.com/resource/entity/${n.sayari}" target="_blank" rel="noopener">Open in Sayari Graph ↗</a></p>` : ''}</div>`;
+  drawCompanyNet();
+}
+const COLS = [['mli-consignors', 'bfa-consignors', 'diamant', 'africagold', 'memas', 'marena'], ['thaba', 'bright', 'pmr', 'agnis', 'turan', 'soroma'],
+  ['ferrari-me', 'elite', 'konti', 'rona', 'nil', 'zirve', 'berolina', 'ferrari-asia'], ['agr', 'goetz', 'goetzgold']];
+const COLH = ['EXPORTERS', 'REFINERS & BUYERS', 'ONWARD CONSIGNEES', 'SANCTIONED NETWORK (OFAC)'];
+function drawCompanyNet() {
+  const box = $('net'), w = box.clientWidth, h = box.clientHeight, pos = {}, nw = Math.min(210, w / 4 - 24);
+  COLS.forEach((col, ci) => { const top = 20, gap = (h - top) / col.length; col.forEach((id, i) => { pos[id] = { x: 8 + ci * (w - nw - 16) / 3, y: top + gap * i + gap / 2 }; }); });
+  const curve = (a, b) => { const x1 = a.x + nw, x2 = b.x, back = x2 < x1; const xa = back ? a.x : x1, xb = back ? b.x + nw : x2; return `M${xa},${a.y} C${(xa + xb) / 2},${a.y} ${(xa + xb) / 2},${b.y} ${xb},${b.y}`; };
+  let s = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">`;
+  ENT.edges.forEach((e) => {
+    const a = pos[e.from], b = pos[e.to]; if (!a || !b) return;
+    const on = !entSel || e.from === entSel || e.to === entSel, col = e.type === 'ships_to' ? '#f6e3a7' : '#ff6b6b';
+    s += `<path d="${curve(a, b)}" stroke="${col}" stroke-width="${on ? 1.8 : 1}" fill="none" opacity="${on ? .9 : .12}" ${e.type === 'possibly_same_as' ? 'stroke-dasharray="4 4"' : ''}><title>${esc(EN[e.from].name)} → ${esc(EN[e.to].name)}: ${esc(e.detail)}</title></path>`;
+  });
+  Object.entries(pos).forEach(([id, p]) => {
+    const n = EN[id], cls = sanctioned(n) ? 'sdn' : linked(n) ? 'lnk' : '', on = !entSel || id === entSel || ENT.edges.some((e) => (e.from === entSel && e.to === id) || (e.to === entSel && e.from === id));
+    s += `<g class="en ${cls}${id === entSel ? ' sel' : ''}" data-ent="${id}" style="opacity:${on ? 1 : .35}"><rect x="${p.x}" y="${p.y - 11}" width="${nw}" height="22" rx="11"/><text x="${p.x + 12}" y="${p.y + 4}">${esc(n.name.length > 30 ? n.name.slice(0, 29) + '…' : n.name)}</text></g>`;
+  });
+  COLS.forEach((c, ci) => { s += `<text class="colh" x="${8 + ci * (w - nw - 16) / 3}" y="10">${COLH[ci]}</text>`; });
+  box.innerHTML = s + '</svg>';
+}
+function drawNet() { if (netMode === 'companies') drawCompanyNet(); else drawGoodsNet(); }
+$('net').addEventListener('click', (e) => { if (netMode !== 'companies') return; const g = e.target.closest('[data-ent]'); if (g) entDetail(g.dataset.ent); });
+document.addEventListener('click', (e) => { const b = e.target.closest('#entList [data-ent], #entDetail [data-ent]'); if (b) entDetail(b.dataset.ent); });
+$('entSearch').addEventListener('input', (e) => entList(e.target.value));
+document.querySelectorAll('[data-ftab]').forEach((t) => t.addEventListener('click', () => {
+  document.querySelectorAll('[data-ftab]').forEach((x) => x.classList.toggle('active', x === t));
+  document.querySelectorAll('.flows-panel').forEach((p) => p.classList.toggle('active', p.id === 'fpanel-' + t.dataset.ftab));
+  netMode = t.dataset.ftab === 'companies' ? 'companies' : 'goods';
+  $('netKicker').textContent = netMode === 'companies' ? 'Company network' : 'Connections';
+  $('netTitle').textContent = netMode === 'companies' ? 'Who buys Sahel gold, and who they are linked to' : 'How each flow reaches the groups';
+  $('netHint').textContent = netMode === 'companies' ? 'Gold lines = trade records · red = control or identity links · click a company' : 'Line weight = confidence · hover a line for the evidence';
+  if (netMode === 'companies' && state.c !== 'gold') select('gold');
+  drawNet();
+}));
+entList();
+
 list(); render(); detail(); drawNet();
-const q = new URLSearchParams(location.search).get('good'); if (q && C[q]) select(q);
+const qs = new URLSearchParams(location.search), q = qs.get('good'); if (q && C[q]) select(q);
+const qe = qs.get('entity'); if (qe && EN[qe]) { document.querySelector('[data-ftab="companies"]').click(); entDetail(qe); }
 })();

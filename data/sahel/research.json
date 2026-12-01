@@ -1,0 +1,403 @@
+{
+ "lead": "How do commodity flows in the central Sahel finance both sides of the conflict, and what can satellite, trade and ledger evidence show about each?",
+ "questions": [
+  {
+   "id": "RQ1",
+   "short": "Who profits from gold",
+   "title": "Commodity flows finance both sides",
+   "question": "How do commodity flows finance both sides of the conflict (JNIM through territorial taxation, Russian forces through state resource deals), and what can satellite evidence show about each?",
+   "method": "Process tracing of commodity chains, cross-checked against customs records (Sayari), satellite imagery and grey literature.",
+   "status": "partly",
+   "status_label": "Partly supported",
+   "findings": [
+    {
+     "text": "JNIM taxes artisanal gold through zakat at sites in central Mali and eastern Burkina Faso.",
+     "kind": "reporting",
+     "conf": "high",
+     "ids": [
+      "koro-gold",
+      "nabaw",
+      "est-gold"
+     ],
+     "src": [
+      "jied",
+      "gitocJNIM"
+     ]
+    },
+    {
+     "text": "The state–Russia side has a physical trace: a new perimeter at the Yadran–SOROMA refinery site near Bamako airport (Nov 2024 → Nov 2026).",
+     "kind": "satellite",
+     "conf": "medium",
+     "ids": [
+      "senou",
+      "b101"
+     ],
+     "src": [
+      "bbcRefinery",
+      "biRefinery",
+      "csis"
+     ]
+    },
+    {
+     "text": "Sahel gold reaches the world through a few buyers: 186 shipments from Mali and Burkina Faso to one Ugandan refinery linked to a sanctioned network, plus Indian and Turkish refiners.",
+     "kind": "records",
+     "conf": "medium",
+     "ids": [
+      "g-uga",
+      "g-ind",
+      "g-tur"
+     ],
+     "src": [
+      "sayariThaba",
+      "sayariBFA",
+      "bloomberg"
+     ]
+    },
+    {
+     "text": "How Russian forces are paid remains disputed: no document or trade record shows it.",
+     "kind": "inferred",
+     "conf": "low",
+     "ids": [
+      "intahaka"
+     ],
+     "src": [
+      "research"
+     ]
+    }
+   ],
+   "gaps": [
+    "No record links a specific JNIM-taxed site to a specific export.",
+    "30 m imagery cannot confirm the refinery building."
+   ],
+   "next": [
+    "Pull the source customs records behind the Thaba shipments.",
+    "Re-image Senou at 10 m and date construction month by month."
+   ],
+   "view": {
+    "bounds": [
+     -12.5,
+     8.4,
+     4.8,
+     21.4
+    ],
+    "month": "2026-10"
+   }
+  },
+  {
+   "id": "RQ2",
+   "short": "Takeovers & mining",
+   "title": "Does mining expand after a takeover?",
+   "question": "Does artisanal mining or logging expand after an armed group takes control, and can change detection in satellite imagery serve as evidence of armed-group economic governance?",
+   "method": "Event study on a grid: satellite change detection around takeover dates, with not-yet-treated cells as controls.",
+   "status": "method",
+   "status_label": "Method built, not yet tested",
+   "findings": [
+    {
+     "text": "The change detector on the map compares two dated Sentinel-2/Landsat images pixel by pixel and highlights brightening (clearing, bare ground) and darkening (burn scars).",
+     "kind": "satellite",
+     "conf": "medium",
+     "ids": [
+      "dori-sebba"
+     ],
+     "src": [
+      "hrw"
+     ]
+    },
+    {
+     "text": "UCDP events give monthly ‘new ground’ cells (621 group-cell-months, 2024–26) that can stand in for takeover timing until ACLED territory-transfer events are counted.",
+     "kind": "records",
+     "conf": "medium",
+     "ids": [],
+     "src": [
+      "ucdp"
+     ]
+    }
+   ],
+   "gaps": [
+    "Free 30 m imagery cannot see individual pits or hamlets; 10 m Sentinel-2 or commercial imagery is needed.",
+    "New ground in event data is not the same as a takeover."
+   ],
+   "next": [
+    "Count ACLED territory-transfer events in Mali, Burkina Faso and Niger, 2018–2026.",
+    "Run the change detector on the gold rings before and after each new-ground month."
+   ],
+   "view": {
+    "bounds": [
+     -0.3,
+     13.2,
+     0.8,
+     14.2
+    ],
+    "month": "2026-10",
+    "imagery": "HLS_S30",
+    "swipe": true,
+    "L": "2024-11-11",
+    "R": "2026-11-01",
+    "tone": "natural"
+   }
+  },
+  {
+   "id": "RQ3",
+   "short": "Cattle, timber, fuel",
+   "title": "Revenue beyond gold, moving south",
+   "question": "How do JNIM’s revenue streams other than gold (cattle, rosewood, fuel) map onto its territorial control as it moves toward coastal West Africa?",
+   "method": "Process tracing of three chains (cattle, rosewood, fuel) against monthly event data and assessed control.",
+   "status": "partly",
+   "status_label": "Supported for fuel · partial for cattle · rosewood not linked to JNIM",
+   "findings": [
+    {
+     "text": "Fuel is both revenue and weapon: JNIM taxes smuggled fuel, trades passage for supply in the parks, and has blockaded southern Mali since Sep 2025 (300+ tankers destroyed).",
+     "kind": "reporting",
+     "conf": "high",
+     "ids": [
+      "rn1",
+      "ci-axis",
+      "wap-fuel",
+      "fachori",
+      "diboli"
+     ],
+     "src": [
+      "unodcFuelFull",
+      "blockadeWiki",
+      "gitocRB6"
+     ]
+    },
+    {
+     "text": "Cattle are taken as zakat (whole herds at Diapaga, 2023) and laundered through Ghanaian and Ivorian border markets; the coastal leg is still a knowledge gap.",
+     "kind": "reporting",
+     "conf": "medium",
+     "ids": [
+      "diapaga",
+      "youwarou",
+      "cattle",
+      "wa",
+      "bouna"
+     ],
+     "src": [
+      "gitocJNIM",
+      "gitocCattle",
+      "clingCattle"
+     ]
+    },
+    {
+     "text": "JNIM’s activity moved south and west: 21 new-ground cells below 11.5°N in 2025, and events in western Mali rose from 6 (2023) to 43 (2025).",
+     "kind": "records",
+     "conf": "medium",
+     "ids": [],
+     "src": [
+      "ucdp"
+     ]
+    },
+    {
+     "text": "Rosewood flows to China through Dakar, but the beneficiaries documented are traders and officials, not JNIM.",
+     "kind": "reporting",
+     "conf": "high",
+     "ids": [
+      "timber",
+      "kosso"
+     ],
+     "src": [
+      "eia"
+     ]
+    }
+   ],
+   "gaps": [
+    "No customs records for cattle or rosewood exports from Mali or Burkina in Sayari.",
+    "State-armed VDP militias also steal cattle."
+   ],
+   "next": [
+    "Field interviews at Upper West Ghana and Bounkani markets.",
+    "Comtrade mirror data for live cattle (HS 0102) and logs (HS 4403)."
+   ],
+   "view": {
+    "bounds": [
+     -13.2,
+     6.2,
+     3.8,
+     15.9
+    ],
+    "month": "2025-09"
+   }
+  },
+  {
+   "id": "RQ4",
+   "short": "Money to al-Qaeda",
+   "title": "From affiliate to core",
+   "question": "To what extent does commodity revenue from JNIM-held territory reach al-Qaeda’s global network, and does money moving from affiliate to core challenge the franchise model?",
+   "method": "Network analysis of documented transfers, each link marked by evidence tier.",
+   "status": "open",
+   "status_label": "First evidence · commodity link unproven",
+   "findings": [
+    {
+     "text": "The UN Monitoring Team reports that a ~$50m ransom financed JNIM’s 2026 offensive in Mali and that part was “likely channelled to the broader Al-Qaida network” (S/2026/651).",
+     "kind": "reporting",
+     "conf": "medium",
+     "ids": [],
+     "src": [
+      "unMT38",
+      "ransom"
+     ]
+    },
+    {
+     "text": "Nothing yet links cattle, gold or fuel revenue to those transfers; cash and hawala leave no trace.",
+     "kind": "inferred",
+     "conf": "low",
+     "ids": [],
+     "src": [
+      "research"
+     ]
+    }
+   ],
+   "gaps": [
+    "Ransom is not commodity revenue; the question still needs a commodity-to-core link."
+   ],
+   "next": [
+    "Code every documented transfer in UN reports and sanctions designations into a network."
+   ],
+   "view": {
+    "bounds": [
+     -12.5,
+     8.4,
+     4.8,
+     21.4
+    ],
+    "month": "2026-10"
+   }
+  },
+  {
+   "id": "RQ5",
+   "short": "Mirror statistics",
+   "title": "Can trade gaps reveal laundering?",
+   "question": "Can mirror trade statistics (gaps between declared exports and recorded imports) detect conflict commodities laundered through third countries?",
+   "method": "Mirror-statistics panel: what Mali, Burkina Faso and Niger declare exporting vs what partners declare importing (UN Comtrade, HS 7108).",
+   "status": "strong",
+   "status_label": "Strong signal",
+   "findings": [
+    {
+     "text": "In 2022 the UAE recorded $5.57bn of gold imports from Mali; Mali declared $19m of exports to the UAE.",
+     "kind": "records",
+     "conf": "high",
+     "ids": [],
+     "src": [
+      "comtrade"
+     ]
+    },
+    {
+     "text": "Niger’s partners recorded $2.68bn of gold from Niger in 2021; Niger declared $78m in total.",
+     "kind": "records",
+     "conf": "high",
+     "ids": [],
+     "src": [
+      "comtrade"
+     ]
+    },
+    {
+     "text": "Uganda recorded $361m of gold from Mali and $432m from Burkina Faso in 2024, none of it declared by the exporters. This independently corroborates the Thaba customs records.",
+     "kind": "records",
+     "conf": "high",
+     "ids": [
+      "g-uga"
+     ],
+     "src": [
+      "comtrade",
+      "sayariThaba"
+     ]
+    }
+   ],
+   "gaps": [
+    "Gaps also come from transit, re-exports, valuation (CIF/FOB) and origin misattribution.",
+    "2024 partner data are incomplete."
+   ],
+   "next": [
+    "Extend to cattle (HS 0102), logs (HS 4403) and fuel (HS 2710).",
+    "Test whether gaps jump after shocks (CITES 2022, the 2025 blockade)."
+   ],
+   "view": {
+    "bounds": [
+     -20,
+     -6,
+     80,
+     46
+    ],
+    "month": "2026-01",
+    "imagery": "BM",
+    "tone": "natural"
+   }
+  },
+  {
+   "id": "RQ6",
+   "short": "Crypto conversion",
+   "title": "Is commodity revenue converted into crypto?",
+   "question": "Is revenue from Sahelian conflict commodities converted into cryptocurrency, and if so, where along the supply chain?",
+   "method": "Evidence scan (UN, FATF, US Treasury, blockchain-analytics reporting) plus a check of OFAC’s published digital-currency addresses against every Sahel actor and the gold network. No tracing of private individuals.",
+   "status": "open",
+   "status_label": "No direct evidence · plausible at the settlement end",
+   "findings": [
+    {
+     "text": "OFAC designates JNIM, its leaders, ISIS-West Africa, the Goetz/AGR gold network, Wagner and Ivan Maslov, but none of these 52 entries lists a crypto address (531 addresses on the whole list). There is no public on-chain trail to follow.",
+     "kind": "records",
+     "conf": "high",
+     "ids": [],
+     "src": [
+      "ofacSDN"
+     ]
+    },
+    {
+     "text": "The UN Monitoring Team (S/2026/651) says terrorist financing relies on extortion and taxation and “increasingly cryptocurrencies/hawala”, and asks for a digital-currency-address field on the UN sanctions list.",
+     "kind": "reporting",
+     "conf": "high",
+     "ids": [],
+     "src": [
+      "unMT38"
+     ]
+    },
+    {
+     "text": "For JNIM, analysts find “little evidence” of crypto adoption. For ISSP, the Islamic State’s Nigeria-based Maktab al-Furqan redistributes ISWAP funds, mostly by hawala and online remittances; the US Treasury says IS has expanded virtual-asset use in Africa since 2024.",
+     "kind": "reporting",
+     "conf": "medium",
+     "ids": [],
+     "src": [
+      "itiJNIM",
+      "gnetIS",
+      "fatf25",
+      "ntfra26"
+     ]
+    },
+    {
+     "text": "The plausible conversion point is the export and settlement end, not the mine: Dubai’s commodity free zone (DMCC) signed a USDT payments pilot with Tether in June 2026, and elsewhere smuggled gold has been sold for USDT.",
+     "kind": "inferred",
+     "conf": "low",
+     "ids": [
+      "g-uga",
+      "g-africa-uae"
+     ],
+     "src": [
+      "dmccTether",
+      "trmIS",
+      "swissaid26"
+     ]
+    }
+   ],
+   "gaps": [
+    "No public wallet attributed to any Sahel group or gold intermediary.",
+    "Exchange KYC and IP data are only available to authorities through legal process."
+   ],
+   "next": [
+    "Watch OFAC and UN listings for new digital-currency addresses on Sahel entries.",
+    "Ask Chainalysis/TRM researchers whether Sahel-linked clusters exist in their data.",
+    "Map stablecoin (USDT on Tron) settlement in the Dubai and Istanbul gold trade from public reporting."
+   ],
+   "view": {
+    "bounds": [
+     -20,
+     -6,
+     80,
+     46
+    ],
+    "month": "2026-10",
+    "imagery": "BM",
+    "tone": "natural"
+   }
+  }
+ ]
+}

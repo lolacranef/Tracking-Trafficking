@@ -1,0 +1,118 @@
+{
+ "unodcDrugs": {
+  "t": "UNODC, Drug Trafficking in the Sahel (TOCTA Sahel, 2024)",
+  "u": "https://www.unodc.org/documents/data-and-analysis/tocta_sahel/TOCTA_Sahel_drugs.pdf"
+ },
+ "apDrugs": {
+  "t": "AP, The West African Sahel is becoming a drug smuggling corridor (2024)",
+  "u": "https://apnews.com/article/drugs-west-africa-sahel-cocaine-seizures-unodc-71b56f03fcb6660a8df43e68e77e8996"
+ },
+ "unodcLibya": {
+  "t": "UNODC, first report on drug trafficking in Libya & North Africa (Jan 2026)",
+  "u": "https://www.unodc.org/romena/en/press/2026/Jan/press-release-unodc-releases-the-first-report-on-drug-trafficking-dynamics-in-libya-and-across-north-africa.html"
+ },
+ "unodcFuelFull": {
+  "t": "UNODC, Fuel Trafficking in the Sahel (TOCTA Sahel, 2023)",
+  "u": "https://www.unodc.org/documents/data-and-analysis/tocta_sahel/TOCTA_Sahel_fuel_2023.pdf"
+ },
+ "unNewsFuel": {
+  "t": "UN News, Trafficking in the Sahel: Gas lighting (2023)",
+  "u": "https://news.un.org/en/story/2023/06/1137072"
+ },
+ "swissaid26": {
+  "t": "Swissaid, Laundered in the Emirates (Nov 2026), via Ecofin",
+  "u": "https://www.ecofinagency.com/news/1711-60871-uae-imported-453-tonnes-of-smuggled-african-gold-in-2024-swissaid-says"
+ },
+ "armsSW": {
+  "t": "Sahel Watch, Where do jihadists’ weapons come from? (citing Conflict Armament Research, 2026)",
+  "u": "https://sahel.watch/en/arms-trafficking-sahel-origin-of-weapons-2026"
+ },
+ "cted": {
+  "t": "UN CTED, Weapons management challenges in Africa (analytical brief)",
+  "u": "https://www.un.org/securitycouncil/ctc/sites/www.un.org.securitycouncil.ctc/files/cted_analytical_brief_weapons_management_challenges_in_the_context_of_terrorism_and_counter-terrorism_in_africa.pdf"
+ },
+ "ndu": {
+  "t": "NDU Press, The effects of arms proliferation from Libya (2014–15 convoys)",
+  "u": "https://ndupress.ndu.edu/Media/News/News-Article-View/Article/2106621/brothers-came-back-with-weapons-the-effects-of-arms-proliferation-from-libya"
+ },
+ "gitocBF": {
+  "t": "GI-TOC, JNIM in Burkina Faso: a strategic criminal actor (2022)",
+  "u": "https://globalinitiative.net/wp-content/uploads/2022/08/Burkina-Faso-JNIM-29-Aug-web.pdf"
+ },
+ "motoBan": {
+  "t": "AP via Washington Post, Mali bans large motorcycles outside cities (Jun 2026)",
+  "u": "https://www.washingtonpost.com/world/2026/06/04/mali-jnim-security-motorcycle-ban-military-zones/33dcffaa-6015-11f1-9c46-d6211372eede_story.html"
+ },
+ "crisisUrban": {
+  "t": "Crisis Group, Handling JNIM’s threat to the Sahel’s urban heartlands",
+  "u": "https://www.crisisgroup.org/brf/africa/burkina-faso-mali-niger/b213-handling-jnims-threat-sahels-urban-heartlands"
+ },
+ "sayariMoto": {
+  "t": "Sayari trade records: HS 8711 motorcycle imports into Mali (2,234) and Burkina Faso (8,302), 2019–2026",
+  "u": "https://graph.sayari.com/"
+ },
+ "sayariBFA": {
+  "t": "Sayari trade records: Burkina Faso gold exports (HS 7108), 218 shipments 2019–2026",
+  "u": "https://graph.sayari.com/resource/entity/_rdvX0CfjJlyIDpAmGCYFg"
+ },
+ "sayariNER": {
+  "t": "Sayari trade records: Niger gold exports (HS 7108), 23 shipments 2021–22",
+  "u": "https://graph.sayari.com/"
+ },
+ "thabaTR": {
+  "t": "Sayari Graph: Thaba buyers in Istanbul (Rona Döviz, Nil Kıymetli, Zirve Değerli)",
+  "u": "https://graph.sayari.com/resource/entity/9XLkpd4ihJLkRKaWfFAqRw"
+ },
+ "thabaAE": {
+  "t": "Sayari Graph: Thaba consignees in the UAE (Ferrari Logistics Middle East, Elite Cargo, Konti Trading)",
+  "u": "https://graph.sayari.com/resource/entity/gNfmqkDeL1izwKoN7_oMpg"
+ },
+ "thabaDE": {
+  "t": "Sayari Graph: Thaba consignee in Germany (Berolina GmbH)",
+  "u": "https://graph.sayari.com/resource/entity/AbGxDr2nYUz6s_YbaWK9pA"
+ },
+ "thabaHK": {
+  "t": "Sayari Graph: Thaba consignee in Hong Kong (Ferrari Logistics Asia)",
+  "u": "https://graph.sayari.com/resource/entity/rTP14kUXnhR2f-WRf5yvjA"
+ },
+ "unMT38": {
+  "t": "UN Monitoring Team, 38th report S/2026/651 (Jun 2026)",
+  "u": "https://digitallibrary.un.org/record/4124567/files/S_2026_651-EN.pdf"
+ },
+ "fatf25": {
+  "t": "FATF, Comprehensive Update on Terrorist Financing Risks (Jul 2025)",
+  "u": "https://www.fatf-gafi.org/content/dam/fatf-gafi/publications/Comprehensive-Update-on-Terrorist-Financing-Risks-2025.pdf.coredownload.inline.pdf"
+ },
+ "gnetIS": {
+  "t": "GNET, Combating Islamic State finance: West Africa and the Sahel (2025)",
+  "u": "https://gnet-research.org/2025/02/18/combating-islamic-state-finance-west-africa-and-the-sahel"
+ },
+ "itiJNIM": {
+  "t": "Insight Threat Intelligence, Gold, Guns, and Cattle: JNIM’s war economy",
+  "u": "https://newsletter.insightthreatintel.com/p/gold-guns-and-cattle-jnims-30-billion"
+ },
+ "ntfra26": {
+  "t": "US Treasury, 2026 National Terrorist Financing Risk Assessment",
+  "u": "https://home.treasury.gov/system/files/246/2026-NTFRA.pdf"
+ },
+ "dmccTether": {
+  "t": "ARP Digital, DMCC–Tether USDT settlement pilot (Jun 2026)",
+  "u": "https://www.arpdigital.io/en/resources/news-insights/gcc-commodity-traders-debanked-stablecoin-settlement"
+ },
+ "trmIS": {
+  "t": "TRM Labs, Mounting evidence of crypto use by ISIS (USDT on Tron)",
+  "u": "https://www.trmlabs.com/post/trm-finds-mounting-evidence-of-crypto-use-by-isis-and-its-supporters-in-asia"
+ },
+ "ofacSDN": {
+  "t": "OFAC SDN list (checked 30 Nov 2026): no digital-currency addresses on Sahel entries",
+  "u": "https://www.treasury.gov/ofac/downloads/sdn.csv"
+ },
+ "comtrade": {
+  "t": "UN Comtrade, gold HS 7108 mirror statistics (public API, 2019–2024)",
+  "u": "https://comtradeplus.un.org/"
+ },
+ "swissaid": {
+  "t": "Swissaid, gold study press release (2024)",
+  "u": "https://www.swissaid.ch/en/media/press-release-gold-study-2024/"
+ }
+}

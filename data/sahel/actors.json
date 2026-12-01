@@ -1,0 +1,18 @@
+{
+ "JNIM": {
+  "name": "JNIM (al-Qaeda affiliate)",
+  "color": "#d28e05"
+ },
+ "STATE": {
+  "name": "Juntas + Russia’s Africa Corps",
+  "color": "#338ced"
+ },
+ "ISSP": {
+  "name": "Islamic State Sahel (ISSP)",
+  "color": "#e24d8b"
+ },
+ "FLA": {
+  "name": "Azawad Liberation Front (FLA)",
+  "color": "#cfcfcf"
+ }
+}

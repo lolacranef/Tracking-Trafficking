@@ -20,18 +20,20 @@
     <header class="brand">
       <div class="brand-row">
         <span class="pill-label">Tracking Trafficking</span>
-        <nav class="pagenav" aria-label="Sections"><a href="index.html" class="on" aria-current="page">Sahel map</a><a href="flows.html">Global flows</a></nav>
+        <nav class="pagenav" aria-label="Sections"><a href="index.html" class="on" aria-current="page">Map</a><a href="flows.html">Flows</a><a href="guide.html">Guide</a></nav>
         <button class="icon-btn" id="helpBtn" title="How to read this map" aria-label="Help">?</button>
       </div>
       <p class="kicker">Central Sahel · Jan 2023 – Nov 2026</p>
       <h1>Sahel War<br>Economies</h1>
       <p class="lede">Who holds the ground, where it moves month by month, where commodities are taxed, and what satellites can and cannot confirm.</p>
+      <div class="searchbox"><input id="search" type="search" placeholder="Search places, routes, companies, questions…" autocomplete="off" aria-label="Search the map"><div class="results" id="results" hidden></div></div>
     </header>
 
     <div class="kpis" id="kpis"></div>
 
     <nav class="tabs" role="tablist">
       <button role="tab" class="tab active" data-tab="tour">Tour</button>
+      <button role="tab" class="tab" data-tab="research">Research</button>
       <button role="tab" class="tab" data-tab="layers">Layers</button>
       <button role="tab" class="tab" data-tab="photos">Photos</button>
       <button role="tab" class="tab" data-tab="sources">Sources</button>
@@ -47,6 +49,12 @@
       </div>
       <article class="step" id="stepBody"></article>
       <ol class="step-dots" id="stepDots"></ol>
+    </section>
+
+    <section class="panel" id="panel-research">
+      <p class="lead-q" id="leadQ"></p>
+      <div id="rqList"></div>
+      <a class="pill guide-link" href="guide.html">Read the full research guide →</a>
     </section>
 
     <section class="panel" id="panel-layers">
@@ -92,6 +100,19 @@
     <section class="panel" id="panel-sources">
       <p class="fine">Every shape on the map cites at least one of these. Click a shape for its own sources.</p>
       <ol class="sources" id="sourceList"></ol>
+      <h3>Download the data</h3>
+      <ul class="downloads">
+        <li><a href="downloads/zones.geojson" download>Control zones (GeoJSON)</a></li>
+        <li><a href="downloads/points.geojson" download>Places, bases &amp; taxation points (GeoJSON)</a></li>
+        <li><a href="downloads/lines.geojson" download>Corridors &amp; routes (GeoJSON)</a></li>
+        <li><a href="downloads/global-flows.geojson" download>Global flows (GeoJSON)</a></li>
+        <li><a href="downloads/ucdp-monthly-cells.csv" download>Monthly activity by 0.5° cell (CSV)</a></li>
+        <li><a href="downloads/gold-mirror-statistics.csv" download>Gold mirror statistics (CSV)</a></li>
+        <li><a href="downloads/entities.csv" download>Company network (CSV)</a></li>
+        <li><a href="downloads/sources.csv" download>All sources (CSV)</a></li>
+        <li><a href="downloads/research-questions.json" download>Research questions &amp; findings (JSON)</a></li>
+      </ul>
+      <p class="fine">Licences follow each source: UCDP and Natural Earth are open; UN Comtrade and Sayari extracts are summaries for research use. Built <span id="built"></span>.</p>
       <p class="fine">Research design and Red Team audit: <a href="../sahel-research-questions.md">sahel-research-questions.md</a>.</p>
     </section>
 
@@ -121,6 +142,8 @@
         <div class="date-pick"><span class="tag before">Before</span><button data-side="L" data-d="-1" aria-label="Day earlier">‹</button><input type="date" id="dateL"><button data-side="L" data-d="1" aria-label="Day later">›</button></div>
         <div class="date-pick"><span class="tag after">After</span><button data-side="R" data-d="-1" aria-label="Day earlier">‹</button><input type="date" id="dateR"><button data-side="R" data-d="1" aria-label="Day later">›</button></div>
       </div>
+      <button class="pill small tb-btn" id="detectBtn" title="Compare the Before and After images pixel by pixel">Detect change</button>
+      <button class="pill small tb-btn" id="shareBtn" title="Copy a link to exactly this view">Share view</button>
       <div class="tb-links">
         <a id="lkCop" target="_blank" rel="noopener" title="Sentinel-2 at 10 m (free account)">Copernicus ↗</a>
         <a id="lkWv" target="_blank" rel="noopener">Worldview ↗</a>
@@ -133,6 +156,13 @@
     </div>
 
     <div class="callouts" id="callouts"></div>
+
+    <div class="changecard" id="changeCard" hidden>
+      <header><b>Change detector</b><button class="icon-btn close" id="changeClose" aria-label="Close">×</button></header>
+      <div id="changeBody"></div>
+      <label class="range-row">Sensitivity <input type="range" id="changeThr" min="8" max="60" value="26"></label>
+      <p class="fine">Compares the Before and After images pixel by pixel. <span class="sw-ice"></span> Brighter: clearing, bare ground, new structures. <span class="sw-org"></span> Darker: burn scars, wet ground, regrowth. Compare the same season; clouds and image edges are masked.</p>
+    </div>
 
     <!-- month-by-month timeline: activity chart doubles as the scrubber -->
     <div class="timebar" id="timebar">
@@ -178,6 +208,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="data.js"></script>
 <script src="ucdp.js"></script>
+<script src="entities.js"></script>
 <script src="borders.js"></script>
 <script src="tour.js"></script>
 <script src="app.js"></script>

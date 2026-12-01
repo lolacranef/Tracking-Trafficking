@@ -1,0 +1,19 @@
+from,to,type,detail,sources
+Malian gold consignors (garbled record names),Thaba Investments Ltd,ships_to,"61 gold shipments, Nov 2024 – Feb 2026",sayariThaba
+Burkinabè gold consignors,Thaba Investments Ltd,ships_to,"125 gold shipments, Nov 2024 – Jul 2026",sayariBFA
+Thaba Investments Ltd,African Gold Refinery Ltd,possibly_same_as,"Same registered address (Plots M103/M106, Sebugwawo Rd, Entebbe)",sayariAGR;bloomberg
+Alain Goetz,African Gold Refinery Ltd,controlled,"Designated as AGR’s leader (OFAC, Mar 2022)",treasury
+Alain Goetz,Goetz Gold LLC,controlled,Owned or controlled by Goetz (OFAC),treasury
+Thaba Investments Ltd,Ferrari Logistics Middle East FZE,ships_to,Consignee in trade records,thabaAE;bloomberg
+Thaba Investments Ltd,Elite Cargo FZCO,ships_to,Consignee in trade records,thabaAE
+Thaba Investments Ltd,Konti Trading FZE,ships_to,Consignee in trade records,thabaAE
+Thaba Investments Ltd,Ferrari Logistics (Asia) Ltd,ships_to,Consignee in trade records,thabaHK
+Thaba Investments Ltd,Rona Döviz ve Kıymetli Maden,ships_to,Consignee in trade records,thabaTR
+Thaba Investments Ltd,Nil Kıymetli Madenler,ships_to,Consignee in trade records,thabaTR
+Thaba Investments Ltd,Zirve Değerli Madenler,ships_to,Consignee in trade records,thabaTR
+Thaba Investments Ltd,Berolina GmbH,ships_to,Consignee in trade records,thabaDE
+Nil Kıymetli Madenler,Goetz Gold LLC,ships_to,Trade link to a sanctioned party (Sayari watchlist path),sayariAGR
+Diamant d’Afrique SARL,Bright Metal Refiners,ships_to,"Gold doré, May 2023",sayariIndia
+Africa Gold SARL,Precious Metals Refiners Pvt Ltd,ships_to,"Gold doré, Aug 2023",sayariIndia
+Memas Commodities DMCC,Agnis Bullion House LLP,ships_to,"Gold doré from Mali, Aug–Sep 2023",sayariIndia
+Raffinerie d’Or Marena Gold Mali,Turan Kıymetli Madenler,ships_to,"7 shipments, 2021–22",sayariTurkey

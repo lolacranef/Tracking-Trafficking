@@ -1,0 +1,1157 @@
+{
+ "commodities": {
+  "gold": {
+   "name": "Gold",
+   "color": "#f6e3a7",
+   "dash": null,
+   "icon": "◆"
+  },
+  "drugs": {
+   "name": "Cocaine, cannabis & pills",
+   "color": "#a996ff",
+   "dash": "2 6",
+   "icon": "✳"
+  },
+  "arms": {
+   "name": "Arms & ammunition",
+   "color": "#ff6b6b",
+   "dash": "10 4 2 4",
+   "icon": "▲"
+  },
+  "fuel": {
+   "name": "Fuel",
+   "color": "#ff9a4d",
+   "dash": "8 6",
+   "icon": "●"
+  },
+  "cattle": {
+   "name": "Cattle",
+   "color": "#7fd18b",
+   "dash": "1 7",
+   "icon": "■"
+  },
+  "timber": {
+   "name": "Rosewood",
+   "color": "#c9a274",
+   "dash": "14 6",
+   "icon": "▮"
+  },
+  "vehicles": {
+   "name": "Motorbikes",
+   "color": "#5fd3c4",
+   "dash": "4 4",
+   "icon": "◗"
+  },
+  "money": {
+   "name": "Money (ransom, payment)",
+   "color": "#ffffff",
+   "dash": "1 5",
+   "icon": "$"
+  }
+ },
+ "hubs": {
+  "bamako": [
+   -8,
+   12.64,
+   "Bamako"
+  ],
+  "ouaga": [
+   -1.53,
+   12.37,
+   "Ouagadougou"
+  ],
+  "niamey": [
+   2.11,
+   13.51,
+   "Niamey"
+  ],
+  "gao": [
+   -0.04,
+   16.27,
+   "Gao"
+  ],
+  "kidal": [
+   1.41,
+   18.44,
+   "Kidal"
+  ],
+  "timbuktu": [
+   -3,
+   16.77,
+   "Timbuktu"
+  ],
+  "agadez": [
+   7.99,
+   16.97,
+   "Agadez"
+  ],
+  "entebbe": [
+   32.44,
+   0.05,
+   "Entebbe"
+  ],
+  "dubai": [
+   55.27,
+   25.2,
+   "Dubai"
+  ],
+  "istanbul": [
+   28.98,
+   41.01,
+   "Istanbul"
+  ],
+  "germany": [
+   8.4,
+   49,
+   "Germany"
+  ],
+  "hongkong": [
+   114.17,
+   22.3,
+   "Hong Kong"
+  ],
+  "mumbai": [
+   72.88,
+   19.08,
+   "Mumbai"
+  ],
+  "dakar": [
+   -17.44,
+   14.69,
+   "Dakar"
+  ],
+  "china": [
+   113.26,
+   23.13,
+   "Guangzhou"
+  ],
+  "abidjan": [
+   -4.01,
+   5.36,
+   "Abidjan"
+  ],
+  "lome": [
+   1.23,
+   6.13,
+   "Lomé"
+  ],
+  "cotonou": [
+   2.39,
+   6.37,
+   "Cotonou"
+  ],
+  "lagos": [
+   3.39,
+   6.45,
+   "Lagos"
+  ],
+  "tema": [
+   0,
+   5.67,
+   "Tema"
+  ],
+  "jakarta": [
+   106.8,
+   -6.2,
+   "Jakarta"
+  ],
+  "hcmc": [
+   106.7,
+   10.8,
+   "Ho Chi Minh City"
+  ],
+  "chennai": [
+   80.27,
+   13.08,
+   "Chennai"
+  ],
+  "bissau": [
+   -15.6,
+   11.86,
+   "Bissau"
+  ],
+  "caboverde": [
+   -23.5,
+   15.1,
+   "Cabo Verde"
+  ],
+  "santos": [
+   -46.3,
+   -23.96,
+   "Santos, Brazil"
+  ],
+  "guayaquil": [
+   -79.9,
+   -2.19,
+   "Guayaquil, Ecuador"
+  ],
+  "algeciras": [
+   -5.45,
+   36.13,
+   "Southern Spain"
+  ],
+  "rif": [
+   -4.4,
+   35,
+   "Rif, Morocco"
+  ],
+  "zouerat": [
+   -12.5,
+   22.7,
+   "Northern Mauritania"
+  ],
+  "sebha": [
+   14.43,
+   27.03,
+   "Sebha, Libya"
+  ],
+  "tamanrasset": [
+   5.52,
+   22.79,
+   "Tamanrasset, Algeria"
+  ],
+  "cairo": [
+   31.24,
+   30.04,
+   "Cairo"
+  ],
+  "italy": [
+   12.5,
+   41.9,
+   "Italy"
+  ],
+  "malanville": [
+   3.39,
+   11.86,
+   "Malanville"
+  ],
+  "fada": [
+   0.35,
+   12.06,
+   "Fada N’Gourma"
+  ],
+  "wa": [
+   -2.5,
+   10.06,
+   "Upper West Ghana"
+  ],
+  "kumasi": [
+   -1.62,
+   6.69,
+   "Kumasi"
+  ],
+  "moscow": [
+   37.6,
+   55.75,
+   "Moscow"
+  ],
+  "algiers": [
+   3.06,
+   36.75,
+   "Northern Algeria (AQIM)"
+  ],
+  "yemen": [
+   47,
+   15.5,
+   "Yemen (AQAP)"
+  ],
+  "kayes": [
+   -11.43,
+   14.45,
+   "Kayes"
+  ],
+  "diffa": [
+   12.6,
+   13.3,
+   "Southern Niger"
+  ]
+ },
+ "routes": [
+  {
+   "c": "gold",
+   "id": "g-mli-uga",
+   "name": "Mali → Entebbe, Uganda",
+   "path": [
+    "bamako",
+    "entebbe"
+   ],
+   "kind": "records",
+   "conf": "medium",
+   "weight": 3,
+   "stat": "61 shipments · Nov 2024 – Feb 2026",
+   "note": "Every shipment went to Thaba Investments, which Sayari marks as possibly the same as African Gold Refinery (OFAC-sanctioned 2022). Thaba and Alain Goetz deny any link.",
+   "src": [
+    "sayariThaba",
+    "sayariAGR",
+    "bloomberg"
+   ]
+  },
+  {
+   "c": "gold",
+   "id": "g-bfa-uga",
+   "name": "Burkina Faso → Entebbe, Uganda",
+   "path": [
+    "ouaga",
+    "entebbe"
+   ],
+   "kind": "records",
+   "conf": "medium",
+   "weight": 3.6,
+   "stat": "125 shipments · Nov 2024 – Jul 2026",
+   "note": "All 125 to the same buyer, Thaba Investments. Declared origins include Burkina Faso (65), Cameroon (15) and South Africa (15), a mismatch worth testing with mirror statistics.",
+   "src": [
+    "sayariBFA",
+    "bloomberg"
+   ]
+  },
+  {
+   "c": "gold",
+   "id": "g-uga-uae",
+   "name": "Entebbe → Dubai (onward)",
+   "path": [
+    "entebbe",
+    "dubai"
+   ],
+   "kind": "records",
+   "conf": "medium",
+   "weight": 2.6,
+   "stat": "Thaba ships to UAE freight forwarders & traders",
+   "note": "Sayari records “ships to” links from Thaba to consignees in Dubai and Umm Al Quwain, including Ferrari Logistics Middle East, the shipper Bloomberg says carries almost all of Thaba’s exports. Trade links only; no wrongdoing implied.",
+   "src": [
+    "thabaAE",
+    "bloomberg"
+   ]
+  },
+  {
+   "c": "gold",
+   "id": "g-uga-ist",
+   "name": "Entebbe → Istanbul (onward)",
+   "path": [
+    "entebbe",
+    "istanbul"
+   ],
+   "kind": "records",
+   "conf": "medium",
+   "weight": 2,
+   "stat": "Thaba ships to three Istanbul bullion dealers",
+   "note": "Rona Döviz, Nil Kıymetli Madenler and Zirve Değerli Madenler appear as Thaba consignees in Sayari.",
+   "src": [
+    "thabaTR"
+   ]
+  },
+  {
+   "c": "gold",
+   "id": "g-uga-de",
+   "name": "Entebbe → Germany (onward)",
+   "path": [
+    "entebbe",
+    "germany"
+   ],
+   "kind": "records",
+   "conf": "low",
+   "weight": 1.4,
+   "stat": "Consignee: Berolina GmbH",
+   "note": "A “ships to” link in trade records; the goods shipped are not specified here.",
+   "src": [
+    "thabaDE"
+   ]
+  },
+  {
+   "c": "gold",
+   "id": "g-uga-hk",
+   "name": "Entebbe → Hong Kong (onward)",
+   "path": [
+    "entebbe",
+    "hongkong"
+   ],
+   "kind": "records",
+   "conf": "low",
+   "weight": 1.4,
+   "stat": "Consignee: Ferrari Logistics (Asia)",
+   "note": "Logistics consignee in Hong Kong; the final buyer is not shown.",
+   "src": [
+    "thabaHK"
+   ]
+  },
+  {
+   "c": "gold",
+   "id": "g-bfa-ind",
+   "name": "Burkina Faso → India",
+   "path": [
+    "ouaga",
+    "mumbai"
+   ],
+   "kind": "records",
+   "conf": "medium",
+   "weight": 2.6,
+   "stat": "87 shipments in Sayari",
+   "note": "Gold doré to Indian refiners; destination city approximate.",
+   "src": [
+    "sayariBFA"
+   ]
+  },
+  {
+   "c": "gold",
+   "id": "g-mli-ind",
+   "name": "Mali → India",
+   "path": [
+    "bamako",
+    "mumbai"
+   ],
+   "kind": "records",
+   "conf": "medium",
+   "weight": 1.8,
+   "stat": "26 shipments · 2023",
+   "note": "To Bright Metal Refiners, Precious Metals Refiners and Agnis Bullion House.",
+   "src": [
+    "sayariIndia"
+   ]
+  },
+  {
+   "c": "gold",
+   "id": "g-mli-tur",
+   "name": "Mali & Niger → Istanbul",
+   "path": [
+    "bamako",
+    "istanbul"
+   ],
+   "kind": "records",
+   "conf": "medium",
+   "weight": 1.8,
+   "stat": "Mali 17 (2019–22) · Niger 17 (2021–22)",
+   "note": "Turkish refiners were the main legal outlet before the Uganda route appeared. Niger also sent 6 shipments to the UK.",
+   "src": [
+    "sayariTurkey",
+    "sayariNER"
+   ]
+  },
+  {
+   "c": "gold",
+   "id": "g-africa-uae",
+   "name": "Undeclared African gold → UAE",
+   "path": [
+    "niamey",
+    "dubai"
+   ],
+   "kind": "reporting",
+   "conf": "high",
+   "weight": 5,
+   "stat": "453 t in 2024 · ≈ $56.7 bn",
+   "note": "Swissaid compared UAE imports with what African producers declared: at least 453 tonnes of African gold entered the UAE in 2024 without being declared as exports. Swissaid does not break this down by country, so the Sahel’s share is unknown.",
+   "src": [
+    "swissaid26",
+    "swissaid"
+   ]
+  },
+  {
+   "c": "money",
+   "id": "m-ransom-aqim",
+   "name": "Ransom → AQIM",
+   "path": [
+    "kidal",
+    "algiers"
+   ],
+   "kind": "reporting",
+   "conf": "medium",
+   "weight": 2,
+   "stat": "Part of a ~$50m ransom",
+   "note": "The UN Monitoring Team reports that part of a ransom of about $50 million paid to JNIM reached AQIM, AQAP and al-Qaeda’s core. Routes are illustrative; the money moves through cash and hawala, which leave no trace.",
+   "src": [
+    "ransom",
+    "unMT"
+   ]
+  },
+  {
+   "c": "money",
+   "id": "m-ransom-aqap",
+   "name": "Ransom → AQAP",
+   "path": [
+    "kidal",
+    "yemen"
+   ],
+   "kind": "reporting",
+   "conf": "medium",
+   "weight": 2,
+   "stat": "Part of a ~$50m ransom",
+   "note": "See above. The UN does not say where al-Qaeda’s core received its share.",
+   "src": [
+    "ransom",
+    "unMT"
+   ]
+  },
+  {
+   "c": "money",
+   "id": "m-ru",
+   "name": "Malian state → Russia (Africa Corps)",
+   "path": [
+    "bamako",
+    "moscow"
+   ],
+   "kind": "inferred",
+   "conf": "low",
+   "weight": 1.6,
+   "stat": "Payment channel disputed",
+   "note": "INFERRED: analysts disagree whether Russian forces were paid directly in gold access or indirectly from state revenue. The Yadran–SOROMA refinery is the only physical trace mapped here.",
+   "src": [
+    "research",
+    "bbcRefinery"
+   ]
+  },
+  {
+   "c": "drugs",
+   "id": "d-coc-atl",
+   "name": "Cocaine: South America → Atlantic coast",
+   "path": [
+    "santos",
+    "caboverde",
+    "bissau"
+   ],
+   "kind": "reporting",
+   "conf": "high",
+   "weight": 3,
+   "stat": "Large seizures: 9.5 t Cabo Verde (2019), 6 t Côte d’Ivoire (2021)",
+   "note": "Cocaine produced in South America is shipped to West Africa as a stopover for Europe; large seizures since 2019 suggest a surge in shipments.",
+   "src": [
+    "unodcDrugs"
+   ]
+  },
+  {
+   "c": "drugs",
+   "id": "d-coc-gulf",
+   "name": "Cocaine: South America → Gulf of Guinea",
+   "path": [
+    "guayaquil",
+    "lome"
+   ],
+   "kind": "reporting",
+   "conf": "medium",
+   "weight": 2,
+   "stat": "Gulf of Guinea ports",
+   "note": "Ports in Benin, Togo and Ghana also receive cocaine that is then moved north overland.",
+   "src": [
+    "unodcDrugs",
+    "apDrugs"
+   ]
+  },
+  {
+   "c": "drugs",
+   "id": "d-coc-sahel",
+   "name": "Cocaine: coast → Sahel → North Africa → Europe",
+   "path": [
+    "bissau",
+    "bamako",
+    "timbuktu",
+    "tamanrasset",
+    "algeciras"
+   ],
+   "kind": "reporting",
+   "conf": "medium",
+   "weight": 2.6,
+   "stat": "1,466 kg seized in the Sahel in 2022 (vs 13 kg/yr 2015–20)",
+   "note": "Most cocaine entering the Sahel moves overland to Algeria, Libya and Morocco en route to Europe. UNODC finds “overwhelming evidence” of armed groups’ involvement, and political elites and armed-group leaders facilitate it.",
+   "src": [
+    "unodcDrugs",
+    "apDrugs"
+   ]
+  },
+  {
+   "c": "drugs",
+   "id": "d-coc-libya",
+   "name": "Cocaine & cannabis: Niger → Libya → Mediterranean",
+   "path": [
+    "lome",
+    "niamey",
+    "agadez",
+    "sebha",
+    "italy"
+   ],
+   "kind": "reporting",
+   "conf": "medium",
+   "weight": 2.2,
+   "stat": "Libya: “an emerging node” (UNODC 2026)",
+   "note": "Libya has become a transit hub for cocaine, cannabis resin and synthetic drugs toward Europe and the Middle East.",
+   "src": [
+    "unodcLibya",
+    "unodcDrugs"
+   ]
+  },
+  {
+   "c": "drugs",
+   "id": "d-hash",
+   "name": "Cannabis resin: Morocco → Sahel → Libya & Egypt",
+   "path": [
+    "rif",
+    "zouerat",
+    "timbuktu",
+    "gao",
+    "agadez",
+    "sebha",
+    "cairo"
+   ],
+   "kind": "reporting",
+   "conf": "high",
+   "weight": 2.6,
+   "stat": "24.8 t seized in the Sahel, 2021–22",
+   "note": "The overland hashish route crosses northern Mali and Niger. Since 2020, Moroccan hashish has also been swapped directly for South American cocaine, which increases overland traffic through conflict zones.",
+   "src": [
+    "unodcDrugs",
+    "apDrugs"
+   ]
+  },
+  {
+   "c": "drugs",
+   "id": "d-hash-sea",
+   "name": "Cannabis resin: Atlantic sea route → Benin/Togo → Niger",
+   "path": [
+    "rif",
+    "caboverde",
+    "cotonou",
+    "niamey"
+   ],
+   "kind": "reporting",
+   "conf": "medium",
+   "weight": 1.6,
+   "stat": "Since 2020",
+   "note": "An alternative maritime route down the coast to Benin and Togo, then north to Niger and on to North Africa.",
+   "src": [
+    "unodcDrugs"
+   ]
+  },
+  {
+   "c": "drugs",
+   "id": "d-tram",
+   "name": "Tramadol: India → West African ports → Sahel",
+   "path": [
+    "mumbai",
+    "lagos",
+    "niamey"
+   ],
+   "kind": "reporting",
+   "conf": "medium",
+   "weight": 1.6,
+   "stat": "Most used non-medical opioid in Burkina, Niger, Mauritania",
+   "note": "South Asia, mainly India, has been the main source; West Africa’s ports feed the Sahel.",
+   "src": [
+    "unodcDrugs"
+   ]
+  },
+  {
+   "c": "arms",
+   "id": "a-libya",
+   "name": "Arms: southern Libya → Niger → northern Mali",
+   "path": [
+    "sebha",
+    "agadez",
+    "kidal"
+   ],
+   "kind": "reporting",
+   "conf": "medium",
+   "weight": 2.6,
+   "stat": "Six known convoys, 2014–15; new rifles since 2019",
+   "note": "Post-Qadhafi stockpiles fed convoys through Niger; flows declined after 2013, but new rifles have arrived from Libya since 2019. ISSP receives some weapons through networks in southern Libya.",
+   "src": [
+    "ndu",
+    "armsSW",
+    "cted"
+   ]
+  },
+  {
+   "c": "arms",
+   "id": "a-coast",
+   "name": "Arms: small flows from coastal states",
+   "path": [
+    "lome",
+    "fada"
+   ],
+   "kind": "reporting",
+   "conf": "low",
+   "weight": 1.2,
+   "stat": "Seizures up 105%, 2017–21",
+   "note": "Small cross-border flows from coastal countries; weapons trafficked into the Sahel also move back toward the coast.",
+   "src": [
+    "armsSW",
+    "cted"
+   ]
+  },
+  {
+   "c": "fuel",
+   "id": "f-nga-ben",
+   "name": "Fuel: Nigeria → Benin → Burkina Faso & Mali",
+   "path": [
+    "lagos",
+    "cotonou",
+    "malanville",
+    "fada",
+    "ouaga"
+   ],
+   "kind": "reporting",
+   "conf": "high",
+   "weight": 3,
+   "stat": "“10-ton” trucks via the Kourou/Koualou corridor",
+   "note": "Subsidised Nigerian fuel. Terrorist groups continue “to tax what fuel is still being trafficked”; in the parks, smugglers supply JNIM in exchange for passage.",
+   "src": [
+    "unodcFuelFull",
+    "unNewsFuel",
+    "gitocRB6"
+   ]
+  },
+  {
+   "c": "fuel",
+   "id": "f-nga-ner",
+   "name": "Fuel: Nigeria → Niger → Mali",
+   "path": [
+    "diffa",
+    "niamey",
+    "gao"
+   ],
+   "kind": "reporting",
+   "conf": "high",
+   "weight": 2.2,
+   "stat": "“Ant” trafficking by motorbike and 4×4",
+   "note": "Disorganised small-scale smuggling; companies linked to UN-sanctioned individuals are reported in the Niger→Mali trade.",
+   "src": [
+    "unodcFuelFull"
+   ]
+  },
+  {
+   "c": "fuel",
+   "id": "f-alg",
+   "name": "Fuel: Algeria → northern Mali",
+   "path": [
+    "tamanrasset",
+    "kidal",
+    "timbuktu"
+   ],
+   "kind": "reporting",
+   "conf": "high",
+   "weight": 2.2,
+   "stat": "Kidal, Timbuktu & Taoudénit regions",
+   "note": "Registered traders and professional traffickers move subsidised Algerian fuel into the Kidal, Timbuktu and Taoudénit regions.",
+   "src": [
+    "unodcFuelFull",
+    "unNewsFuel"
+   ]
+  },
+  {
+   "c": "fuel",
+   "id": "f-lby",
+   "name": "Fuel: Libya → Niger",
+   "path": [
+    "sebha",
+    "agadez"
+   ],
+   "kind": "reporting",
+   "conf": "high",
+   "weight": 2,
+   "stat": "Pump price $0.11/L in Libya vs $1.94 in Mali",
+   "note": "UNODC: armed groups and cross-border criminal networks traffic fuel from Libya into Niger and Chad.",
+   "src": [
+    "unodcFuelFull"
+   ]
+  },
+  {
+   "c": "fuel",
+   "id": "f-legal",
+   "name": "Legal fuel imports: Dakar & Abidjan → Bamako (blockaded)",
+   "path": [
+    "dakar",
+    "kayes",
+    "bamako"
+   ],
+   "kind": "reporting",
+   "conf": "high",
+   "weight": 2.2,
+   "stat": "300+ tankers destroyed, Sep 2025 – Jun 2026",
+   "note": "The legal supply line JNIM turned into a weapon with its blockade of southern Mali.",
+   "src": [
+    "blockadeWiki",
+    "escort"
+   ]
+  },
+  {
+   "c": "cattle",
+   "id": "c-coast",
+   "name": "Cattle: Sahel → coastal markets",
+   "path": [
+    "ouaga",
+    "wa",
+    "kumasi"
+   ],
+   "kind": "inferred",
+   "conf": "low",
+   "weight": 2.2,
+   "stat": "Herds seized as zakat; laundered at border markets",
+   "note": "INFERRED corridor: taxed or stolen cattle pass through Upper West Ghana and Bounkani to southern markets. Clingendael calls the coastal leg a knowledge gap.",
+   "src": [
+    "gitocCattle",
+    "clingCattle"
+   ]
+  },
+  {
+   "c": "timber",
+   "id": "t-china",
+   "name": "Kosso rosewood: Mali → Dakar → China",
+   "path": [
+    "bamako",
+    "dakar",
+    "china"
+   ],
+   "kind": "reporting",
+   "conf": "high",
+   "weight": 2.6,
+   "stat": "~148,000 t, May 2020 – Mar 2022, despite a ban",
+   "note": "About 5,500 containers (≈220,000 trees), shipped mostly from Dakar; corruption at local and national level enabled it. The beneficiaries named are traders and officials, not armed groups.",
+   "src": [
+    "eia"
+   ]
+  },
+  {
+   "c": "vehicles",
+   "id": "v-idn",
+   "name": "Motorbikes: Indonesia → coastal ports → Mali & Burkina",
+   "path": [
+    "jakarta",
+    "abidjan",
+    "bamako"
+   ],
+   "kind": "records",
+   "conf": "high",
+   "weight": 3.4,
+   "stat": "5,752 shipments from Indonesia (Mali 1,615 · Burkina 4,137)",
+   "note": "Legal imports of HS 8711 motorcycles, 2019–2026. Motorbikes are JNIM fighters’ main transport, so the juntas restrict them (Mali banned ≥125cc outside cities in Jun 2026). Nothing here suggests the importers supply armed groups.",
+   "src": [
+    "sayariMoto",
+    "motoBan",
+    "crisisUrban"
+   ]
+  },
+  {
+   "c": "vehicles",
+   "id": "v-vnm",
+   "name": "Motorbikes: Vietnam → Burkina Faso",
+   "path": [
+    "hcmc",
+    "lome",
+    "ouaga"
+   ],
+   "kind": "records",
+   "conf": "high",
+   "weight": 3.2,
+   "stat": "4,064 shipments",
+   "note": "Vietnam is Burkina Faso’s second source; GI-TOC reports JNIM recruits young men by offering “a gun, a motorbike or bicycle, and a small amount of cash”.",
+   "src": [
+    "sayariMoto",
+    "gitocBF"
+   ]
+  },
+  {
+   "c": "vehicles",
+   "id": "v-ind",
+   "name": "Motorbikes: India → Mali",
+   "path": [
+    "chennai",
+    "abidjan",
+    "bamako"
+   ],
+   "kind": "records",
+   "conf": "high",
+   "weight": 1.8,
+   "stat": "272 shipments",
+   "note": "Smaller supplier; Côte d’Ivoire also re-exports 241 shipments into Mali.",
+   "src": [
+    "sayariMoto"
+   ]
+  }
+ ],
+ "mechanisms": {
+  "tax": "Taxation & zakat",
+  "transit": "Transit levies & protection",
+  "interdict": "Interdiction & blockade",
+  "capture": "Theft, capture & diversion",
+  "mobility": "Mobility & recruitment",
+  "deal": "State deals & corruption",
+  "launder": "Refining, laundering & resale",
+  "ransom": "Ransom & transfers"
+ },
+ "beneficiaries": {
+  "JNIM": {
+   "name": "JNIM",
+   "color": "#d28e05"
+  },
+  "ISSP": {
+   "name": "ISSP",
+   "color": "#e24d8b"
+  },
+  "STATE": {
+   "name": "Juntas + Africa Corps",
+   "color": "#338ced"
+  },
+  "AQ": {
+   "name": "al-Qaeda network",
+   "color": "#e9c46a"
+  },
+  "TRADE": {
+   "name": "Traders, refiners & smugglers",
+   "color": "#9aa3b5"
+  }
+ },
+ "links": [
+  {
+   "good": "gold",
+   "mechanism": "tax",
+   "actor": "JNIM",
+   "conf": "high",
+   "note": "Zakat on artisanal miners in central Mali and eastern Burkina.",
+   "src": [
+    "jied",
+    "gitocJNIM"
+   ]
+  },
+  {
+   "good": "gold",
+   "mechanism": "deal",
+   "actor": "STATE",
+   "conf": "medium",
+   "note": "Yadran–SOROMA refinery; resources-for-security arrangements with Russia.",
+   "src": [
+    "bbcRefinery",
+    "research"
+   ]
+  },
+  {
+   "good": "gold",
+   "mechanism": "launder",
+   "actor": "TRADE",
+   "conf": "medium",
+   "note": "Sahel gold reaches Thaba (Uganda), Indian and Turkish refiners, and the UAE.",
+   "src": [
+    "sayariThaba",
+    "swissaid26"
+   ]
+  },
+  {
+   "good": "drugs",
+   "mechanism": "transit",
+   "actor": "JNIM",
+   "conf": "medium",
+   "note": "UNODC: overwhelming evidence of armed groups’ involvement in drug trafficking across the Sahel.",
+   "src": [
+    "unodcDrugs"
+   ]
+  },
+  {
+   "good": "drugs",
+   "mechanism": "transit",
+   "actor": "ISSP",
+   "conf": "low",
+   "note": "Armed groups broadly; ISSP-specific evidence is thinner.",
+   "src": [
+    "unodcDrugs"
+   ]
+  },
+  {
+   "good": "drugs",
+   "mechanism": "deal",
+   "actor": "STATE",
+   "conf": "medium",
+   "note": "Political elites and community leaders facilitate the trade (UNODC).",
+   "src": [
+    "apDrugs"
+   ]
+  },
+  {
+   "good": "drugs",
+   "mechanism": "launder",
+   "actor": "TRADE",
+   "conf": "high",
+   "note": "Kinship-based Arab, Tuareg and Tebu trafficking networks.",
+   "src": [
+    "unodcDrugs"
+   ]
+  },
+  {
+   "good": "arms",
+   "mechanism": "capture",
+   "actor": "JNIM",
+   "conf": "high",
+   "note": "≥20% of weapons seized from jihadists (2014–23) came from national army stocks.",
+   "src": [
+    "armsSW"
+   ]
+  },
+  {
+   "good": "arms",
+   "mechanism": "capture",
+   "actor": "ISSP",
+   "conf": "high",
+   "note": "JNIM and ISSP use weapons from the same production series, suggesting shared supply circuits.",
+   "src": [
+    "armsSW"
+   ]
+  },
+  {
+   "good": "arms",
+   "mechanism": "transit",
+   "actor": "ISSP",
+   "conf": "medium",
+   "note": "Some ISSP weapons arrive through networks in southern Libya.",
+   "src": [
+    "cted"
+   ]
+  },
+  {
+   "good": "fuel",
+   "mechanism": "tax",
+   "actor": "JNIM",
+   "conf": "high",
+   "note": "Groups tax trafficked fuel on the Kourou/Koualou corridor; smugglers supply JNIM for passage.",
+   "src": [
+    "unNewsFuel",
+    "gitocRB6"
+   ]
+  },
+  {
+   "good": "fuel",
+   "mechanism": "interdict",
+   "actor": "JNIM",
+   "conf": "high",
+   "note": "The 2025–26 blockade of southern Mali.",
+   "src": [
+    "blockadeWiki"
+   ]
+  },
+  {
+   "good": "fuel",
+   "mechanism": "launder",
+   "actor": "TRADE",
+   "conf": "high",
+   "note": "Structured groups tied to fuel retailers, banks and corrupt officials launder smuggled fuel.",
+   "src": [
+    "unodcFuelFull"
+   ]
+  },
+  {
+   "good": "cattle",
+   "mechanism": "tax",
+   "actor": "JNIM",
+   "conf": "high",
+   "note": "Whole herds seized as zakat (Diapaga, 2023).",
+   "src": [
+    "gitocJNIM"
+   ]
+  },
+  {
+   "good": "cattle",
+   "mechanism": "capture",
+   "actor": "STATE",
+   "conf": "medium",
+   "note": "State-armed VDP militias also steal cattle.",
+   "src": [
+    "clingCattle"
+   ]
+  },
+  {
+   "good": "cattle",
+   "mechanism": "launder",
+   "actor": "TRADE",
+   "conf": "medium",
+   "note": "Border markets in Ghana and Côte d’Ivoire launder stolen cattle.",
+   "src": [
+    "gitocCattle"
+   ]
+  },
+  {
+   "good": "timber",
+   "mechanism": "deal",
+   "actor": "STATE",
+   "conf": "high",
+   "note": "Rosewood exported despite a ban through corruption at local and national level.",
+   "src": [
+    "eia"
+   ]
+  },
+  {
+   "good": "timber",
+   "mechanism": "launder",
+   "actor": "TRADE",
+   "conf": "high",
+   "note": "Chinese and Malian traders; global shipping lines carried the containers.",
+   "src": [
+    "eia"
+   ]
+  },
+  {
+   "good": "vehicles",
+   "mechanism": "mobility",
+   "actor": "JNIM",
+   "conf": "high",
+   "note": "Motorbikes are JNIM’s main transport and a recruitment incentive.",
+   "src": [
+    "gitocBF",
+    "crisisUrban"
+   ]
+  },
+  {
+   "good": "vehicles",
+   "mechanism": "interdict",
+   "actor": "STATE",
+   "conf": "high",
+   "note": "Juntas ban or restrict motorbikes in rural areas.",
+   "src": [
+    "motoBan"
+   ]
+  },
+  {
+   "good": "money",
+   "mechanism": "ransom",
+   "actor": "JNIM",
+   "conf": "high",
+   "note": "JNIM is the wealthiest al-Qaeda affiliate after al-Shabaab.",
+   "src": [
+    "unMT"
+   ]
+  },
+  {
+   "good": "money",
+   "mechanism": "ransom",
+   "actor": "AQ",
+   "conf": "medium",
+   "note": "Part of a ~$50m ransom reached AQIM, AQAP and al-Qaeda’s core.",
+   "src": [
+    "ransom"
+   ]
+  },
+  {
+   "good": "money",
+   "mechanism": "deal",
+   "actor": "STATE",
+   "conf": "low",
+   "note": "How Russia is paid is disputed.",
+   "src": [
+    "research"
+   ]
+  }
+ ],
+ "kpis": [
+  {
+   "v": "453 t",
+   "short": "undeclared African gold into the UAE, 2024",
+   "s": "swissaid26"
+  },
+  {
+   "v": "186",
+   "short": "Sahel gold shipments to one Ugandan refinery",
+   "s": "sayariBFA"
+  },
+  {
+   "v": "113×",
+   "short": "jump in Sahel cocaine seizures, 2022 vs 2015–20",
+   "s": "unodcDrugs"
+  },
+  {
+   "v": "10,536",
+   "short": "motorbike import shipments, Mali + Burkina",
+   "s": "sayariMoto"
+  }
+ ]
+}

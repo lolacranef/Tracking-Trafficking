@@ -29,6 +29,7 @@ The lead question asks whether one territory finances both sides of the war, and
 | RQ3 | How do JNIM's revenue streams other than gold (cattle, rosewood, fuel) map onto its territorial control as it moves toward coastal West Africa? | Revenue diversification; illicit hubs; laundering markets | cattle rustling Burkina Ghana; kosso rosewood Mali China; fuel smuggling Benin Sahel |
 | RQ4 | To what extent does commodity revenue from JNIM-held territory reach al-Qaeda's global network, and does money moving from affiliate to core challenge the franchise model? | Affiliate–core relations; direction of terrorist financing | al-Qaeda affiliate finance; UN Monitoring Team JNIM ransom; jihadist franchise autonomy |
 | RQ5 | Can mirror trade statistics (gaps between declared exports and recorded imports) detect conflict commodities laundered through third countries? | Mirror statistics; trade-based laundering | mirror trade data illicit flows; UN Comtrade discrepancy; trade-based money laundering commodities |
+| RQ6 (added 30 Nov) | Is revenue from Sahelian conflict commodities converted into cryptocurrency, and if so, where along the supply chain? | Virtual assets in terrorist financing; stablecoin settlement | OFAC digital currency address; USDT Tron terrorist financing; DMCC Tether gold settlement |
 
 **How the set extends the literature:** RQ1 and RQ2 apply the minerals-and-conflict and rebel-taxation literature to armed-group *governance* that can be seen from space. The studies found here measure it through surveys or mine datasets rather than imagery. RQ4 tests the franchise literature against a documented money flow. RQ5 takes a method from tax-evasion research and applies it to conflict finance.
 
@@ -144,6 +145,14 @@ The dark patches are burn scars from the dry season, and their pattern differs b
 The 2026 image shows a new perimeter track enclosing the area north-west of the runway, which is absent in 2024. The five-hectare refinery itself cannot be picked out at 30 m. To confirm it, use the viewer's Esri layer or Copernicus Browser at 10 m. This site is state infrastructure, so it is safe to map, and it gives the Russian side of RQ1 a physical trace.
 
 **Ethics:** the viewer's presets stop at region or facility scale, in line with the ethics check below. No active artisanal mine sites are marked.
+
+## Update: research guide, mirror statistics and RQ6 (30 November 2026)
+
+The findings now live in a [research guide](https://lolacranef.github.io/Tracking-Trafficking/dashboard/guide.html) organised by research question. Three additions matter most:
+
+- **RQ5, mirror statistics (UN Comtrade, HS 7108).** In 2022 the UAE recorded $5.57bn of gold imports from Mali while Mali declared $19m of exports to the UAE; Niger's partners recorded $2.68bn in 2021 against $78m declared. Uganda recorded $361m from Mali and $432m from Burkina Faso in 2024, none of it declared by the exporters, which independently corroborates the Thaba customs records.
+- **RQ6, crypto.** None of the 52 OFAC entries for Sahel groups, Wagner or the gold network carries a digital-currency address, so there is no public on-chain trail. The UN Monitoring Team (S/2026/651) reports rising use of "cryptocurrencies/hawala" by terrorist groups generally; for JNIM, analysts find little evidence of adoption. The plausible conversion point is settlement at trading hubs (Dubai's DMCC began a USDT pilot with Tether in June 2026), not the mine.
+- **Correction.** The army and Africa Corps retook Kidal town on 6 October 2026; the map now shows FLA control from April to October only.
 
 ## Controversies, consensus and open problems
 

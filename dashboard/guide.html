@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research guide · Sahel War Economies</title>
+<meta name="description" content="A research guide to how commodity flows finance both sides of the war in the central Sahel: questions, methods, evidence, limits and next steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body class="guide-page">
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="gtop">
+  <span class="pill-label">Tracking Trafficking</span>
+  <nav class="pagenav" aria-label="Sections"><a href="index.html">Map</a><a href="flows.html">Flows</a><a href="guide.html" class="on" aria-current="page">Guide</a></nav>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+</header>
+
+<div class="glayout">
+  <article class="gtext">
+
+    <section class="cover" data-view='{"bounds":[-12.5,8.4,4.8,21.4],"month":"2026-10","layers":["zones","activity","bases"]}'>
+      <p class="kicker">Research guide · version of <span id="gBuilt"></span></p>
+      <h1>Who profits from the Sahel’s war economy?</h1>
+      <p class="dek">How gold, fuel, cattle and timber finance both JNIM and the juntas allied with Russia, and what satellites, customs records, trade statistics and blockchain registers can and cannot prove.</p>
+      <p class="byline">Lola Crane-Flores · M.S. Global Affairs, NYU · Ethical Tech CoLab</p>
+      <div class="abstract">
+        <h2>Summary</h2>
+        <p>The central Sahel’s war is financed from the same territory on both sides. JNIM, al-Qaeda’s affiliate, governs and taxes the countryside: it takes <i>zakat</i> on gold miners and herds, taxes and blockades fuel, and has pushed south and west since 2025. The military governments of Mali, Burkina Faso and Niger hold the towns with Russia’s Africa Corps and are building state-controlled gold infrastructure with Russian partners. Between the two, a commercial chain of traders, refiners and freight forwarders moves the region’s gold to Uganda, Dubai, Istanbul and beyond.</p>
+        <p>This guide tests six research questions against five kinds of evidence. It finds strong support for using <b>mirror trade statistics</b> to expose undeclared gold, partial support for the claim that commodity flows finance <b>both sides</b>, and no public evidence yet that revenue is converted into <b>cryptocurrency</b>.</p>
+      </div>
+      <h2 class="h-small">Key findings</h2>
+      <ol class="keyfind" id="keyFindings"></ol>
+      <nav class="toc" aria-label="Contents"><h2 class="h-small">Contents</h2><ol id="toc"></ol></nav>
+    </section>
+
+    <section id="questions" data-view='{"bounds":[-12.5,8.4,4.8,21.4],"month":"2026-10","layers":["zones"]}'>
+      <p class="kicker">1 · Design</p>
+      <h2>The questions</h2>
+      <p class="lead" id="leadQ"></p>
+      <p>Six questions narrow the lead question down, each testing one link in the chain from territory to money. The table shows where each stands as of this version, with the strongest evidence behind it.</p>
+      <div class="rqtable" id="rqTable"></div>
+    </section>
+
+    <section id="methods" data-view='{"bounds":[-12.5,8.4,4.8,21.4],"month":"2026-10","layers":["activity"]}'>
+      <p class="kicker">2 · Design</p>
+      <h2>Data and methods</h2>
+      <p>No single source can show how a war is financed. The guide combines five kinds of evidence and labels every claim with the kind that supports it and a confidence level, so a reader can see which findings stand on records and which on judgment.</p>
+      <div class="evtypes">
+        <div><span class="chip k-satellite">Satellite</span><p>NASA GIBS imagery (Harmonized Landsat–Sentinel-2 at 30 m, VIIRS), compared across dates.<sup data-cite="hrw"></sup></p></div>
+        <div><span class="chip k-records">Records</span><p>Customs and corporate records (Sayari), conflict events (UCDP), trade statistics (UN Comtrade), sanctions lists (OFAC).<sup data-cite="ucdp,comtrade,ofacSDN"></sup></p></div>
+        <div><span class="chip k-reporting">Reporting</span><p>UN, NGO and investigative sources with named sourcing: UN Monitoring Team, UNODC, Crisis Group, GI-TOC, EIA, Swissaid.</p></div>
+        <div><span class="chip k-inferred">Inferred</span><p>Our reading of the sources where nothing documents a link directly. These are hypotheses to test, and are marked as such.</p></div>
+      </div>
+      <h3>Units and safeguards</h3>
+      <ul>
+        <li><b>Grids, not pins.</b> Assessed control is drawn on a 0.25° grid (≈27 km) and monthly events on a 0.5° grid (≈55 km). No mine, village or camp is pinned.</li>
+        <li><b>Activity is not control.</b> UCDP records violence, not governance: firmly held areas can be quiet. The two layers are read together.</li>
+        <li><b>Assessed control is a sketch.</b> Zones are drawn from Crisis Group, Critical Threats, the Soufan Center and ACLED analysis, and are not a surveyed front line.<sup data-cite="crisis,ctp,soufan"></sup></li>
+        <li><b>Trade links imply no wrongdoing.</b> “Ships to” comes from customs records; only OFAC-designated entities are called sanctioned.</li>
+        <li><b>Automated, checked updates.</b> UCDP events and Comtrade data refresh monthly; a build script rejects any map feature without a valid source, date, confidence level and coordinates.</li>
+      </ul>
+      <figure class="fig"><figcaption><b>Figure 1.</b> Recorded clashes and attacks per month by actor, Jan 2023 – Oct 2026. Hover for values.<sup data-cite="ucdp"></sup></figcaption><div id="figActivity" class="figbox"></div></figure>
+    </section>
+
+    <div id="rqSections"></div>
+
+    <section id="limits" data-view='{"bounds":[-12.5,8.4,4.8,21.4],"month":"2026-10","layers":["zones","activity"]}'>
+      <p class="kicker">4 · Critique</p>
+      <h2>Limits and Red Team</h2>
+      <ul class="limits-list">
+        <li><b>Blind spots.</b> The juntas restrict reporting, so event data undercount violence in Mali, Burkina Faso and Niger.</li>
+        <li><b>Resolution.</b> Free 30 m imagery cannot see pits, hamlets or a 5-hectare refinery; 10 m Sentinel-2 or commercial imagery is needed for the RQ2 test.</li>
+        <li><b>Records quality.</b> Exporter names in the Mali→Uganda records are garbled, and declared origins (Burkina Faso, South Africa, Cameroon) do not match departure.</li>
+        <li><b>Mirror gaps have many causes.</b> Transit, re-exports, valuation and origin misattribution also create gaps; 2024 partner data are incomplete.</li>
+        <li><b>Attribution.</b> State-armed VDP militias also steal cattle; not all rustling is JNIM’s.<sup data-cite="clingCattle"></sup></li>
+        <li><b>Events move fast.</b> Kidal changed hands twice in 2026; the guide corrected its own map when the army retook the town on 6 October.<sup data-cite="dwKidal"></sup></li>
+        <li><b>Missing voices.</b> Sahelian scholars and community sources are under-represented in this source list.</li>
+      </ul>
+    </section>
+
+    <section id="agenda" data-view='{"bounds":[-12.5,8.4,4.8,21.4],"month":"2026-10","layers":["zones"]}'>
+      <p class="kicker">5 · Agenda</p>
+      <h2>What to do next</h2>
+      <ol class="agenda" id="agendaList"></ol>
+    </section>
+
+    <section id="appendix" data-view='{"bounds":[-20,-6,80,46],"layers":["routes"]}'>
+      <p class="kicker">6 · Appendix</p>
+      <h2>Data, downloads and citation</h2>
+      <h3>Every feature carries</h3>
+      <table class="dict"><tbody>
+        <tr><td><code>kind</code></td><td>satellite · records · reporting · inferred</td></tr>
+        <tr><td><code>conf</code></td><td>high · medium · low</td></tr>
+        <tr><td><code>since / until</code></td><td>ISO dates, which drive the month-by-month view</td></tr>
+        <tr><td><code>src</code></td><td>keys into the source list; at least one is required</td></tr>
+        <tr><td><code>rq</code></td><td>the research questions the feature informs (added at build time)</td></tr>
+      </tbody></table>
+      <h3>Downloads</h3>
+      <ul class="downloads cols">
+        <li><a href="downloads/zones.geojson" download>Control zones (GeoJSON)</a></li>
+        <li><a href="downloads/points.geojson" download>Places & taxation points</a></li>
+        <li><a href="downloads/lines.geojson" download>Corridors & routes</a></li>
+        <li><a href="downloads/global-flows.geojson" download>Global flows</a></li>
+        <li><a href="downloads/ucdp-monthly-cells.csv" download>Monthly activity (CSV)</a></li>
+        <li><a href="downloads/gold-mirror-statistics.csv" download>Gold mirror statistics</a></li>
+        <li><a href="downloads/entities.csv" download>Company network</a></li>
+        <li><a href="downloads/research-questions.json" download>Research questions</a></li>
+      </ul>
+      <h3>How to cite</h3>
+      <p class="cite" id="howCite"></p>
+      <h3>References</h3>
+      <ol class="refs" id="refs"></ol>
+    </section>
+  </article>
+
+  <aside class="gmap" aria-label="Map that follows the text">
+    <div id="gmap"></div>
+    <div class="gmap-cap" id="gmapCap"></div>
+    <a class="pill small gmap-open" id="gmapOpen" href="index.html">Open in the interactive map →</a>
+  </aside>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="flows-data.js"></script>
+<script src="ucdp.js"></script>
+<script src="mirror.js"></script>
+<script src="borders.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

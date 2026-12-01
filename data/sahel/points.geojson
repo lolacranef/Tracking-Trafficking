@@ -1,0 +1,696 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "koro-gold",
+    "type": "tax-gold",
+    "name": "Koro–Douentza gold sites",
+    "r": 45,
+    "actor": "JNIM",
+    "conf": "medium",
+    "kind": "reporting",
+    "note": "JNIM took several gold sites in Koro and Douentza circles and levies zakat on miners, often less than corrupt officials charged, which bought it local support.",
+    "src": [
+     "jied"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3,
+     14.55
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "nabaw",
+    "type": "tax-gold",
+    "name": "N’Abaw goldfield (approx. area)",
+    "r": 40,
+    "actor": "JNIM",
+    "conf": "low",
+    "kind": "reporting",
+    "note": "About 2,000 miners work this JNIM-controlled site south-west of Gao near the Burkina border; miners reportedly prefer it to sites taxed by other armed groups. Exact location withheld; the ring is approximate.",
+    "src": [
+     "gitocJNIM"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.9,
+     15.45
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "est-gold",
+    "type": "tax-gold",
+    "name": "Eastern Burkina gold mines (Gayéri–Fada)",
+    "r": 50,
+    "actor": "JNIM",
+    "conf": "medium",
+    "kind": "reporting",
+    "note": "JNIM increased its presence around gold mines in eastern Burkina from 2019–20, pushing out private security and opening sites to communities for a tax.",
+    "src": [
+     "gitocJNIM"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.45,
+     12.6
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "diapaga",
+    "type": "tax-cattle",
+    "name": "Diapaga: whole herds seized as zakat",
+    "actor": "JNIM",
+    "since": "2023-01-01",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "In Jan 2023 JNIM fighters seized entire herds in several villages around Diapaga “as zakat”, an economically devastating move that suggests short-term extraction.",
+    "src": [
+     "gitocJNIM"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.79,
+     12.07
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "youwarou",
+    "type": "tax-cattle",
+    "name": "Youwarou: livestock zakat",
+    "actor": "JNIM",
+    "conf": "medium",
+    "kind": "reporting",
+    "note": "GI-TOC/ACLED estimates from Youwarou district suggest livestock theft and zakat yield millions of dollars a year across JNIM areas.",
+    "src": [
+     "gitocJNIM"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.26,
+     15.38
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "fachori",
+    "type": "tax-fuel",
+    "name": "Fachoribougou tanker attack",
+    "actor": "JNIM",
+    "since": "2025-11-06",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "Claimed attack on fuel tankers between Zégoua and Sikasso, geolocated here.",
+    "src": [
+     "blockadeWiki"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -5.65,
+     10.9
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "diboli",
+    "type": "tax-fuel",
+    "name": "Diboli–Kayes convoy destroyed",
+    "actor": "JNIM",
+    "since": "2026-01-29",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "A convoy of several dozen tankers was destroyed, opening the western (Dakar) front of the blockade.",
+    "src": [
+     "seneweb"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -11.7,
+     14.5
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "wap-fuel-pt",
+    "type": "tax-fuel",
+    "name": "Park W fuel transit",
+    "r": 35,
+    "actor": "JNIM",
+    "conf": "medium",
+    "kind": "reporting",
+    "note": "Fuel smugglers trade supplies to JNIM for passage through the parks.",
+    "src": [
+     "gitocRB6"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.6,
+     11.75
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "wa",
+    "type": "market",
+    "name": "Upper West Ghana cattle markets",
+    "r": 30,
+    "actor": null,
+    "conf": "medium",
+    "kind": "reporting",
+    "note": "Markets where cattle stolen in Burkina are laundered before sale south.",
+    "src": [
+     "gitocCattle",
+     "clingCattle"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.5,
+     10.06
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "bouna",
+    "type": "market",
+    "name": "Bounkani (Bouna) cattle markets",
+    "r": 30,
+    "actor": null,
+    "conf": "medium",
+    "kind": "reporting",
+    "note": "Second laundering hub, in Côte d’Ivoire.",
+    "src": [
+     "gitocCattle"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3,
+     9.27
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "kosso",
+    "type": "timber",
+    "name": "Kosso forests (Kayes, Koulikoro, Sikasso)",
+    "r": 120,
+    "actor": null,
+    "conf": "high",
+    "kind": "reporting",
+    "note": "Where Malian rosewood grows; harvest banned since May 2020.",
+    "src": [
+     "eia"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -9.2,
+     12.3
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "senou",
+    "type": "refinery",
+    "name": "Senou: Yadran–SOROMA gold refinery site",
+    "actor": "STATE",
+    "since": "2025-06-16",
+    "conf": "medium",
+    "kind": "satellite",
+    "note": "200 t/yr refinery, 62% Malian state and Russia’s Yadran Group; cornerstone laid 16 Jun 2025 near Bamako airport. Imagery: a new perimeter track appears NW of the runway between Nov 2024 and Nov 2026; at 30 m the building itself is not visible.",
+    "src": [
+     "bbcRefinery",
+     "biRefinery",
+     "research"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -7.95,
+     12.54
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "b101",
+    "type": "base",
+    "name": "Bamako airport: Russian base",
+    "actor": "STATE",
+    "conf": "high",
+    "kind": "satellite",
+    "note": "CSIS satellite analysis of the Russian base; C4ADS tracks Africa Corps flights in and out.",
+    "src": [
+     "csis",
+     "c4ads"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -7.97,
+     12.52
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "gao",
+    "type": "base",
+    "name": "Gao",
+    "actor": "STATE",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "Army and Africa Corps hub in the north; forces withdrawn from Kidal regrouped here and at Anéfis.",
+    "src": [
+     "offensives"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.04,
+     16.27
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "timbuktu",
+    "type": "base",
+    "name": "Timbuktu",
+    "actor": "STATE",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "State-held town surrounded by JNIM-influenced countryside.",
+    "src": [
+     "crisis"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3,
+     16.77
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "sevare",
+    "type": "base",
+    "name": "Mopti–Sévaré",
+    "actor": "STATE",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "State-held hub in central Mali; under the blockade Mopti got five hours of electricity a day (Sep 2026).",
+    "src": [
+     "escort"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -4.1,
+     14.5
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "menaka-town",
+    "type": "base",
+    "name": "Ménaka town",
+    "actor": "STATE",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "Held by the army with Africa Corps; an ISSP assault was repelled in Apr 2026.",
+    "src": [
+     "soufan",
+     "issp"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.4,
+     15.92
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "anefis",
+    "type": "base",
+    "name": "Anéfis camp (besieged Jul 2026)",
+    "actor": "STATE",
+    "since": "2026-04-27",
+    "conf": "medium",
+    "kind": "reporting",
+    "note": "JNIM and the FLA besieged the camp in early Jul 2026; a relief convoy was ambushed at Tabrichat and a Russian helicopter shot down.",
+    "src": [
+     "anefis"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.93,
+     18.05
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "djibo",
+    "type": "town",
+    "name": "Djibo (besieged)",
+    "actor": "STATE",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "Provincial capital of Soum; a JNIM attack in May 2025 reportedly killed about 200.",
+    "src": [
+     "ctp"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.63,
+     14.1
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "dori",
+    "type": "town",
+    "name": "Dori",
+    "actor": "STATE",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "State-held; start of the Dori–Sebba convoy route.",
+    "src": [
+     "hrw"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.03,
+     14.03
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "kidal",
+    "type": "base-out",
+    "name": "Kidal: Africa Corps withdrew",
+    "actor": "STATE",
+    "since": "2026-04-27",
+    "until": "2026-10-06",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "About 400 Russian personnel left under FLA escort after negotiations; Malian troops were left behind at first.",
+    "src": [
+     "bbcKidal",
+     "anefis"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.41,
+     18.44
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "kidal-held",
+    "type": "base",
+    "name": "Kidal",
+    "actor": "STATE",
+    "since": "2023-11-14",
+    "until": "2026-04-27",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "Retaken by the army and Wagner in Nov 2023.",
+    "src": [
+     "offensives"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.41,
+     18.44
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "kidal-retaken",
+    "type": "base",
+    "name": "Kidal (retaken 6 Oct 2026)",
+    "actor": "STATE",
+    "since": "2026-10-06",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "The army and Africa Corps re-entered the town after the FLA withdrew. Control Risks called it “symbolic”, not “decisive”.",
+    "src": [
+     "dwKidal"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.41,
+     18.44
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "aguelhok",
+    "type": "base-out",
+    "name": "Aguelhok: withdrawn",
+    "actor": "STATE",
+    "since": "2026-04-27",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "Africa Corps withdrew, Apr 2026.",
+    "src": [
+     "offensives"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.06,
+     19.46
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "tessalit",
+    "type": "base-out",
+    "name": "Tessalit: withdrawn",
+    "actor": "STATE",
+    "since": "2026-04-27",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "Africa Corps withdrew, Apr 2026.",
+    "src": [
+     "offensives"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.01,
+     20.2
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "tessit",
+    "type": "base-out",
+    "name": "Tessit: army surrendered to JNIM (claimed)",
+    "actor": "STATE",
+    "since": "2026-04-27",
+    "conf": "medium",
+    "kind": "reporting",
+    "note": "JNIM claims the garrison surrendered; not independently verified.",
+    "src": [
+     "bbcKidal"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.29,
+     15.21
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "ber",
+    "type": "base-out",
+    "name": "Ber: withdrawn",
+    "actor": "STATE",
+    "since": "2026-04-27",
+    "conf": "medium",
+    "kind": "reporting",
+    "note": "State and Africa Corps withdrew, Apr 2026.",
+    "src": [
+     "offensives"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.55,
+     16.85
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "labbezanga",
+    "type": "event",
+    "name": "Labbezanga fort taken by ISSP",
+    "actor": "ISSP",
+    "since": "2026-04-28",
+    "conf": "medium",
+    "kind": "reporting",
+    "note": "Troops abandoned the border fort and fell back to Ansongo.",
+    "src": [
+     "issp"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.99,
+     14.96
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "intahaka",
+    "type": "refinery",
+    "name": "Intahaka gold mine: location disputed",
+    "r": 80,
+    "actor": "STATE",
+    "conf": "low",
+    "kind": "reporting",
+    "ring": true,
+    "note": "Reported about 80 km from Gao, but sources disagree on the direction, hence a ring rather than a pin. Analysts disagree on whether Russian forces gained direct access to gold here or were paid from state revenue.",
+    "src": [
+     "research"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.04,
+     16.27
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "bamako-attack",
+    "type": "event",
+    "name": "25 Apr 2026: coordinated attack on Bamako",
+    "actor": "JNIM",
+    "since": "2026-04-25",
+    "conf": "high",
+    "kind": "reporting",
+    "note": "A JNIM–FLA attack killed Mali’s defence minister; the blockade on the capital was reimposed afterwards.",
+    "src": [
+     "offensives"
+    ]
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -8,
+     12.64
+    ]
+   }
+  }
+ ]
+}

@@ -19,7 +19,7 @@
     <header class="brand">
       <div class="brand-row">
         <span class="pill-label">Tracking Trafficking</span>
-        <nav class="pagenav" aria-label="Sections"><a href="index.html">Sahel map</a><a href="flows.html" class="on" aria-current="page">Global flows</a></nav>
+        <nav class="pagenav" aria-label="Sections"><a href="index.html">Map</a><a href="flows.html" class="on" aria-current="page">Flows</a><a href="guide.html">Guide</a></nav>
       </div>
       <p class="kicker">From the Sahel to the world</p>
       <h1>Global<br>Flows</h1>
@@ -28,7 +28,11 @@
 
     <div class="kpis" id="kpis"></div>
 
-    <div class="panel active flows-panel">
+    <nav class="tabs" role="tablist">
+      <button role="tab" class="tab active" data-ftab="goods">Goods</button>
+      <button role="tab" class="tab" data-ftab="companies">Companies</button>
+    </nav>
+    <div class="panel active flows-panel" id="fpanel-goods">
       <h3>Filter by good <button class="linkbtn" id="showAll">Show all</button></h3>
       <ul class="clist" id="clist"></ul>
 
@@ -44,6 +48,12 @@
       </ul>
       <p class="fine">Routes run through named hubs and show corridors, not roads. Legal trade (motorbikes, refined gold) is shown because it feeds or launders the war economy, not because the companies involved are accused of anything.</p>
     </div>
+    <div class="panel flows-panel" id="fpanel-companies">
+      <p class="fine">The gold chain in customs and sanctions records (Sayari Graph, OFAC). “Ships to” links come from trade records and imply no wrongdoing; only OFAC-designated entities are described as sanctioned.</p>
+      <input id="entSearch" class="entsearch" type="search" placeholder="Filter companies…" aria-label="Filter companies">
+      <ul class="entlist" id="entList"></ul>
+      <div id="entDetail"></div>
+    </div>
 
     <footer class="side-foot">Trade records Sayari · UNODC · Swissaid · EIA · GI-TOC · Conflict Armament Research · UN Monitoring Team. Imagery Esri.</footer>
   </aside>
@@ -58,8 +68,8 @@
     </div>
 
     <section class="netpanel" aria-label="How flows connect to armed groups">
-      <header><div><span class="kicker">Connections</span><strong>How each flow reaches the groups</strong></div>
-        <span class="fine">Line weight = confidence · hover a line for the evidence</span></header>
+      <header><div><span class="kicker" id="netKicker">Connections</span><strong id="netTitle">How each flow reaches the groups</strong></div>
+        <span class="fine" id="netHint">Line weight = confidence · hover a line for the evidence</span></header>
       <div class="net" id="net"></div>
     </section>
   </main>
@@ -68,6 +78,8 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="data.js"></script>
 <script src="flows-data.js"></script>
+<script src="entities.js"></script>
+<script src="mirror.js"></script>
 <script src="flows.js"></script>
 </body>
 </html>

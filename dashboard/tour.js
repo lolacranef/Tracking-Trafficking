@@ -5,7 +5,7 @@ const T = (ym, label) => `<button class="btn-t" data-time="${ym}">${label}</butt
 const P = (key, label) => `<button class="btn-t" data-photo="${key}">📷 ${label}</button>`;
 window.TOUR = [
   {
-    title: 'One territory, two war economies',
+    title: 'One territory, two war economies', rq: ['RQ1'],
     bounds: [-12.5, 8.4, 4.8, 21.4], imagery: 'ESRI', month: '2026-10',
     html: `
       <p>This map shows how commodities fund both sides of the war in the central Sahel: JNIM, al-Qaeda’s affiliate, through taxing territory, and the juntas with Russia’s Africa Corps through state resource deals.</p>
@@ -19,7 +19,7 @@ window.TOUR = [
     callouts: [],
   },
   {
-    title: 'Month by month: where the groups move',
+    title: 'Month by month: where the groups move', rq: ['RQ2', 'RQ3'],
     bounds: [-12.5, 8.4, 4.8, 21.4], imagery: 'ESRI', month: '2023-01', autoplay: true,
     html: `
       <p>The timeline is now playing from January 2023. Each bubble is a 0.5° cell (about 55 km) where UCDP recorded fighting that month, coloured by group. Faded bubbles are the two previous months, so you can see direction.</p>
@@ -33,7 +33,7 @@ window.TOUR = [
     callouts: [],
   },
   {
-    title: 'Who holds the ground',
+    title: 'Who holds the ground', rq: ['RQ1', 'RQ3'],
     bounds: [-12.5, 9.0, 4.8, 21.2], imagery: 'ESRI', month: '2026-10',
     html: `
       <p><b style="color:var(--jnim)">JNIM</b> controls the countryside of central Mali and northern and eastern Burkina Faso. <b style="color:var(--issp)">ISSP</b> holds most of the Ménaka region. The <b style="color:var(--state)">juntas and Africa Corps</b> hold capitals and garrison towns, which are often islands in jihadist-held countryside.</p>
@@ -50,7 +50,7 @@ window.TOUR = [
     ],
   },
   {
-    title: '2026: Kidal changes hands twice',
+    title: '2026: Kidal changes hands twice', rq: ['RQ1'],
     bounds: [-3.5, 14.2, 5.0, 21.0], imagery: 'ESRI', month: '2026-03',
     html: `
       <p>On 25–26 April 2026 JNIM and the FLA launched a coordinated offensive. Africa Corps negotiated its own exit from Kidal, Aguelhok and Tessalit; Tessit and Ber were abandoned; ISSP took the Labbezanga border fort.</p>
@@ -68,7 +68,7 @@ window.TOUR = [
     ],
   },
   {
-    title: 'Fuel as a weapon: the blockade of Bamako',
+    title: 'Fuel as a weapon: the blockade of Bamako', rq: ['RQ3'],
     bounds: [-13.2, 9.6, -3.6, 15.9], imagery: 'ESRI', month: '2026-01',
     html: `
       <p>Since 3 September 2025 JNIM has enforced an embargo on fuel entering southern Mali, burning tankers on the roads from Senegal, Guinea and Côte d’Ivoire: more than 300 by June 2026. The army answered with escorted convoys.</p>
@@ -84,7 +84,7 @@ window.TOUR = [
     ],
   },
   {
-    title: 'Reading a convoy route from space: Dori–Sebba',
+    title: 'Reading a convoy route from space: Dori–Sebba', rq: ['RQ2'],
     bounds: [-0.3, 13.2, 0.8, 14.2], imagery: 'HLS_S30', tone: 'natural', swipe: true, L: '2024-11-11', R: '2026-11-01', month: '2026-10',
     html: `
       <p>Human Rights Watch documented burned hamlets along this convoy route using satellite imagery. This stop shows what free 30 m Sentinel-2 imagery can and cannot add. The tone is set to <b>Natural</b> so burn scars read correctly.</p>
@@ -101,7 +101,7 @@ window.TOUR = [
     ],
   },
   {
-    title: 'Gold under JNIM: taxing the mines',
+    title: 'Gold under JNIM: taxing the mines', rq: ['RQ1', 'RQ2'],
     bounds: [-4.8, 11.4, 2.8, 16.4], imagery: 'ESRI', month: '2026-10',
     html: `
       <p>JNIM levies <i>zakat</i> on artisanal gold miners, often less than corrupt officials charged, which buys it local support. In the N’Abaw goldfield about 2,000 miners work a JNIM-controlled site.</p>
@@ -117,7 +117,7 @@ window.TOUR = [
     ],
   },
   {
-    title: 'Cattle: from zakat to coastal markets',
+    title: 'Cattle: from zakat to coastal markets', rq: ['RQ3'],
     bounds: [-8.6, 6.2, 3.8, 15.4], imagery: 'ESRI', month: '2025-06',
     html: `
       <p>JNIM takes cattle as <i>zakat</i>: in January 2023 whole herds were seized around Diapaga. Stolen cattle are laundered through markets in Upper West Ghana and Bounkani (Côte d’Ivoire) before sale further south.</p>
@@ -133,7 +133,7 @@ window.TOUR = [
     ],
   },
   {
-    title: 'The state’s gold: a Russian-backed refinery at Senou',
+    title: 'The state’s gold: a Russian-backed refinery at Senou', rq: ['RQ1'],
     bounds: [-8.04, 12.48, -7.88, 12.6], imagery: 'HLS_S30', tone: 'natural', swipe: true, L: '2024-11-10', R: '2026-11-07', month: '2026-10',
     html: `
       <p>In June 2025 Mali’s junta laid the cornerstone of SOROMA-SA, a 200-tonne-a-year gold refinery owned 62% by the state and partly by Russia’s Yadran Group, near Bamako airport, next to the Russian base CSIS identified from imagery.</p>
@@ -149,7 +149,7 @@ window.TOUR = [
     ],
   },
   {
-    title: 'Following the money out of the Sahel',
+    title: 'Following the money out of the Sahel', rq: ['RQ1', 'RQ5', 'RQ6'],
     bounds: [-20, -6, 80, 46], imagery: 'BM', tone: 'natural', month: '2026-01',
     html: `
       <p>Customs records in <b>Sayari</b> trace Malian gold to three destinations. The strongest lead: <b>61 shipments</b> (Nov 2024 – Feb 2026) to Thaba Investments in Entebbe, which Sayari links to African Gold Refinery, sanctioned by the US in 2022. Bloomberg reported in Oct 2026 that they share suppliers and a shipper.</p>
@@ -164,7 +164,7 @@ window.TOUR = [
     ],
   },
   {
-    title: 'What satellites can’t see, and what to do next',
+    title: 'What satellites can’t see, and what to do next', rq: ['RQ4', 'RQ6'],
     bounds: [-12.5, 8.4, 4.8, 21.4], imagery: 'ESRI', month: '2026-10',
     html: `
       <p>Hawala transfers and cash settlements leave no trace from orbit, and neither do people: free imagery resolves 10–30 m. Every claim about money here rests on a trail of goods (tankers, herds, pits, refineries, shipments) and on the people who report them.</p>

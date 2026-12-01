@@ -1,0 +1,20 @@
+{
+ "id": "sahel",
+ "title": "Sahel War Economies",
+ "subtitle": "Central Sahel · Jan 2023 – Nov 2026",
+ "bounds": [-12.5, 8.4, 4.8, 21.4],
+ "events_bbox": [-12.5, 8.5, 4.8, 21.5],
+ "events_start": "2023-01-01",
+ "validate_bbox": [-20, -2, 15, 26],
+ "grid_deg": { "zones": 0.25, "events": 0.5 },
+ "event_actors": {
+  "JNIM": { "match_any": ["JNIM"] },
+  "ISSP": { "match_exact": ["IS"] },
+  "FLA": { "match_exact": ["FLA"] },
+  "STATE": { "match_any": ["Government of"] }
+ },
+ "comtrade": { "reporters": { "466": "Mali", "854": "Burkina Faso", "562": "Niger" }, "hs": "7108", "years": [2019, 2020, 2021, 2022, 2023, 2024] },
+ "countries": [["Mali", -2.2, 17.6], ["Burkina Faso", -1.7, 12.0], ["Niger", 6.5, 16.8], ["Mauritania", -10.6, 19.6], ["Senegal", -14.6, 14.6], ["Guinea", -10.9, 10.6], ["Côte d’Ivoire", -5.6, 7.9], ["Ghana", -1.1, 7.6], ["Togo", 0.95, 8.4], ["Benin", 2.3, 9.4], ["Nigeria", 7.5, 10.2], ["Algeria", 1.5, 24.0]],
+ "capitals": [["Bamako", -8.0, 12.64], ["Ouagadougou", -1.53, 12.37], ["Niamey", 2.11, 13.51], ["Dakar", -17.44, 14.69], ["Abidjan", -4.01, 5.36], ["Accra", -0.19, 5.6]],
+ "ethics": "Zones and events are aggregated to grid cells (0.25° and 0.5°); no site-level pins for mines, villages or camps."
+}

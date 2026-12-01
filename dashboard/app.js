@@ -1,6 +1,7 @@
 (() => {
 'use strict';
-const { S, ACTORS, ZONES, LINES, POINTS, EVENTS, KPIS, PHOTOS } = window.SAHEL;
+const { S, ACTORS, ZONES, LINES, POINTS, EVENTS, KPIS, PHOTOS, RESEARCH, BUILT } = window.SAHEL;
+const ENT = window.ENTITIES || { nodes: [], edges: [] };
 const U = window.UCDP, TOUR = window.TOUR, BORDERS = window.BORDERS || [];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -72,6 +73,7 @@ function renderImagery() {
   $('swipe').classList.toggle('hidden', !on);
   paneL.style.display = on ? '' : 'none';
   applyTone(); clip(); links();
+  if (typeof detectEnabled === 'function' && $('detectBtn')) try { detectEnabled(); } catch (_) {}
 }
 function clip() {
   if (!(state.swipe && IMG[state.layer].dated)) { paneR.style.clip = ''; return; }
@@ -104,7 +106,11 @@ function popupHTML(f, extra) {
     <h4>${esc(f.name)}</h4>
     <div class="meta">${extra ? `<span>${esc(extra)}</span>·` : ''}<span class="chip k-${f.kind}">${esc(f.kind)}</span>
       <span>Confidence <span class="conf ${f.conf}">${esc(f.conf)}</span></span>${when ? `<span>${esc(when)}</span>` : ''}</div>
-    <p>${esc(f.note)}</p><ul>${srcList(f.src)}</ul></div>`;
+    <p>${esc(f.note)}</p>${rqChips(f.rq)}<ul>${srcList(f.src)}</ul></div>`;
+}
+function rqChips(rqs) {
+  if (!rqs || !rqs.length) return '';
+  return `<div class="rqchips"><span>Informs</span>${rqs.map((r) => `<button class="rqchip" data-rq="${r}">${r}</button>`).join('')}</div>`;
 }
 
 // ---------------------------------------------------------------- assessed control: soft fill + crisp outline
@@ -461,7 +467,7 @@ function goTo(i) {
   renderImagery(); fit(s.bounds);
   callouts = s.callouts || []; renderCallouts();
   $('stepCount').textContent = `${String(state.step + 1).padStart(2, '0')} / ${String(TOUR.length).padStart(2, '0')}`;
-  $('stepBody').innerHTML = `<h2>${esc(s.title)}</h2>${s.html}`;
+  $('stepBody').innerHTML = `${rqChips(s.rq)}<h2>${esc(s.title)}</h2>${s.html}`;
   setMonth(s.month || '2026-10');
   $('prevStep').disabled = state.step === 0;
   $('nextStep').textContent = state.step === TOUR.length - 1 ? 'Start over' : 'Next';
@@ -494,10 +500,146 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft' && e.altKey) goTo(state.step - 1);
 });
 
+
+// ---------------------------------------------------------------- research panel
+const RQ = Object.fromEntries(RESEARCH.questions.map((q) => [q.id, q]));
+$('leadQ').innerHTML = `<span class="kicker">Lead question</span>${esc(RESEARCH.lead)}`;
+$('rqList').innerHTML = RESEARCH.questions.map((q) => `
+  <article class="rq" id="rq-${q.id}">
+    <header><span class="rqid">${q.id}</span><span class="status st-${q.status}">${esc(q.status_label)}</span></header>
+    <h4>${esc(q.title)}</h4>
+    <p class="rq-q">${esc(q.question)}</p>
+    <details><summary>Findings (${q.findings.length}) · method · gaps</summary>
+      <ul class="findings">${q.findings.map((f) => `<li><span class="chip k-${f.kind}">${f.kind}</span> <span class="conf ${f.conf}">${f.conf}</span><p>${esc(f.text)}</p></li>`).join('')}</ul>
+      <p class="fine"><b>Method.</b> ${esc(q.method)}</p>
+      <p class="fine"><b>Gaps.</b> ${esc(q.gaps.join(' '))}</p>
+      <p class="fine"><b>Next.</b> ${esc(q.next.join(' '))}</p>
+    </details>
+    <div class="rq-actions"><button class="pill small" data-show-rq="${q.id}">Show on map</button><a class="pill small ghostpill" href="guide.html#${q.id.toLowerCase()}">In the guide</a></div>
+  </article>`).join('');
+function openTab(name) {
+  document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('active', x.dataset.tab === name));
+  document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === 'panel-' + name));
+}
+function showRQ(id) {
+  const q = RQ[id], v = q.view; stopPlay(); map.closePopup();
+  state.layer = v.imagery || 'ESRI'; state.swipe = !!v.swipe; if (v.L) state.L = v.L; if (v.R) state.R = v.R; state.tone = v.tone || 'midnight';
+  renderImagery(); fit(v.bounds); setMonth(v.month || '2026-10');
+  callouts = q.findings.flatMap((f) => f.ids).map((i) => [...POINTS, ...LINES].find((x) => x.id === i)).filter((x) => x && (x.at || x.path))
+    .slice(0, 4).map((x) => ({ at: x.at || x.path[Math.floor(x.path.length / 2)], t: id + ' evidence', d: x.name }));
+  renderCallouts();
+}
+document.addEventListener('click', (e) => {
+  const c = e.target.closest('.rqchip'); if (c) { openTab('research'); const el = $('rq-' + c.dataset.rq); if (el) { el.querySelector('details').open = true; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1400); } }
+  const b = e.target.closest('[data-show-rq]'); if (b) showRQ(b.dataset.showRq);
+});
+
+// ---------------------------------------------------------------- search
+const INDEX = [
+  ...ZONES.map((f) => ({ t: f.name, k: 'Zone', f, go: () => { const [w, so, e, n] = bbox(f); return [[so, w], [n, e]]; } })),
+  ...POINTS.map((f) => ({ t: f.name, k: 'Place', f, go: () => [f.at[1], f.at[0]] })),
+  ...LINES.filter((f) => f.path).map((f) => ({ t: f.name, k: 'Route', f, go: () => f.path.map(([x, y]) => [y, x]) })),
+  ...PHOTOS.filter((p) => p.at).map((p) => ({ t: p.title + ' · ' + p.place, k: 'Photo', p, go: () => [p.at[1], p.at[0]] })),
+  ...ENT.nodes.map((n) => ({ t: n.name, k: 'Company', n })),
+  ...RESEARCH.questions.map((q) => ({ t: q.id + ' · ' + q.title, k: 'Question', q })),
+];
+function runSearch(q) {
+  const box = $('results'); q = q.trim().toLowerCase();
+  if (q.length < 2) { box.hidden = true; return; }
+  const hits = INDEX.filter((x) => (x.t + ' ' + ((x.f && x.f.note) || (x.n && x.n.note) || '')).toLowerCase().includes(q)).slice(0, 9);
+  box.innerHTML = hits.length ? hits.map((h, i) => `<button data-hit="${i}"><span>${esc(h.k)}</span>${esc(h.t)}</button>`).join('') : '<p class="fine">No matches.</p>';
+  box.hidden = false; box._hits = hits;
+}
+$('search').addEventListener('input', (e) => runSearch(e.target.value));
+$('search').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const b = $('results').querySelector('button'); if (b) b.click(); } if (e.key === 'Escape') $('results').hidden = true; });
+$('results').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-hit]'); if (!b) return; const h = $('results')._hits[+b.dataset.hit]; $('results').hidden = true;
+  if (h.q) { openTab('research'); showRQ(h.q.id); return; }
+  if (h.n) { location.href = 'flows.html?entity=' + encodeURIComponent(h.n.id); return; }
+  const g = h.go(), html = h.p ? photoPopup(h.p) : popupHTML(h.f);
+  const at = Array.isArray(g[0]) ? L.latLngBounds(g) : L.latLng(g);
+  if (at.getCenter) map.fitBounds(at.pad(0.3), { paddingTopLeft: [20, 80], paddingBottomRight: [20, 170] }); else map.flyTo(at, Math.max(map.getZoom(), 7));
+  setTimeout(() => L.popup({ maxWidth: 330 }).setLatLng(at.getCenter ? at.getCenter() : at).setContent(html).openOn(map), 700);
+});
+document.addEventListener('click', (e) => { if (!e.target.closest('.searchbox')) $('results').hidden = true; });
+
+// ---------------------------------------------------------------- change detector (pixel comparison of the two dated images)
+map.createPane('change').style.zIndex = 300;
+let changeLayer = null, changeCache = null;
+const WMS3857 = 'https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:3857&FORMAT=image/png';
+function loadImg(url) { return new Promise((ok, no) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => ok(im); im.onerror = no; im.src = url; }); }
+function detectEnabled() { const on = IMG[state.layer].dated && map.getZoom() >= 7.5; $('detectBtn').disabled = !on; $('detectBtn').title = on ? 'Compare the Before and After images pixel by pixel' : 'Choose dated imagery (Sentinel-2 or Landsat) and zoom in to use'; }
+map.on('zoomend', detectEnabled);
+async function detectChange() {
+  const c = IMG[state.layer]; if (!c.dated) return;
+  const b = map.getBounds(), sw = L.CRS.EPSG3857.project(b.getSouthWest()), ne = L.CRS.EPSG3857.project(b.getNorthEast());
+  const size = map.getSize(), k = Math.min(1, 900 / Math.max(size.x, size.y)), w = Math.round(size.x * k), h = Math.round(size.y * k);
+  const url = (d) => `${WMS3857}&LAYERS=${c.id}&BBOX=${sw.x},${sw.y},${ne.x},${ne.y}&WIDTH=${w}&HEIGHT=${h}&TIME=${d}`;
+  $('changeCard').hidden = false; $('changeBody').innerHTML = '<p class="fine">Fetching both images and comparing pixels…</p>';
+  try {
+    const [a, z] = await Promise.all([loadImg(url(state.L)), loadImg(url(state.R))]);
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const ctx = cv.getContext('2d');
+    ctx.drawImage(a, 0, 0); const A = ctx.getImageData(0, 0, w, h).data; ctx.clearRect(0, 0, w, h); ctx.drawImage(z, 0, 0); const Z = ctx.getImageData(0, 0, w, h).data;
+    changeCache = { A, Z, w, h, bounds: b, dates: [state.L, state.R] }; renderChange();
+  } catch (_) { $('changeBody').innerHTML = '<p class="fine">Could not load imagery for this view. Try another date or zoom.</p>'; }
+}
+function renderChange() {
+  if (!changeCache) return;
+  const { A, Z, w, h, bounds, dates } = changeCache, thr = +$('changeThr').value;
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const ctx = cv.getContext('2d'), out = ctx.createImageData(w, h), O = out.data;
+  let valid = 0, up = 0, down = 0;
+  const lum = (D, i) => 0.299 * D[i] + 0.587 * D[i + 1] + 0.114 * D[i + 2];
+  // radiometric normalisation: remove the scene-wide brightness shift (season, sun angle, haze)
+  const diffs = [];
+  for (let i = 0; i < A.length; i += 64) { if (A[i + 3] > 200 && Z[i + 3] > 200 && lum(A, i) > 8 && lum(Z, i) > 8) diffs.push(lum(Z, i) - lum(A, i)); }
+  diffs.sort((x, y) => x - y); const shift = diffs.length ? diffs[diffs.length >> 1] : 0;
+  for (let i = 0; i < A.length; i += 4) {
+    if (A[i + 3] < 200 || Z[i + 3] < 200) continue;
+    const la = lum(A, i), lz = lum(Z, i);
+    if (la < 8 || lz < 8) continue;                                  // nodata / strip edges
+    const cloud = (D) => D[i] > 215 && D[i + 1] > 215 && D[i + 2] > 215;
+    if (cloud(A) || cloud(Z)) continue;                               // bright white = cloud
+    valid++; const d = lz - la - shift;
+    if (d > thr) { up++; O[i] = 143; O[i + 1] = 216; O[i + 2] = 245; O[i + 3] = Math.min(230, 90 + d * 3); }
+    else if (d < -thr) { down++; O[i] = 255; O[i + 1] = 122; O[i + 2] = 77; O[i + 3] = Math.min(230, 90 - d * 3); }
+  }
+  ctx.putImageData(out, 0, 0);
+  if (changeLayer) map.removeLayer(changeLayer);
+  changeLayer = L.imageOverlay(cv.toDataURL(), bounds, { pane: 'change', opacity: 0.9 }).addTo(map);
+  const pct = (n) => valid ? (100 * n / valid).toFixed(1) + '%' : '–';
+  $('changeBody').innerHTML = `<p class="fine">${esc(dates[0])} → ${esc(dates[1])} · ${valid ? Math.round(100 * valid / (w * h)) : 0}% of pixels usable · brightness shift ${shift > 0 ? '+' : ''}${shift.toFixed(0)} removed</p>
+    <div class="stat"><div><b>${pct(up)}</b><span>brighter</span></div><div><b>${pct(down)}</b><span>darker</span></div><div><b>${pct(valid - up - down)}</b><span>unchanged</span></div></div>`;
+}
+$('detectBtn').addEventListener('click', detectChange);
+$('changeThr').addEventListener('input', renderChange);
+$('changeClose').addEventListener('click', () => { $('changeCard').hidden = true; if (changeLayer) map.removeLayer(changeLayer); changeLayer = null; changeCache = null; });
+
+// ---------------------------------------------------------------- shareable views
+function viewHash() {
+  const c = map.getCenter();
+  return '#' + new URLSearchParams({ v: `${c.lat.toFixed(3)},${c.lng.toFixed(3)},${map.getZoom().toFixed(2)}`, m: ym(), img: state.layer, t: state.tone, L: state.L, R: state.R, sw: state.swipe ? 1 : 0 }).toString();
+}
+$('shareBtn').addEventListener('click', () => {
+  const url = location.href.split('#')[0] + viewHash();
+  history.replaceState(null, '', viewHash());
+  (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => { $('shareBtn').textContent = 'Link copied'; }, () => { $('shareBtn').textContent = 'Link in address bar'; });
+  setTimeout(() => { $('shareBtn').textContent = 'Share view'; }, 1800);
+});
+function applyHash() {
+  const h = new URLSearchParams(location.hash.slice(1)); if (!h.get('v')) return false;
+  const [lat, lng, z] = h.get('v').split(',').map(Number);
+  state.layer = IMG[h.get('img')] ? h.get('img') : state.layer; state.tone = h.get('t') || state.tone; state.L = h.get('L') || state.L; state.R = h.get('R') || state.R; state.swipe = h.get('sw') === '1';
+  renderImagery(); map.setView([lat, lng], z); if (h.get('m')) setMonth(h.get('m'));
+  return true;
+}
+if ($('built')) $('built').textContent = BUILT || '';
+
 // ---------------------------------------------------------------- boot
 refLabels.addTo(map); borders.addTo(map); renderPhotos();
 const m = location.hash.match(/step-(\d+)/);
 goTo(m ? +m[1] - 1 : 0);
+const shared = applyHash();
+detectEnabled(); map.on('moveend', detectEnabled);
 let seen = false; try { seen = localStorage.getItem('sahel-help-seen') === '2'; } catch (_) {}
-if (!seen && !m) openHelp();
+if (!seen && !m && !shared) openHelp();
 })();
