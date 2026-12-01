@@ -1,18 +1,114 @@
 {
  "JNIM": {
   "name": "JNIM (al-Qaeda affiliate)",
-  "color": "#d28e05"
+  "color": "#d28e05",
+  "profile": {
+   "full": "Jama’at Nusrat al-Islam wal-Muslimin",
+   "type": "Jihadist coalition · al-Qaeda affiliate",
+   "formed": "March 2017, merging Ansar Dine, Katiba Macina, al-Mourabitoun and AQIM’s Sahara branch",
+   "leaders": "Iyad ag Ghali (emir); Amadou Kouffa (Katiba Macina). Both are OFAC-designated.",
+   "areas": "Central and northern Mali countryside; northern, eastern and western Burkina Faso; south-west Niger; W-Arly-Pendjari parks into northern Benin and Togo",
+   "revenue": [
+    "Zakat on artisanal gold miners",
+    "Livestock zakat and theft",
+    "Fuel passage and taxation; blockade of Mali since Sep 2025",
+    "Kidnap ransom (~$50m case, UN)"
+   ],
+   "allies": "AQIM, al-Qaeda core; FLA (joint offensive, Apr 2026)",
+   "rivals": "ISSP; the juntas and Africa Corps",
+   "designations": "US FTO and OFAC SDN; UN sanctions list",
+   "trend": "Expanding south and west: events in western Mali rose from 6 (2023) to 43 (2025), with 21 new-ground cells below 11.5°N in 2025.",
+   "src": [
+    "jnimOrigins",
+    "crisis",
+    "jied",
+    "gitocJNIM",
+    "blockadeWiki",
+    "unMT38",
+    "ofacSDN",
+    "ucdp"
+   ]
+  }
  },
  "STATE": {
   "name": "Juntas + Russia’s Africa Corps",
-  "color": "#338ced"
+  "color": "#338ced",
+  "profile": {
+   "full": "Military governments of Mali, Burkina Faso and Niger, with Russia’s Africa Corps",
+   "type": "State forces · Alliance of Sahel States (AES)",
+   "formed": "Coups 2020–23; Africa Corps replaced Wagner in Mali in Jun 2025",
+   "leaders": "Transitional military presidents in Bamako, Ouagadougou and Niamey; Russian defence ministry oversight of Africa Corps",
+   "areas": "Capitals and most towns (Gao, Timbuktu, Mopti–Sévaré, Djibo, Dori, Ménaka); Kidal again since Oct 2026",
+   "revenue": [
+    "State gold: Senou refinery (62% state, Yadran Group)",
+    "Industrial mining royalties",
+    "Payment of Russian forces: disputed"
+   ],
+   "allies": "Russia (Africa Corps); VDP auxiliaries in Burkina Faso",
+   "rivals": "JNIM, ISSP, FLA",
+   "designations": "Wagner Group and Ivan Maslov are OFAC-designated",
+   "trend": "Holds the towns but has lost ground in the north (Tessit, Ber, Apr 2026). Keeps Bamako supplied by escorted convoy.",
+   "src": [
+    "crisis",
+    "africaCorps",
+    "bbcRefinery",
+    "biRefinery",
+    "offensives",
+    "escort",
+    "ofacSDN"
+   ]
+  }
  },
  "ISSP": {
   "name": "Islamic State Sahel (ISSP)",
-  "color": "#e24d8b"
+  "color": "#e24d8b",
+  "profile": {
+   "full": "Islamic State Sahel Province (formerly ISGS)",
+   "type": "Jihadist group · Islamic State province",
+   "formed": "2015 as ISGS; a full province since 2022",
+   "leaders": "Directed through the Islamic State’s General Directorate of Provinces and its al-Furqan office",
+   "areas": "Ménaka region countryside; northern Tillabéri and Dosso (Niger); Oudalan (Burkina Faso)",
+   "revenue": [
+    "Local taxation (thinly documented)",
+    "Funds redistributed from ISWAP via al-Furqan",
+    "Weapons through southern Libya networks"
+   ],
+   "allies": "ISWAP, Islamic State core",
+   "rivals": "JNIM (inter-jihadi clashes); the juntas",
+   "designations": "US FTO and OFAC SDN; financiers designated Jun 2026",
+   "trend": "Killed at least 48 people in Ménaka villages in Oct 2026; its rivalry with JNIM shifted toward Tillabéri and Dosso.",
+   "src": [
+    "sahelwatch",
+    "soufan",
+    "gnetIS",
+    "isWAfin26",
+    "menaka",
+    "armsSW"
+   ]
+  }
  },
  "FLA": {
   "name": "Azawad Liberation Front (FLA)",
-  "color": "#cfcfcf"
+  "color": "#cfcfcf",
+  "profile": {
+   "full": "Azawad Liberation Front (Front de Libération de l’Azawad)",
+   "type": "Separatist armed front",
+   "formed": "November 2024, from northern Tuareg-led movements",
+   "leaders": "Collective leadership of the founding movements",
+   "areas": "Adrar des Ifoghas countryside; held Kidal town Apr–Oct 2026",
+   "revenue": [
+    "Not documented in the sources used here"
+   ],
+   "allies": "Fought alongside JNIM in 2026 but remains a distinct organisation",
+   "rivals": "The Malian junta and Africa Corps",
+   "designations": "Not among the entries checked against the OFAC list",
+   "trend": "Withdrew from Kidal town on 6 Oct 2026 (“controlled withdrawal”) but keeps Tessalit, Tinzaouaten and the countryside.",
+   "src": [
+    "flaSW",
+    "offensives",
+    "bbcKidal",
+    "dwKidal"
+   ]
+  }
  }
 }

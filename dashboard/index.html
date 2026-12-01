@@ -45,6 +45,8 @@
     <div class="kpis wide" id="fkpis"></div>
     <h3 class="sec-h">The places <a class="sec-more" href="#photos">All photographs →</a></h3>
     <div class="ovphotos" id="ovPhotos"></div>
+    <h3 class="sec-h">Case files <a class="sec-more" href="#cases">All seven cases →</a></h3>
+    <div class="ovcases" id="ovCases"></div>
     <h3 class="sec-h">Research questions at a glance</h3>
     <div class="rqgrid" id="ovRQ"></div>
     <h3 class="sec-h">What’s inside</h3>
@@ -224,7 +226,10 @@
 <section class="view" id="view-actors" data-view="actors">
   <div class="wrap vpad">
     <p class="kicker-i">Who the actors are</p>
-    <h2 class="pagetitle">Three organisations, one territory</h2>
+    <h2 class="pagetitle">Four armed actors, one territory</h2>
+    <p class="pagedek">Two jihadist networks, the military governments with Russia’s Africa Corps, and a separatist front. Each profile lists what the sources document about structure, territory and money. The diagrams below show how the organisations connect.</p>
+    <div class="acards" id="actorCards"></div>
+    <h3 class="sec-h">How they are organised</h3>
     <p class="pagedek">JNIM belongs to al-Qaeda’s network, ISSP to the Islamic State’s, and the military governments fight both with Russia’s Africa Corps. Line styles show evidence strength: solid documented, dashed reported or “likely”, dotted disputed, struck through not supported. Hover a line for its sources.</p>
     <div class="actorfigs" id="actorFigs"></div>
   </div>
@@ -357,6 +362,29 @@
 </div>
 </section>
 
+<section class="view" id="view-cases" data-view="cases">
+  <div class="wrap vpad">
+    <p class="kicker-i">Case files</p>
+    <h2 class="pagetitle">Following one chain at a time</h2>
+    <p class="pagedek">Each case traces a commodity or a payment step by step and grades every link. Solid links are documented in records or reporting. Dashed links are our inference, a hypothesis that still needs evidence. Each case ends with what is known, what is not, and the next step that would test it.</p>
+    <div class="caselayout">
+      <nav class="caseindex" id="caseIndex" aria-label="Cases"></nav>
+      <div id="caseList"></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-timeline" data-view="timeline">
+  <div class="wrap vpad">
+    <p class="kicker-i">Timeline</p>
+    <h2 class="pagetitle">How the war economy moved, month by month</h2>
+    <p class="pagedek">The chart shows how much fighting each actor was involved in each month. The dots mark turning points: changes of control, attacks, blockades, sanctions and policy. Hover a bar for that month, or click a dot to jump to the event.</p>
+    <figure class="fig tlfig"><div class="tlchart" id="tlChart"></div><figcaption class="fine" id="tlNote"></figcaption></figure>
+    <div class="tlhead"><div class="tlfilters" id="tlFilters"></div><span class="fine" id="tlCount"></span></div>
+    <div id="tlList"></div>
+  </div>
+</section>
+
 <section class="view" id="view-photos" data-view="photos">
   <div class="wrap vpad"><p class="kicker-i">The places</p><h2 class="pagetitle">Photographs</h2></div>
     <div class="wrap vpad">
@@ -368,7 +396,8 @@
 
 <section class="view" id="view-evidence" data-view="evidence">
   <div class="wrap vpad">
-    <p class="kicker-i">Evidence, data and method</p><h2 class="pagetitle">Sources and downloads</h2>
+    <p class="kicker-i">Evidence, data and method</p><h2 class="pagetitle">Every claim, graded</h2>
+    <p class="pagedek">Every statement on this site carries two labels: the type of evidence behind it and our confidence in it. The table collects all of them from the map, flows, case files, timeline and research questions. Click a cell in the grid to filter, and click a number to see its source.</p>
     <div class="evtypes wide">
       <div><span class="chip k-satellite">Satellite</span><p>Visible in imagery (Esri, NASA GIBS Sentinel-2).</p></div>
       <div><span class="chip k-records">Records</span><p>Customs and corporate records (Sayari), events (UCDP), trade statistics (UN Comtrade), sanctions (OFAC).</p></div>
@@ -376,7 +405,14 @@
       <div><span class="chip k-inferred">Inferred</span><p>Our reading of the sources: a hypothesis to test.</p></div>
     </div>
   </div>
+    <div class="wrap">
+      <div class="evtop"><div id="evMatrix"></div>
+        <div class="evctl"><input id="evSearch" class="searchbox" type="search" placeholder="Search claims, e.g. Thaba, Kidal, zakat" aria-label="Search claims">
+          <select id="evWhere" aria-label="Section"></select><span class="fine" id="evCount"></span><button class="pill" id="evClear" hidden>Clear filters</button></div></div>
+      <div class="evscroll"><table class="evtable" id="evTable"></table></div>
+    </div>
     <div class="wrap vpad">
+      <h3 class="sec-h">Sources</h3>
       <p class="fine">Every shape on the map cites at least one of these. Click a shape for its own sources.</p>
       <ol class="sources" id="sourceList"></ol>
       <h3>Download the data</h3>
@@ -395,6 +431,16 @@
       <p class="fine">Research design and Red Team audit: <a href="../sahel-research-questions.md">sahel-research-questions.md</a>.</p>
 </div>
 
+</section>
+
+<section class="view" id="view-glossary" data-view="glossary">
+  <div class="wrap vpad">
+    <p class="kicker-i">Glossary</p>
+    <h2 class="pagetitle">Terms used on this site</h2>
+    <p class="pagedek">Armed groups, trade, money and method, in plain language. Each definition cites where it comes from.</p>
+    <input id="glSearch" class="searchbox glsearch" type="search" placeholder="Filter terms" aria-label="Filter glossary">
+    <div id="glList" class="glgrid"></div>
+  </div>
 </section>
 
 <footer class="site-foot">
@@ -454,6 +500,7 @@
 <script src="app.js"></script>
 <script src="flows.js"></script>
 <script src="guide.js"></script>
+<script src="pages.js"></script>
 <script>window.ROUTER.start();</script>
 </body>
 </html>

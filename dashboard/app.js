@@ -672,7 +672,12 @@ const stepQ = +new URLSearchParams(location.search).get('step') || 0;
 goTo(stepQ ? stepQ - 1 : 0);
 const shared = applyShared();
 detectEnabled(); map.on('moveend', detectEnabled);
-window.MAPAPI = { tour: (i) => { openTab('tour'); goTo(i); }, shareURL };
+window.MAPAPI = { tour: (i) => { openTab('tour'); goTo(i); }, shareURL,
+  view: (lat, lng, z, m) => {           // used by case files and the timeline
+    sharedView = [lat, lng, z]; window.ROUTER.go('map'); openTab('layers');
+    if (m && MONTHS.includes(m)) setMonth(m);
+    setTimeout(() => { map.invalidateSize(); map.setView([lat, lng], z); }, 80);
+  } };
 window.ROUTER.onShow('map', (first) => {
   map.invalidateSize();
   if (first) { if (sharedView) map.setView(sharedView.slice(0, 2), sharedView[2]); else fit(TOUR[state.step].bounds); }

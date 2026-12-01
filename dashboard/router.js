@@ -8,11 +8,14 @@ const VIEWS = [
   ['overview', 'Overview', 'The question, headline numbers and where to start'],
   ['map', 'Map', 'Territory, monthly activity, taxation and satellite comparison'],
   ['flows', 'Flows', 'Gold, drugs, arms, fuel, cattle, timber, motorbikes and money worldwide'],
-  ['actors', 'Actors', 'How JNIM, the Islamic State and the juntas are organised'],
+  ['actors', 'Actors', 'Profiles of JNIM, the Islamic State, the juntas and the FLA, and how each is organised'],
+  ['cases', 'Case files', 'Seven evidence chains traced step by step, with what is known and unknown'],
+  ['timeline', 'Timeline', 'Monthly conflict activity and thirty dated turning points, 2017–2026'],
   ['research', 'Research', 'Six research questions, their status and evidence'],
   ['report', 'Report', 'The full research guide with figures and citations'],
   ['photos', 'Photos', 'Freely licensed photographs of the places'],
-  ['evidence', 'Evidence', 'Sources, evidence types and data downloads'],
+  ['evidence', 'Evidence', 'Every claim graded by evidence type and confidence, sources and downloads'],
+  ['glossary', 'Glossary', 'Groups, trade, money and method terms in plain language'],
 ];
 const ids = VIEWS.map((v) => v[0]);
 const onShow = {}, shown = {};

@@ -1,42 +1,32 @@
 [
- {
-  "date": "2023-03-01",
-  "label": "ISSP takes most of Ménaka region"
- },
- {
-  "date": "2023-11-14",
-  "label": "Army + Wagner retake Kidal"
- },
- {
-  "date": "2025-06-16",
-  "label": "Senou refinery cornerstone"
- },
- {
-  "date": "2025-09-03",
-  "label": "JNIM fuel blockade begins"
- },
- {
-  "date": "2026-01-29",
-  "label": "Blockade reaches the Dakar axis"
- },
- {
-  "date": "2026-04-25",
-  "label": "JNIM–FLA offensive; Africa Corps leaves Kidal"
- },
- {
-  "date": "2026-07-05",
-  "label": "Anéfis siege"
- },
- {
-  "date": "2026-08-30",
-  "label": "900+ tankers reach Bamako under escort"
- },
- {
-  "date": "2026-10-06",
-  "label": "Army + Africa Corps retake Kidal"
- },
- {
-  "date": "2026-10-12",
-  "label": "ISSP massacre in Ménaka villages"
- }
+ {"date": "2017-03-02", "prec": "day", "label": "JNIM founded as al-Qaeda’s Sahel coalition", "actor": "JNIM", "cat": "control", "kind": "reporting", "conf": "high", "note": "Ansar Dine, Katiba Macina, al-Mourabitoun and AQIM’s Sahara branch merge under Iyad ag Ghali and pledge allegiance to al-Qaeda through AQIM.", "src": ["jnimOrigins", "jied"]},
+ {"date": "2020-05-01", "prec": "month", "label": "Mali bans rosewood (kosso) harvesting", "actor": "STATE", "cat": "policy", "kind": "reporting", "conf": "high", "note": "Exports continue regardless: EIA counts about 148,000 t (≈220,000 trees) shipped to China through Dakar between May 2020 and Mar 2022.", "src": ["eia"]},
+ {"date": "2022-01-01", "prec": "year", "label": "JNIM takes near-complete control of Benin’s Park W", "actor": "JNIM", "cat": "control", "kind": "reporting", "conf": "medium", "note": "The parks become a corridor for fuel smuggling, where smugglers trade supplies for passage. Attacks in northern Benin rise from 22 (2021) to 176 (2024).", "src": ["acledBenin", "clingWAP", "gitocRB6"]},
+ {"date": "2022-03-17", "prec": "month", "label": "US sanctions Alain Goetz and African Gold Refinery", "actor": "", "cat": "finance", "kind": "records", "conf": "high", "note": "OFAC designates the Goetz gold network, including African Gold Refinery in Entebbe (SDN 32791). It later becomes the reference point for the Thaba shipments.", "src": ["treasury", "sayariAGR"]},
+ {"date": "2022-12-31", "prec": "year", "label": "A $5.6bn gap: UAE gold imports from Mali vs Mali’s declared exports", "actor": "", "cat": "finance", "kind": "records", "conf": "high", "note": "In 2022 the UAE recorded $5.57bn of gold imports from Mali, while Mali declared $19m of exports to the UAE. Mirror gaps have many causes, but this one is very large.", "src": ["comtrade"]},
+ {"date": "2023-01-15", "prec": "month", "label": "Whole herds seized as zakat around Diapaga", "actor": "JNIM", "cat": "economy", "kind": "reporting", "conf": "medium", "note": "JNIM fighters seize entire herds in several villages of eastern Burkina, an extraction far beyond customary zakat.", "src": ["gitocJNIM"]},
+ {"date": "2023-03-01", "prec": "month", "label": "ISSP takes most of Ménaka region", "actor": "ISSP", "cat": "control", "kind": "reporting", "conf": "high", "note": "The Islamic State’s Sahel Province holds the countryside; Ménaka town stays with the army.", "src": ["soufan", "issp"]},
+ {"date": "2023-11-14", "prec": "day", "label": "Army + Wagner retake Kidal", "actor": "STATE", "cat": "control", "kind": "reporting", "conf": "high", "note": "The army and Wagner retake Kidal town and the Tessalit–Aguelhok posts; the separatists keep the countryside.", "src": ["offensives"]},
+ {"date": "2024-11-01", "prec": "month", "label": "Tuareg movements merge into the FLA", "actor": "FLA", "cat": "control", "kind": "reporting", "conf": "medium", "note": "The Azawad Liberation Front forms from northern separatist movements. It later fights alongside JNIM but remains a distinct organisation.", "src": ["flaSW"]},
+ {"date": "2024-11-15", "prec": "month", "label": "First of 61 Mali gold shipments to Thaba Investments, Uganda", "actor": "", "cat": "finance", "kind": "records", "conf": "medium", "note": "Customs records show 61 shipments of unwrought gold (HS 7108) from Mali, Nov 2024 to Feb 2026, all to Thaba. Sayari marks Thaba as possibly the same as the sanctioned AGR. Both deny any link.", "src": ["sayariThaba", "sayariAGR"]},
+ {"date": "2025-05-11", "prec": "month", "label": "Djibo attack reportedly kills about 200", "actor": "JNIM", "cat": "conflict", "kind": "reporting", "conf": "medium", "note": "JNIM attacks the besieged provincial capital of Soum, northern Burkina Faso.", "src": ["ctp"]},
+ {"date": "2025-06-06", "prec": "day", "label": "Wagner leaves Mali; Africa Corps takes over", "actor": "STATE", "cat": "control", "kind": "reporting", "conf": "high", "note": "Russia’s defence ministry brings its forces in Mali under the Africa Corps (Afrikanskiy Korpus).", "src": ["africaCorps"]},
+ {"date": "2025-06-16", "prec": "day", "label": "Senou refinery cornerstone laid", "actor": "STATE", "cat": "economy", "kind": "reporting", "conf": "high", "note": "Construction begins on a 200 t/yr gold refinery near Bamako airport, 62% Malian state and Russia’s Yadran Group. A new perimeter appears on satellite imagery by Nov 2026.", "src": ["bbcRefinery", "biRefinery"], "id": "senou"},
+ {"date": "2025-09-03", "prec": "day", "label": "JNIM fuel blockade begins", "actor": "JNIM", "cat": "economy", "kind": "reporting", "conf": "high", "note": "JNIM declares a blockade of fuel imports into southern and western Mali, attacking tanker convoys on the Senegal, Guinea and Côte d’Ivoire road axes.", "src": ["blockadeWiki", "crisis"], "id": "sw-mali"},
+ {"date": "2025-09-14", "prec": "day", "label": "80+ tankers ambushed near Kayes", "actor": "JNIM", "cat": "conflict", "kind": "reporting", "conf": "medium", "note": "An ambush on the RN1 Dakar–Bamako axis, the main route for fuel imports.", "src": ["asaKayes"], "id": "rn1"},
+ {"date": "2025-11-06", "prec": "day", "label": "Tanker attack at Fachoribougou, Sikasso axis", "actor": "JNIM", "cat": "conflict", "kind": "reporting", "conf": "medium", "note": "A claimed attack on tankers between Zégoua and Sikasso brings the blockade onto the Côte d’Ivoire road.", "src": ["blockadeWiki"], "id": "fachori"},
+ {"date": "2026-01-29", "prec": "day", "label": "Blockade reaches the Dakar axis", "actor": "JNIM", "cat": "conflict", "kind": "reporting", "conf": "medium", "note": "A convoy of several dozen tankers is destroyed between Diboli and Kayes.", "src": ["seneweb"], "id": "diboli"},
+ {"date": "2026-04-25", "prec": "day", "label": "JNIM–FLA offensive; defence minister killed; Africa Corps leaves Kidal", "actor": "JNIM", "cat": "control", "kind": "reporting", "conf": "high", "note": "Coordinated attacks across Mali, including Bamako, kill the defence minister. Africa Corps negotiates its exit from Kidal, Aguelhok and Tessalit, and about 400 Russian personnel leave under FLA escort.", "src": ["offensives", "bbcKidal"], "id": "kidal-post"},
+ {"date": "2026-04-28", "prec": "month", "label": "ISSP takes the Labbezanga border fort", "actor": "ISSP", "cat": "control", "kind": "reporting", "conf": "medium", "note": "Troops fall back to Ansongo. An ISSP assault on Ménaka town is repelled the same month.", "src": ["issp"], "id": "labbezanga"},
+ {"date": "2026-05-16", "prec": "day", "label": "Head of IS General Directorate of Provinces killed", "actor": "ISSP", "cat": "finance", "kind": "reporting", "conf": "medium", "note": "Al-Minuki, who managed Islamic State affiliates including the West Africa and Sahel office (Maktab al-Furqan), is killed.", "src": ["isWAfin26"]},
+ {"date": "2026-06-01", "prec": "month", "label": "Mali bans large motorcycles outside cities", "actor": "STATE", "cat": "policy", "kind": "reporting", "conf": "medium", "note": "Motorbikes are JNIM’s main mobility. Customs records show 10,536 shipments of motorbike imports into Mali and Burkina Faso, 2019–2026.", "src": ["motoBan", "sayariMoto"]},
+ {"date": "2026-06-10", "prec": "month", "label": "UN Monitoring Team: ~$50m ransom funded JNIM’s offensive", "actor": "JNIM", "cat": "finance", "kind": "reporting", "conf": "medium", "note": "Report S/2026/651 says part of the ransom was “likely channelled to the broader Al-Qaida network”, and calls for a digital-currency-address field on the sanctions list.", "src": ["unMT38", "ransom"]},
+ {"date": "2026-06-15", "prec": "month", "label": "Dubai’s DMCC signs a USDT pilot with Tether", "actor": "", "cat": "finance", "kind": "reporting", "conf": "high", "note": "Stablecoin settlement arrives at the commodity free zone through which much African gold passes. This is not evidence of any Sahel link.", "src": ["dmccTether"]},
+ {"date": "2026-06-22", "prec": "day", "label": "US designates Islamic State financiers, incl. Nigerian exchange firms", "actor": "ISSP", "cat": "finance", "kind": "records", "conf": "high", "note": "The designations target the al-Furqan money chain that redistributes ISWAP funds to the Sahel, including three Nigerian exchange firms.", "src": ["isWAfin26", "stateGDP"]},
+ {"date": "2026-07-05", "prec": "day", "label": "Anéfis siege; Russian helicopter shot down", "actor": "JNIM", "cat": "conflict", "kind": "reporting", "conf": "medium", "note": "JNIM and the FLA besiege the camp. A relief convoy is ambushed at Tabrichat.", "src": ["anefis"], "id": "anefis"},
+ {"date": "2026-08-30", "prec": "day", "label": "900+ tankers reach Bamako under escort", "actor": "STATE", "cat": "economy", "kind": "reporting", "conf": "medium", "note": "The largest escorted convoy, from Côte d’Ivoire via Bougouni. In September, Mopti still had five hours of electricity a day.", "src": ["escort"], "id": "ci-axis"},
+ {"date": "2026-10-06", "prec": "day", "label": "Army + Africa Corps retake Kidal", "actor": "STATE", "cat": "control", "kind": "reporting", "conf": "high", "note": "The FLA announces a “controlled withdrawal”. Analysts call the retaking symbolic, since Tessalit, Tinzaouaten and the countryside remain rebel and JNIM support zones.", "src": ["dwKidal"], "id": "kidal-oct"},
+ {"date": "2026-10-12", "prec": "day", "label": "ISSP kills at least 48 in Ménaka villages", "actor": "ISSP", "cat": "conflict", "kind": "reporting", "conf": "high", "note": "One of the deadliest attacks on civilians of the year.", "src": ["menaka"], "id": "menaka"},
+ {"date": "2026-10-20", "prec": "month", "label": "Bloomberg links Thaba to the sanctioned Goetz network", "actor": "", "cat": "finance", "kind": "reporting", "conf": "medium", "note": "Press reporting on the Ugandan buyer of Sahel gold. Thaba denies the link.", "src": ["bloomberg"], "id": "g-uga"},
+ {"date": "2026-11-30", "prec": "day", "label": "OFAC check: no crypto addresses on 52 Sahel-linked entries", "actor": "", "cat": "finance", "kind": "records", "conf": "high", "note": "The full SDN list carries 531 digital-currency addresses, none on JNIM, ISSP, Wagner/Africa Corps or the gold-network entries.", "src": ["ofacSDN"]}
 ]
