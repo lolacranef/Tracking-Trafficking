@@ -92,3 +92,13 @@ body { min-height: 100vh; }
 #footLinks a { color: var(--text-2); }
 
 @media (max-width: 1100px) { .rqgrid, .ovgrid, .kpis.wide, .evtypes.wide { grid-template-columns: repeat(2, 1fr); } #view-research #rqList, #view-photos .gallery { grid-template-columns: 1fr 1fr; } .foot-in { grid-template-columns: 1fr 1fr; } .banner { display: none; } }
+
+.sec-h { display: flex; align-items: baseline; justify-content: space-between; }
+.sec-more { font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--ice); font-weight: 500; }
+.ovphotos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.ovph { position: relative; padding: 0; border: 0; border-radius: 14px; overflow: hidden; cursor: zoom-in; background: #000; text-align: left; }
+.ovph img { width: 100%; height: 170px; object-fit: cover; display: block; transition: transform .4s; }
+.ovph:hover img { transform: scale(1.04); }
+.ovph span { position: absolute; inset: auto 0 0 0; padding: 22px 10px 8px; font-size: 12px; font-weight: 600; color: #fff; background: linear-gradient(transparent, rgba(3,4,10,.9)); }
+.ovph small { display: block; font-weight: 400; color: var(--text-2); }
+@media (max-width: 1100px) { .ovphotos { grid-template-columns: repeat(3, 1fr); } }

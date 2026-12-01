@@ -308,7 +308,7 @@ function declutter() {
   map.getPane('activity').style.opacity = z < 9 ? 1 : 0.35;
   map.getPane('lines').style.opacity = z < 10 ? 1 : 0.35;
   if (state.show.gold) (z <= 4.75 ? map.addLayer(lineGroups.gold) : map.removeLayer(lineGroups.gold));
-  if (state.show.photos) (z >= 6 ? map.addLayer(photoGroup) : map.removeLayer(photoGroup));
+  if (state.show.photos) (z >= 4 ? map.addLayer(photoGroup) : map.removeLayer(photoGroup));
   document.querySelectorAll('.lbl.country').forEach((t) => { t.style.display = z >= 3.75 && z <= 8 ? '' : 'none'; });
   document.querySelectorAll('.lbl.capital').forEach((t) => { t.style.display = z >= 4.5 ? '' : 'none'; });
   map.getPane('markerPane').style.display = z >= 4.5 ? '' : 'none';
@@ -352,6 +352,7 @@ const SERIES = ['JNIM', 'STATE', 'ISSP', 'FLA'];
 let chartGeom = null;
 function drawChart() {
   const box = $('chart'), w = box.clientWidth, h = box.clientHeight, padL = 6, padR = 6, top = 10, plotH = 52, base = top + plotH;
+  if (w < 80) return;   // hidden (another section is showing)
   const n = MONTHS.length, x = (i) => padL + i * (w - padL - padR) / (n - 1);
   const max = Math.max(...SERIES.flatMap((k) => U.totals[k]));
   const y = (v) => base - (v / max) * plotH;
@@ -456,7 +457,7 @@ const CARDS = [
   { k: 'bases', name: 'State & Russian sites', note: 'Towns, bases, refinery, key events',
     leg: `<span class="lg-item">${dot(ACTORS.STATE.color, 4.5, true)}Held town / base</span><span class="lg-item">${badge('base-out', ACTORS.STATE.color, 18)}Abandoned 2026</span><span class="lg-item">${badge('refinery', '#fff', 18)}Refinery</span><span class="lg-item">${badge('event', '#fff', 18)}Event</span>` },
   { k: 'gold', name: 'Gold export routes', note: 'Customs records · visible when zoomed out', leg: `<span class="lg-item">${lineSw('gold-export')}Shipments (Sayari)</span>` },
-  { k: 'photos', name: 'Photographs', note: 'Wikimedia Commons · when zoomed in', leg: '' },
+  { k: 'photos', name: 'Photographs', note: 'Round pins · click to open', leg: '' },
   { k: 'labels', name: 'Borders & place names', note: '', leg: '' },
   { k: 'callouts', name: 'Tour callouts', note: '', leg: '' },
 ];

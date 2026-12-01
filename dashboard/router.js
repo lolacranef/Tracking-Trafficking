@@ -75,6 +75,8 @@ function overview() {
     <span class="rqid">${q.id}</span><span class="status st-${q.status}">${esc(q.status_label)}</span>
     <b>${esc(q.title)}</b><small>${esc(q.findings[0].text)}</small></a>`).join('');
   document.addEventListener('click', (e) => { const a = e.target.closest('[data-rqlink]'); if (a) { e.preventDefault(); go('research', 'rq-' + a.dataset.rqlink); } });
+  const P = window.SAHEL.PHOTOS.filter((p) => ['patrol', 'cattle', 'fada', 'kidal', 'fuel'].includes(p.key));
+  $('ovPhotos').innerHTML = P.map((p) => `<button class="ovph" data-lb="${p.key}"><img src="photos/${p.key}.jpg" alt="${esc(p.title)}" loading="lazy"><span>${esc(p.title)}<small>${esc(p.place)}</small></span></button>`).join('');
   $('ovSections').innerHTML = VIEWS.slice(1).map(([id, label, d], i) => `<a class="ovcard" href="#${id}"><span class="tabnum">${String(i + 2).padStart(2, '0')}</span><b>${label}</b><small>${esc(d)}</small></a>`).join('');
 }
 
