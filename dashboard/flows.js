@@ -8,13 +8,12 @@ const srcList = (keys) => (keys || []).filter((k) => S[k]).map((k) => `<li><a hr
 const state = { c: null, route: null };
 
 // ---------------------------------------------------------------- map
-const map = L.map('map', { minZoom: 2, maxZoom: 9, worldCopyJump: true, zoomSnap: 0.25, attributionControl: true, zoomControl: true });
+const map = L.map('fmap', { minZoom: 2, maxZoom: 9, worldCopyJump: true, zoomSnap: 1, attributionControl: true, zoomControl: true });
 map.attributionControl.setPrefix(false);
 const img = map.createPane('img'); img.style.zIndex = 210; img.classList.add('img-pane');
 map.createPane('routes').style.zIndex = 420;
 map.createPane('hubs').style.zIndex = 640;
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { pane: 'img', maxZoom: 9, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics' }).addTo(map);
-map.getContainer().classList.add('tone-natural');
 const SCOPES = { world: [[-38, -90], [60, 125]], africa: [[-8, -28], [44, 60]], sahel: [[3, -20], [26, 18]] };
 const PAD = { paddingTopLeft: [30, 70], paddingBottomRight: [30, 300] };
 map.fitBounds(SCOPES.world, PAD);
@@ -78,7 +77,7 @@ function hubLabels() { const z = map.getZoom(); document.querySelectorAll('.lbl.
 map.on('zoomend', hubLabels);
 
 // ---------------------------------------------------------------- sidebar
-$('kpis').innerHTML = KPIS.map((k) => `<a class="kpi" href="${S[k.s].u}" target="_blank" rel="noopener" title="Source"><b>${esc(k.v)}</b><span>${esc(k.short)}</span></a>`).join('');
+$('fkpis').innerHTML = KPIS.map((k) => `<a class="kpi" href="${S[k.s].u}" target="_blank" rel="noopener" title="Source"><b>${esc(k.v)}</b><span>${esc(k.short)}</span></a>`).join('');
 function swatch(c, w = 30) { return `<svg width="${w}" height="10"><line x1="2" y1="5" x2="${w - 2}" y2="5" stroke="${c.color}" stroke-width="3" stroke-dasharray="${c.dash || '10 8'}" stroke-linecap="round"/></svg>`; }
 function list() {
   $('clist').innerHTML = Object.entries(C).map(([k, c]) => {
@@ -255,7 +254,6 @@ function drawGoodsNet() {
 })();
 
 // ---------------------------------------------------------------- toolbar
-$('bwToggle').addEventListener('change', (e) => { const el = map.getContainer(); el.classList.toggle('tone-mono', e.target.checked); el.classList.toggle('tone-natural', !e.target.checked); });
 $('scope').addEventListener('click', (e) => {
   const b = e.target.closest('[data-scope]'); if (!b) return;
   map.fitBounds(SCOPES[b.dataset.scope], PAD);
@@ -348,4 +346,6 @@ entList();
 list(); render(); detail(); drawNet();
 const qs = new URLSearchParams(location.search), q = qs.get('good'); if (q && C[q]) select(q);
 const qe = qs.get('entity'); if (qe && EN[qe]) { document.querySelector('[data-ftab="companies"]').click(); entDetail(qe); }
+window.FLOWSAPI = { select, entity: (id) => { document.querySelector('[data-ftab="companies"]').click(); entDetail(id); } };
+window.ROUTER.onShow('flows', (first) => { map.invalidateSize(); if (first) map.fitBounds(state.c ? L.latLngBounds(ROUTES.filter((r) => r.c === state.c).flatMap((r) => r.path.map(([x, y]) => [y, x]))).pad(0.15) : SCOPES.world, PAD); drawNet(); });
 })();

@@ -22,7 +22,7 @@ const state = {
 const ym = () => MONTHS[state.mi];
 
 // ---------------------------------------------------------------- map + panes
-const map = L.map('map', { zoomControl: true, minZoom: 3, maxZoom: 15, worldCopyJump: true, zoomSnap: 0.25, attributionControl: true });
+const map = L.map('smap', { zoomControl: true, minZoom: 3, maxZoom: 15, worldCopyJump: true, zoomSnap: 1, attributionControl: true });
 map.attributionControl.setPrefix(false);
 map.setView([14.5, -3.5], 5);
 function pane(name, z, cls) { const p = map.createPane(name); p.style.zIndex = z; if (cls) p.classList.add(cls); return p; }
@@ -58,9 +58,9 @@ const refLabels = L.layerGroup([
 const borders = L.layerGroup(BORDERS.map((ln) => L.polyline(ln.map(([x, y]) => [y, x]),
   { pane: 'borders', color: '#e8eefc', weight: 1, opacity: 0.45, dashArray: '4 4', interactive: false })));
 let tL, tR;
+const imgOf = (k) => (k === 'HLS_S30' || k === 'HLS_L30' ? k : 'ESRI');
 function applyTone() {
-  const c = map.getContainer(); c.classList.remove('tone-midnight', 'tone-natural', 'tone-mono'); c.classList.add(state.bw ? 'tone-mono' : 'tone-natural');
-  if ($('bwToggle')) $('bwToggle').checked = state.bw;
+  map.getContainer().classList.remove('tone-midnight', 'tone-natural', 'tone-mono');
 }
 function renderImagery() {
   if (tL) map.removeLayer(tL); if (tR) map.removeLayer(tR);
@@ -86,7 +86,7 @@ function clip() {
 map.on('move zoom resize', clip);
 (() => {
   const el = $('swipe'); let drag = false;
-  const set = (cx) => { const r = $('map').getBoundingClientRect(); state.ratio = Math.min(.98, Math.max(.02, (cx - r.left) / r.width)); clip(); };
+  const set = (cx) => { const r = $('smap').getBoundingClientRect(); state.ratio = Math.min(.98, Math.max(.02, (cx - r.left) / r.width)); clip(); };
   el.addEventListener('pointerdown', (e) => { drag = true; el.setPointerCapture(e.pointerId); e.preventDefault(); });
   el.addEventListener('pointermove', (e) => { if (drag) set(e.clientX); });
   el.addEventListener('pointerup', () => { drag = false; });
@@ -295,7 +295,7 @@ $('gallery').innerHTML = PHOTOS.map((p) => `<button data-photo="${p.key}"><img s
 $('gallery').addEventListener('click', (e) => {
   const b = e.target.closest('[data-photo]'); if (!b) return;
   const p = PHOTOS.find((x) => x.key === b.dataset.photo);
-  if (p.at && photoMarkers[p.key]) { map.flyTo([p.at[1], p.at[0]], Math.max(map.getZoom(), 7), { duration: 0.9 }); setTimeout(() => photoMarkers[p.key].openPopup(), 950); }
+  if (p.at && photoMarkers[p.key]) { window.ROUTER.go('map'); map.invalidateSize(); map.flyTo([p.at[1], p.at[0]], Math.max(map.getZoom(), 7), { duration: 0.9 }); setTimeout(() => photoMarkers[p.key].openPopup(), 950); }
   else openLightbox(p.key);
 });
 
@@ -423,29 +423,19 @@ const IMGNAME = { ESRI: 'High-res mosaic', HLS_S30: 'Sentinel-2', HLS_L30: 'Land
 const fmtD = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 function syncImgUI() {
   const dated = IMG[state.layer].dated;
-  document.querySelectorAll('#layerList input').forEach((r) => { r.checked = r.value === state.layer; });
-  $('imgName').textContent = IMGNAME[state.layer]; $('imgSw').className = 'tb-sw lsw sw-' + state.layer;
-  $('dateChip').hidden = !dated; $('chipL').textContent = state.swipe ? fmtD(state.L) : ''; $('chipR').textContent = fmtD(state.R);
-  $('dateChip').classList.toggle('single', !state.swipe);
-  $('dateSec').hidden = !dated; $('swipeToggle').checked = state.swipe;
+  $('cmpToggle').checked = dated; $('tbDates').hidden = !dated; $('cmpNote').hidden = dated;
+  $('dateChip').hidden = !dated; $('chipL').textContent = fmtD(state.L); $('chipR').textContent = fmtD(state.R);
+  $('dateChip').classList.remove('single');
   $('detectBtn').hidden = !dated;
 }
-function showLayersTab(focusDates) { openTab('layers'); const el = focusDates ? $('dateSec') : $('layerList'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); if (focusDates) $('dateL').focus(); }
-$('imgBtn').addEventListener('click', () => showLayersTab(false));
-$('dateChip').addEventListener('click', () => showLayersTab(true));
-$('layerList').addEventListener('change', (e) => {
-  const was = IMG[state.layer].dated; state.layer = e.target.value;
-  if (IMG[state.layer].dated && !was) state.swipe = true;   // dated imagery: start in compare mode
-  renderImagery();
-});
-$('swipeToggle').addEventListener('change', (e) => { state.swipe = e.target.checked; renderImagery(); });
+$('dateChip').addEventListener('click', () => { openTab('layers'); $('dateSec').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+$('cmpToggle').addEventListener('change', (e) => { state.layer = e.target.checked ? 'HLS_S30' : 'ESRI'; state.swipe = e.target.checked; renderImagery(); });
 $('dateL').addEventListener('change', (e) => { state.L = e.target.value; renderImagery(); });
 $('dateR').addEventListener('change', (e) => { state.R = e.target.value; renderImagery(); });
 document.querySelectorAll('.date-pick button').forEach((b) => b.addEventListener('click', () => {
   const k = b.dataset.side, t = new Date(state[k] + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + (+b.dataset.d));
   state[k] = t.toISOString().slice(0, 10); renderImagery();
 }));
-$('bwToggle').addEventListener('change', (e) => { state.bw = e.target.checked; applyTone(); });
 
 // ---------------------------------------------------------------- sidebar
 $('kpis').innerHTML = KPIS.map((k) => `<a class="kpi" href="${S[k.s].u}" target="_blank" rel="noopener" title="${esc(k.l)} (source)"><b>${esc(k.v)}</b><span>${esc(k.s_ || k.short)}</span></a>`).join('');
@@ -482,10 +472,7 @@ $('layerCards').addEventListener('change', (e) => {
   setMonth(state.mi);
 });
 $('sourceList').innerHTML = Object.values(S).map((s) => `<li><a href="${s.u}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join('');
-document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
-  document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('active', x === t));
-  document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === 'panel-' + t.dataset.tab));
-}));
+document.querySelectorAll('#view-map .tab').forEach((t) => t.addEventListener('click', () => openTab(t.dataset.tab)));
 
 // ---------------------------------------------------------------- tour
 function fit(b) { map.fitBounds([[b[1], b[0]], [b[3], b[2]]], { paddingTopLeft: [20, 80], paddingBottomRight: [20, 170], animate: true, duration: 0.8 }); }
@@ -494,7 +481,7 @@ function goTo(i) {
   state.step = Math.max(0, Math.min(TOUR.length - 1, i));
   const s = TOUR[state.step];
   map.closePopup();
-  state.layer = s.imagery; state.swipe = !!s.swipe; if (s.L) state.L = s.L; if (s.R) state.R = s.R; state.ratio = 0.5;
+  state.layer = imgOf(s.imagery); state.swipe = !!s.swipe; if (s.L) state.L = s.L; if (s.R) state.R = s.R; state.ratio = 0.5;
   renderImagery(); fit(s.bounds);
   callouts = s.callouts || []; renderCallouts();
   $('stepCount').textContent = `${String(state.step + 1).padStart(2, '0')} / ${String(TOUR.length).padStart(2, '0')}`;
@@ -503,7 +490,7 @@ function goTo(i) {
   $('prevStep').disabled = state.step === 0;
   $('nextStep').textContent = state.step === TOUR.length - 1 ? 'Start over' : 'Next';
   document.querySelectorAll('#stepDots button').forEach((b, k) => b.classList.toggle('on', k === state.step));
-  history.replaceState(null, '', '#step-' + (state.step + 1));
+  if (window.ROUTER && window.ROUTER.current === 'map') history.replaceState(null, '', location.pathname + '?step=' + (state.step + 1) + '#map');
   if (s.autoplay) setTimeout(play, 900);
 }
 $('stepDots').innerHTML = TOUR.map((s, k) => `<li><button aria-label="Step ${k + 1}: ${esc(s.title)}" title="${esc(s.title)}"></button></li>`).join('');
@@ -546,29 +533,32 @@ $('rqList').innerHTML = RESEARCH.questions.map((q) => `
       <p class="fine"><b>Gaps.</b> ${esc(q.gaps.join(' '))}</p>
       <p class="fine"><b>Next.</b> ${esc(q.next.join(' '))}</p>
     </details>
-    <div class="rq-actions"><button class="pill small" data-show-rq="${q.id}">Show on map</button><a class="pill small ghostpill" href="guide.html#${q.id.toLowerCase()}">In the guide</a></div>
+    <div class="rq-actions"><button class="pill small" data-show-rq="${q.id}">Show on map</button><a class="pill small ghostpill" href="#${q.id.toLowerCase()}">In the report</a></div>
   </article>`).join('');
 function openTab(name) {
-  document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('active', x.dataset.tab === name));
-  document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === 'panel-' + name));
+  if (name !== 'tour' && name !== 'layers') { window.ROUTER.go(name); return; }
+  if (window.ROUTER.current !== 'map') window.ROUTER.go('map');
+  document.querySelectorAll('#view-map .tab').forEach((x) => x.classList.toggle('active', x.dataset.tab === name));
+  document.querySelectorAll('#view-map .panel').forEach((p) => p.classList.toggle('active', p.id === 'panel-' + name));
 }
 function showRQ(id) {
+  if (window.ROUTER.current !== 'map') window.ROUTER.go('map');
   const q = RQ[id], v = q.view; stopPlay(); map.closePopup();
-  state.layer = v.imagery || 'ESRI'; state.swipe = !!v.swipe; if (v.L) state.L = v.L; if (v.R) state.R = v.R;
+  state.layer = imgOf(v.imagery); state.swipe = !!v.swipe; if (v.L) state.L = v.L; if (v.R) state.R = v.R;
   renderImagery(); fit(v.bounds); setMonth(v.month || '2026-10');
   callouts = q.findings.flatMap((f) => f.ids).map((i) => [...POINTS, ...LINES].find((x) => x.id === i)).filter((x) => x && (x.at || x.path))
     .slice(0, 4).map((x) => ({ at: x.at || x.path[Math.floor(x.path.length / 2)], t: id + ' evidence', d: x.name }));
   renderCallouts();
 }
 document.addEventListener('click', (e) => {
-  const c = e.target.closest('.rqchip'); if (c) { openTab('research'); const el = $('rq-' + c.dataset.rq); if (el) { el.querySelector('details').open = true; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1400); } }
+  const c = e.target.closest('.rqchip'); if (c) { const el = $('rq-' + c.dataset.rq); window.ROUTER.go('research', 'rq-' + c.dataset.rq); if (el) { el.querySelector('details').open = true; el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1400); } }
   const b = e.target.closest('[data-show-rq]'); if (b) showRQ(b.dataset.showRq);
 });
 
 // ---------------------------------------------------------------- who's who (organisation diagrams)
 const ORGD = (window.ORG || { diagrams: [] }).diagrams;
 $('orgBtns').innerHTML = ORGD.map((d) => `<button class="orgbtn org-${d.id}" data-org="${d.id}"><b>${esc(d.title)}</b><small>${esc(d.lede.split('.')[0])}.</small></button>`).join('');
-function openOrg(id) { const d = ORGD.find((x) => x.id === id); if (!d || !window.renderOrg) return; $('orgBody').innerHTML = window.renderOrg(d, { S }) + `<p class="fine"><a href="guide.html#actors">Read the context in the research guide →</a></p>`; $('orgModal').hidden = false; }
+function openOrg(id) { const d = ORGD.find((x) => x.id === id); if (!d || !window.renderOrg) return; $('orgBody').innerHTML = window.renderOrg(d, { S }) + `<p class="fine"><a href="#actors">See all three diagrams →</a></p>`; $('orgModal').hidden = false; }
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-org]'); if (b) openOrg(b.dataset.org); });
 $('orgClose').addEventListener('click', () => { $('orgModal').hidden = true; });
 $('orgModal').addEventListener('click', (e) => { if (e.target.id === 'orgModal') $('orgModal').hidden = true; });
@@ -593,8 +583,9 @@ $('search').addEventListener('input', (e) => runSearch(e.target.value));
 $('search').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const b = $('results').querySelector('button'); if (b) b.click(); } if (e.key === 'Escape') $('results').hidden = true; });
 $('results').addEventListener('click', (e) => {
   const b = e.target.closest('[data-hit]'); if (!b) return; const h = $('results')._hits[+b.dataset.hit]; $('results').hidden = true;
-  if (h.q) { openTab('research'); showRQ(h.q.id); return; }
-  if (h.n) { location.href = 'flows.html?entity=' + encodeURIComponent(h.n.id); return; }
+  if (h.q) { showRQ(h.q.id); return; }
+  if (h.n) { window.ROUTER.go('flows'); setTimeout(() => window.FLOWSAPI && window.FLOWSAPI.entity(h.n.id), 300); return; }
+  if (window.ROUTER.current !== 'map') window.ROUTER.go('map');
   const g = h.go(), html = h.p ? photoPopup(h.p) : popupHTML(h.f);
   const at = Array.isArray(g[0]) ? L.latLngBounds(g) : L.latLng(g);
   if (at.getCenter) map.fitBounds(at.pad(0.3), { paddingTopLeft: [20, 80], paddingBottomRight: [20, 170] }); else map.flyTo(at, Math.max(map.getZoom(), 7));
@@ -654,31 +645,36 @@ $('changeThr').addEventListener('input', renderChange);
 $('changeClose').addEventListener('click', () => { $('changeCard').hidden = true; if (changeLayer) map.removeLayer(changeLayer); changeLayer = null; changeCache = null; });
 
 // ---------------------------------------------------------------- shareable views
-function viewHash() {
+function shareURL() {
   const c = map.getCenter();
-  return '#' + new URLSearchParams({ v: `${c.lat.toFixed(3)},${c.lng.toFixed(3)},${map.getZoom().toFixed(2)}`, m: ym(), img: state.layer, bw: state.bw ? 1 : 0, L: state.L, R: state.R, sw: state.swipe ? 1 : 0 }).toString();
+  const q = new URLSearchParams({ v: `${c.lat.toFixed(3)},${c.lng.toFixed(3)},${map.getZoom().toFixed(2)}`, m: ym(), img: state.layer, L: state.L, R: state.R, sw: state.swipe ? 1 : 0 });
+  return location.origin + location.pathname + '?' + q.toString() + '#map';
 }
 $('shareBtn').addEventListener('click', () => {
-  const url = location.href.split('#')[0] + viewHash();
-  history.replaceState(null, '', viewHash());
+  const url = shareURL(); history.replaceState(null, '', url);
   (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => { $('shareLbl').textContent = 'Copied'; }, () => { $('shareLbl').textContent = 'In address bar'; });
   setTimeout(() => { $('shareLbl').textContent = 'Share'; }, 1800);
 });
-function applyHash() {
-  const h = new URLSearchParams(location.hash.slice(1)); if (!h.get('v')) return false;
+let sharedView = null;
+function applyShared() {
+  const h = new URLSearchParams(location.search); if (!h.get('v')) return false;
   const [lat, lng, z] = h.get('v').split(',').map(Number);
-  state.layer = IMG[h.get('img')] ? h.get('img') : state.layer; state.bw = h.get('bw') === '1'; state.L = h.get('L') || state.L; state.R = h.get('R') || state.R; state.swipe = h.get('sw') === '1';
-  renderImagery(); map.setView([lat, lng], z); if (h.get('m')) setMonth(h.get('m'));
+  state.layer = imgOf(h.get('img')); state.L = h.get('L') || state.L; state.R = h.get('R') || state.R; state.swipe = h.get('sw') === '1';
+  renderImagery(); sharedView = [lat, lng, z]; map.setView([lat, lng], z); if (h.get('m')) setMonth(h.get('m'));
   return true;
 }
 if ($('built')) $('built').textContent = BUILT || '';
 
 // ---------------------------------------------------------------- boot
 refLabels.addTo(map); borders.addTo(map); renderPhotos();
-const m = location.hash.match(/step-(\d+)/);
-goTo(m ? +m[1] - 1 : 0);
-const shared = applyHash();
+const stepQ = +new URLSearchParams(location.search).get('step') || 0;
+goTo(stepQ ? stepQ - 1 : 0);
+const shared = applyShared();
 detectEnabled(); map.on('moveend', detectEnabled);
-let seen = false; try { seen = localStorage.getItem('sahel-help-seen') === '2'; } catch (_) {}
-if (!seen && !m && !shared) openHelp();
+window.MAPAPI = { tour: (i) => { openTab('tour'); goTo(i); }, shareURL };
+window.ROUTER.onShow('map', (first) => {
+  map.invalidateSize();
+  if (first) { if (sharedView) map.setView(sharedView.slice(0, 2), sharedView[2]); else fit(TOUR[state.step].bounds); }
+  drawChart(); placeCallouts(); clip();
+});
 })();

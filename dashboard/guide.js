@@ -20,7 +20,7 @@ const KEY = [
   ['RQ6', 'There is <b>no public on-chain trail</b>: none of the 52 OFAC entries for Sahel groups, Wagner or the gold network carries a crypto address.', 'ofacSDN'],
 ];
 $('keyFindings').innerHTML = KEY.map(([rq, t, c]) => `<li><a class="rqtag" href="#${rq.toLowerCase()}">${rq}</a><span>${t}${cite(...c.split(','))}</span></li>`).join('');
-$('leadQ').textContent = RESEARCH.lead;
+$('gLeadQ').textContent = RESEARCH.lead;
 
 // ---------------------------------------------------------------- RQ table
 const strongest = (q) => q.findings.slice().sort((a, b) => ['high', 'medium', 'low'].indexOf(a.conf) - ['high', 'medium', 'low'].indexOf(b.conf))[0];
@@ -28,8 +28,8 @@ $('rqTable').innerHTML = `<table><thead><tr><th>#</th><th>Question</th><th>Metho
   <tr><td><a class="rqtag" href="#${q.id.toLowerCase()}">${q.id}</a></td><td><b>${esc(q.title)}</b><small>${esc(strongest(q).text)}</small></td><td>${esc(q.method.split(':')[0].split('.')[0])}</td><td><span class="status st-${q.status}">${esc(q.status_label)}</span></td></tr>`).join('')}</tbody></table>`;
 
 // ---------------------------------------------------------------- per-RQ sections
-const DORI = 'index.html#v=13.700,0.250,9.00&m=2026-10&img=HLS_S30&t=natural&L=2024-11-11&R=2026-11-01&sw=1';
-const SENOU = 'index.html#v=12.540,-7.960,12.25&m=2026-10&img=HLS_S30&t=natural&L=2024-11-10&R=2026-11-07&sw=1';
+const DORI = '?v=13.700,0.250,9.00&m=2026-10&img=HLS_S30&L=2024-11-11&R=2026-11-01&sw=1#map';
+const SENOU = '?v=12.540,-7.960,12.25&m=2026-10&img=HLS_S30&L=2024-11-10&R=2026-11-07&sw=1#map';
 const EXTRA = {
   RQ1: { layers: ['zones', 'tax', 'bases'], intro: `Gold is the baseline case: the best-studied commodity, and the one where both sides’ revenue is most visible. JNIM taxes artisanal miners where it governs${cite('jied', 'gitocJNIM')}; the juntas and their Russian partner are centralising the industry above ground${cite('bbcRefinery', 'biRefinery')}.`,
     fig: () => compare('../assets/satellite/senou-bamako_2024-11-10_hls-s30.jpg', '../assets/satellite/senou-bamako_2026-11-07_hls-s30.jpg', '10 Nov 2024', '7 Nov 2026',
@@ -129,11 +129,10 @@ const secs = [...document.querySelectorAll('.gtext section[id]')];
 $('toc').innerHTML = secs.map((s) => `<li><a href="#${s.id}">${esc(s.querySelector('h2').textContent.trim())}</a></li>`).join('');
 
 // ---------------------------------------------------------------- the map that follows the text
-const map = L.map('gmap', { zoomControl: false, attributionControl: true, scrollWheelZoom: false, zoomSnap: 0.25 });
+const map = L.map('gmap', { zoomControl: false, attributionControl: true, scrollWheelZoom: false, zoomSnap: 1 });
 map.attributionControl.setPrefix(false);
 const ip = map.createPane('img'); ip.style.zIndex = 210; ip.classList.add('img-pane');
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { pane: 'img', maxZoom: 15, attribution: 'Esri, Maxar · UCDP · NASA' }).addTo(map);
-map.getContainer().classList.add('tone-natural');
 L.layerGroup((window.BORDERS || []).map((ln) => L.polyline(ln.map(([x, y]) => [y, x]), { color: '#e8eefc', weight: 1, opacity: .4, dashArray: '4 4', interactive: false }))).addTo(map);
 map.setView([14.5, -3.5], 5);
 const layer = L.layerGroup().addTo(map);
@@ -169,11 +168,12 @@ function draw(v) {
   const b = v.bounds; map.flyToBounds([[b[1], b[0]], [b[3], b[2]]], { padding: [20, 20], duration: 1.1 });
   $('gmapCap').innerHTML = `${v.month ? `<b>${fmtYM(v.month)}</b> · ` : ''}${L_.map((x) => ({ zones: 'assessed control', activity: 'monthly events (UCDP)', lines: 'corridors', tax: 'taxation points', bases: 'state & Russian sites', routes: 'global routes' }[x])).join(' · ')}`;
   const c = map.getCenter();
-  $('gmapOpen').href = v.layers && v.layers.includes('routes') ? 'flows.html' + (v.goods ? '?good=' + v.goods[0] : '') : `index.html#v=${((b[1] + b[3]) / 2).toFixed(3)},${((b[0] + b[2]) / 2).toFixed(3)},6.5&m=${v.month || '2026-10'}`;
+  $('gmapOpen').href = v.layers && v.layers.includes('routes') ? (v.goods ? '?good=' + v.goods[0] : '') + '#flows' : `?v=${((b[1] + b[3]) / 2).toFixed(3)},${((b[0] + b[2]) / 2).toFixed(3)},6.5&m=${v.month || '2026-10'}#map`;
 }
 let current = null;
 const viewSecs = [...document.querySelectorAll('.gtext section[data-view]')];
 function pickSection() {
+  if (window.ROUTER && window.ROUTER.current !== 'report') return;
   const mid = window.innerHeight * 0.4;
   const sec = viewSecs.find((s) => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; }) || viewSecs[0];
   if (sec === current) return;
@@ -182,12 +182,11 @@ function pickSection() {
 }
 let ticking = false;
 window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; pickSection(); }); } }, { passive: true });
-window.addEventListener('scroll', () => { const h = document.documentElement; $('progress').style.width = (100 * h.scrollTop / (h.scrollHeight - h.clientHeight)) + '%'; }, { passive: true });
+window.addEventListener('scroll', () => { const h = document.documentElement; if ($('progress')) $('progress').style.width = (100 * h.scrollTop / (h.scrollHeight - h.clientHeight)) + '%'; }, { passive: true });
 
 if (window.ORG && window.renderOrg) $('orgFigs').innerHTML = window.ORG.diagrams.map((dg, i) => `<figure class="fig orgfig"><figcaption><b>Figure ${8 + i}.</b></figcaption>${window.renderOrg(dg, { S, cite: (keys) => cite(...keys) })}</figure>`).join('');
 activityChart(); mirrorChart(); numberCitations();
 window.addEventListener('resize', () => { activityChart(); });
 pickSection();
-// sections are built by script, so honour #anchors once they exist
-if (location.hash && document.querySelector(location.hash)) setTimeout(() => document.querySelector(location.hash).scrollIntoView(), 60);
+window.ROUTER.onShow('report', () => { map.invalidateSize(); current = null; pickSection(); activityChart(); });
 })();

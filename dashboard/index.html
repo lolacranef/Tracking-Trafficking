@@ -4,39 +4,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sahel War Economies · Tracking Trafficking</title>
-<meta name="description" content="Satellite imagery, month-by-month armed-group activity, territorial control and commodity taxation in the central Sahel, with sources.">
+<meta name="description" content="How commodity flows finance both sides of the war in the central Sahel: map, global flows, actors, research questions, report and evidence in one place.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="shell.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="patterns"></defs></svg>
 <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
 
+<header class="site-top" id="siteTop">
+  <div class="site-top-in">
+    <a class="brandlock" href="#overview" aria-label="Tracking Trafficking home">
+      <span class="brandmark" aria-hidden="true"></span>
+      <span><b>Tracking Trafficking</b><small>Sahel war economies · how commodities finance both sides</small></span>
+    </a>
+    <span class="banner">Research dashboard · as of 30 Nov 2026</span>
+    <div class="top-actions">
+      <button class="pill small" id="copyLink">Copy link</button>
+      <button class="pill small ghostpill" id="resetAll">Reset</button>
+    </div>
+  </div>
+  <nav class="site-tabs" id="siteTabs" aria-label="Sections"></nav>
+</header>
+
+<section class="view" id="view-overview" data-view="overview">
+  <div class="wrap hero">
+    <p class="kicker-i">Conflict finance in the central Sahel · intelligence as of 30 November 2026</p>
+    <h1 class="mega">Sahel War Economies</h1>
+    <h2 class="sub">Who profits when gold, fuel, cattle and timber cross a war zone?</h2>
+    <p class="dek">JNIM, al-Qaeda’s affiliate, taxes the countryside; the military governments and Russia’s Africa Corps hold the towns and the state gold trade. This dashboard follows the goods and the money between them, using satellites, customs records, conflict events, trade statistics and sanctions lists, and labels how strong the evidence is for every claim.</p>
+    <div class="cta-row"><a class="pill solid" href="#map" data-tour="1">Begin the guided tour</a><a class="pill" href="#report">Read the report</a><a class="pill ghostpill" href="#flows">Follow the money worldwide</a></div>
+  </div>
+  <div class="wrap">
+    <div class="kpis wide" id="kpis"></div>
+    <div class="kpis wide" id="fkpis"></div>
+    <h3 class="sec-h">Research questions at a glance</h3>
+    <div class="rqgrid" id="ovRQ"></div>
+    <h3 class="sec-h">What’s inside</h3>
+    <div class="ovgrid" id="ovSections"></div>
+  </div>
+</section>
+
+<section class="view view-app" id="view-map" data-view="map">
 <div class="app">
   <aside class="side" id="side">
-    <header class="brand">
-      <div class="brand-row">
-        <span class="pill-label">Tracking Trafficking</span>
-        <nav class="pagenav" aria-label="Sections"><a href="index.html" class="on" aria-current="page">Map</a><a href="flows.html">Flows</a><a href="guide.html">Guide</a></nav>
-        <button class="icon-btn" id="helpBtn" title="How to read this map" aria-label="Help">?</button>
-      </div>
-      <p class="kicker">Central Sahel · Jan 2023 – Nov 2026</p>
-      <h1>Sahel War<br>Economies</h1>
-      <p class="lede">Who holds the ground, where it moves month by month, where commodities are taxed, and what satellites can and cannot confirm.</p>
-      <div class="searchbox"><input id="search" type="search" placeholder="Search places, routes, companies, questions…" autocomplete="off" aria-label="Search the map"><div class="results" id="results" hidden></div></div>
-    </header>
+    <div class="mapside-head">
+      <div class="searchbox"><input id="search" type="search" placeholder="Search places, routes, companies, questions…" autocomplete="off" aria-label="Search"><div class="results" id="results" hidden></div></div>
+      <button class="icon-btn" id="helpBtn" title="How to read this map" aria-label="Help">?</button>
+    </div>
 
-    <div class="kpis" id="kpis"></div>
 
     <nav class="tabs" role="tablist">
-      <button role="tab" class="tab active" data-tab="tour">Tour</button>
-      <button role="tab" class="tab" data-tab="research">Research</button>
-      <button role="tab" class="tab" data-tab="layers">Layers</button>
-      <button role="tab" class="tab" data-tab="photos">Photos</button>
-      <button role="tab" class="tab" data-tab="sources">Sources</button>
+      <button role="tab" class="tab active" data-tab="tour">Guided tour</button>
+      <button role="tab" class="tab" data-tab="layers">Layers &amp; legend</button>
     </nav>
 
     <section class="panel active" id="panel-tour">
@@ -51,28 +76,12 @@
       <ol class="step-dots" id="stepDots"></ol>
     </section>
 
-    <section class="panel" id="panel-research">
-      <p class="lead-q" id="leadQ"></p>
-      <h3>Who’s who</h3>
-      <div class="orgbtns" id="orgBtns"></div>
-      <div id="rqList"></div>
-      <a class="pill guide-link" href="guide.html">Read the full research guide →</a>
-    </section>
 
     <section class="panel" id="panel-layers">
-      <div class="lsec">
-        <h3>Base map <label class="mini-switch" title="Black & white imagery"><input type="checkbox" id="bwToggle"><i></i>Black &amp; white</label></h3>
-        <div class="layerlist" id="layerList" role="radiogroup" aria-label="Imagery">
-          <label><input type="radio" name="layer" value="ESRI"><span class="lsw sw-ESRI"></span><span><b>High-res mosaic</b><small>Sharpest view · undated composite</small></span></label>
-          <label><input type="radio" name="layer" value="HLS_S30"><span class="lsw sw-HLS_S30"></span><span><b>Sentinel-2</b><small>30 m · every few days · compare dates</small></span></label>
-          <label><input type="radio" name="layer" value="HLS_L30"><span class="lsw sw-HLS_L30"></span><span><b>Landsat 8/9</b><small>30 m · compare dates</small></span></label>
-          <label><input type="radio" name="layer" value="VIIRS"><span class="lsw sw-VIIRS"></span><span><b>VIIRS true colour</b><small>375 m · daily · regional view</small></span></label>
-          <label><input type="radio" name="layer" value="BM"><span class="lsw sw-BM"></span><span><b>Night lights</b><small>Black Marble · towns & power</small></span></label>
-        </div>
-      </div>
       <div class="lsec" id="dateSec">
-        <h4>Compare two dates <label class="mini-switch"><input type="checkbox" id="swipeToggle"><i></i>Swipe</label></h4>
-        <div class="tb-dates" id="tbDates">
+        <h3>Satellite comparison <label class="mini-switch"><input type="checkbox" id="cmpToggle"><i></i>Compare two dates</label></h3>
+        <p class="fine" id="cmpNote">The map uses natural-colour imagery. Switch on to compare two dated Sentinel-2 images (30 m) with a swipe divider.</p>
+        <div class="tb-dates" id="tbDates" hidden>
           <div class="date-pick"><span class="tag before">Before</span><button data-side="L" data-d="-1" aria-label="Day earlier">‹</button><input type="date" id="dateL"><button data-side="L" data-d="1" aria-label="Day later">›</button></div>
           <div class="date-pick"><span class="tag after">After</span><button data-side="R" data-d="-1" aria-label="Day earlier">‹</button><input type="date" id="dateR"><button data-side="R" data-d="1" aria-label="Day later">›</button></div>
         </div>
@@ -102,46 +111,18 @@
       <p class="fine">Zones and activity are drawn on grids (0.25° and 0.5°), never as site pins, so miners, herders and villages are not exposed.</p>
     </section>
 
-    <section class="panel" id="panel-photos">
-      <p class="fine">Freely licensed photographs from Wikimedia Commons of the places on this map. They show towns, markets and livelihoods; nobody pictured is associated with any armed group. Satellites cannot show people: free imagery resolves 10–30 m, and even commercial 30 cm imagery shows crowds and vehicles, not faces.</p>
-      <div class="gallery" id="gallery"></div>
-    </section>
 
-    <section class="panel" id="panel-sources">
-      <p class="fine">Every shape on the map cites at least one of these. Click a shape for its own sources.</p>
-      <ol class="sources" id="sourceList"></ol>
-      <h3>Download the data</h3>
-      <ul class="downloads">
-        <li><a href="downloads/zones.geojson" download>Control zones (GeoJSON)</a></li>
-        <li><a href="downloads/points.geojson" download>Places, bases &amp; taxation points (GeoJSON)</a></li>
-        <li><a href="downloads/lines.geojson" download>Corridors &amp; routes (GeoJSON)</a></li>
-        <li><a href="downloads/global-flows.geojson" download>Global flows (GeoJSON)</a></li>
-        <li><a href="downloads/ucdp-monthly-cells.csv" download>Monthly activity by 0.5° cell (CSV)</a></li>
-        <li><a href="downloads/gold-mirror-statistics.csv" download>Gold mirror statistics (CSV)</a></li>
-        <li><a href="downloads/entities.csv" download>Company network (CSV)</a></li>
-        <li><a href="downloads/sources.csv" download>All sources (CSV)</a></li>
-        <li><a href="downloads/research-questions.json" download>Research questions &amp; findings (JSON)</a></li>
-      </ul>
-      <p class="fine">Licences follow each source: UCDP and Natural Earth are open; UN Comtrade and Sayari extracts are summaries for research use. Built <span id="built"></span>.</p>
-      <p class="fine">Research design and Red Team audit: <a href="../sahel-research-questions.md">sahel-research-questions.md</a>.</p>
-    </section>
 
-    <footer class="side-foot">Imagery NASA GIBS (HLS, VIIRS) · Esri · Events UCDP · Trade records Sayari · Borders Natural Earth · Photos Wikimedia Commons. Indicative, not authoritative.</footer>
+    <footer class="side-foot">Imagery Esri &amp; NASA GIBS (Sentinel-2) · Events UCDP · Trade records Sayari · Borders Natural Earth. Indicative, not authoritative.</footer>
   </aside>
 
   <main class="stage">
-    <div id="map" aria-label="Map"></div>
-    <div class="vignette" aria-hidden="true"></div>
+    <div id="smap" aria-label="Map"></div>
+    
 
     <div class="toolbar compact" id="toolbar">
-      <button class="tb-main" id="imgBtn" aria-expanded="false" aria-controls="imgPanel" title="Imagery, tone and dates">
-        <span class="tb-sw" id="imgSw"></span>
-        <span class="tb-txt"><small>Imagery</small><b id="imgName">High-res mosaic</b></span>
-        <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      </button>
       <button class="tb-chip" id="dateChip" hidden title="Change the dates being compared"><i class="b"></i><b id="chipL"></b><span>→</span><i class="a"></i><b id="chipR"></b></button>
-      <span class="tb-sep" aria-hidden="true"></span>
-      <button class="tb-icon" id="detectBtn" hidden title="Compare the Before and After images pixel by pixel">
+            <button class="tb-icon" id="detectBtn" hidden title="Compare the Before and After images pixel by pixel">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 2.5v11" stroke="currentColor" stroke-width="1.4"/><circle cx="11.2" cy="8" r="1.6" fill="currentColor"/></svg><span>Detect change</span></button>
       <button class="tb-icon" id="shareBtn" title="Copy a link to exactly this view">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5L3.6 8.9a2.5 2.5 0 003.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 00-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span id="shareLbl">Share</span></button>
@@ -175,6 +156,254 @@
     </div>
   </main>
 </div>
+</section>
+
+<section class="view view-app" id="view-flows" data-view="flows">
+<div class="app">
+<aside class="side flows-side">
+    
+
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" class="tab active" data-ftab="goods">Goods</button>
+      <button role="tab" class="tab" data-ftab="companies">Companies</button>
+      <button role="tab" class="tab" data-ftab="sources">Sources</button>
+    </nav>
+    <div class="panel active flows-panel" id="fpanel-goods">
+      <h3>Filter by good <button class="linkbtn" id="showAll">Show all</button></h3>
+      <ul class="clist" id="clist"></ul>
+
+      <div id="detail" class="detail"></div>
+
+      <h3>Reading the map</h3>
+      <ul class="legend">
+        <li><span class="ico"><svg width="30" height="10"><line x1="1" y1="5" x2="29" y2="5" stroke="#fff" stroke-width="3.5"/></svg></span>Thicker line = larger flow or stronger evidence</li>
+        <li><span class="ico"><svg width="30" height="10"><line x1="1" y1="5" x2="29" y2="5" stroke="#fff" stroke-width="2" stroke-dasharray="3 4"/></svg></span>Animated dashes run in the direction goods move</li>
+        <li><span class="chip k-records">Records</span>Customs records (Sayari)</li>
+        <li><span class="chip k-reporting">Reporting</span>UN, NGO or press</li>
+        <li><span class="chip k-inferred">Inferred</span>A hypothesis to test</li>
+      </ul>
+      <p class="fine">Routes run through named hubs and show corridors, not roads. Legal trade (motorbikes, refined gold) is shown because it feeds or launders the war economy, not because the companies involved are accused of anything.</p>
+    </div>
+    <div class="panel flows-panel" id="fpanel-companies">
+      <p class="fine">The gold chain in customs and sanctions records (Sayari Graph, OFAC). “Ships to” links come from trade records and imply no wrongdoing; only OFAC-designated entities are described as sanctioned.</p>
+      <input id="entSearch" class="entsearch" type="search" placeholder="Filter companies…" aria-label="Filter companies">
+      <ul class="entlist" id="entList"></ul>
+      <div id="entDetail"></div>
+    </div>
+
+    <div class="panel flows-panel" id="fpanel-sources">
+      <p class="fine">Every route, site and link on this page cites at least one of these.</p>
+      <ol class="sources" id="srcList"></ol>
+      <h3>Download</h3>
+      <ul class="downloads"><li><a href="downloads/global-flows.geojson" download>Global flows (GeoJSON)</a></li><li><a href="downloads/entities.csv" download>Company network (CSV)</a></li><li><a href="downloads/gold-mirror-statistics.csv" download>Gold mirror statistics (CSV)</a></li></ul>
+    </div>
+
+    <footer class="side-foot">Trade records Sayari · UNODC · Swissaid · EIA · GI-TOC · Conflict Armament Research · UN Monitoring Team. Imagery Esri.</footer>
+  </aside>
+<main class="stage flows-stage">
+    <div id="fmap" aria-label="World map of trafficking flows"></div>
+    
+    <div class="toolbar slim">
+      
+      <div class="seg" id="scope"><button data-scope="world" class="on">World</button><button data-scope="africa">Africa</button><button data-scope="sahel">Sahel</button></div>
+      <span class="tb-hint">Click a route or a good to trace it</span>
+    </div>
+
+    <section class="netpanel" aria-label="How flows connect to armed groups">
+      <header><div><span class="kicker" id="netKicker">Connections</span><strong id="netTitle">How each flow reaches the groups</strong></div>
+        <span class="fine" id="netHint">Line weight = confidence · hover a line for the evidence</span></header>
+      <div class="net" id="net"></div>
+    </section>
+  </main>
+</div>
+</section>
+
+<section class="view" id="view-actors" data-view="actors">
+  <div class="wrap vpad">
+    <p class="kicker-i">Who the actors are</p>
+    <h2 class="pagetitle">Three organisations, one territory</h2>
+    <p class="pagedek">JNIM belongs to al-Qaeda’s network, ISSP to the Islamic State’s, and the military governments fight both with Russia’s Africa Corps. Line styles show evidence strength: solid documented, dashed reported or “likely”, dotted disputed, struck through not supported. Hover a line for its sources.</p>
+    <div class="actorfigs" id="actorFigs"></div>
+  </div>
+</section>
+
+<section class="view" id="view-research" data-view="research">
+  <div class="wrap vpad"><p class="kicker-i">Research design</p><h2 class="pagetitle">Six questions, five kinds of evidence</h2></div>
+    <div class="wrap vpad">
+      <p class="lead-q" id="leadQ"></p>
+      <h3>Who’s who</h3>
+      <div class="orgbtns" id="orgBtns"></div>
+      <div id="rqList"></div>
+      <a class="pill guide-link" href="#report">Read the full report →</a>
+</div>
+
+</section>
+
+<section class="view" id="view-report" data-view="report">
+<div class="glayout">
+  <article class="gtext">
+
+    <section class="cover" data-view='{"bounds":[-12.5,8.4,4.8,21.4],"month":"2026-10","layers":["zones","activity","bases"]}'>
+      <p class="kicker">Research guide · version of <span id="gBuilt"></span></p>
+      <h1>Who profits from the Sahel’s war economy?</h1>
+      <p class="dek">How gold, fuel, cattle and timber finance both JNIM and the juntas allied with Russia, and what satellites, customs records, trade statistics and blockchain registers can and cannot prove.</p>
+      <p class="byline">Lola Crane-Flores · M.S. Global Affairs, NYU · Ethical Tech CoLab</p>
+      <div class="abstract">
+        <h2>Summary</h2>
+        <p>The central Sahel’s war is financed from the same territory on both sides. JNIM, al-Qaeda’s affiliate, governs and taxes the countryside: it takes <i>zakat</i> on gold miners and herds, taxes and blockades fuel, and has pushed south and west since 2025. The military governments of Mali, Burkina Faso and Niger hold the towns with Russia’s Africa Corps and are building state-controlled gold infrastructure with Russian partners. Between the two, a commercial chain of traders, refiners and freight forwarders moves the region’s gold to Uganda, Dubai, Istanbul and beyond.</p>
+        <p>This guide tests six research questions against five kinds of evidence. It finds strong support for using <b>mirror trade statistics</b> to expose undeclared gold, partial support for the claim that commodity flows finance <b>both sides</b>, and no public evidence yet that revenue is converted into <b>cryptocurrency</b>.</p>
+      </div>
+      <h2 class="h-small">Key findings</h2>
+      <ol class="keyfind" id="keyFindings"></ol>
+      <nav class="toc" aria-label="Contents"><h2 class="h-small">Contents</h2><ol id="toc"></ol></nav>
+    </section>
+
+    <section id="questions" data-view='{"bounds":[-12.5,8.4,4.8,21.4],"month":"2026-10","layers":["zones"]}'>
+      <p class="kicker">1 · Design</p>
+      <h2>The questions</h2>
+      <p class="lead" id="gLeadQ"></p>
+      <p>Six questions narrow the lead question down, each testing one link in the chain from territory to money. The table shows where each stands as of this version, with the strongest evidence behind it.</p>
+      <div class="rqtable" id="rqTable"></div>
+    </section>
+
+    <section id="methods" data-view='{"bounds":[-12.5,8.4,4.8,21.4],"month":"2026-10","layers":["activity"]}'>
+      <p class="kicker">2 · Design</p>
+      <h2>Data and methods</h2>
+      <p>No single source can show how a war is financed. The guide combines five kinds of evidence and labels every claim with the kind that supports it and a confidence level, so a reader can see which findings stand on records and which on judgment.</p>
+      <div class="evtypes">
+        <div><span class="chip k-satellite">Satellite</span><p>NASA GIBS imagery (Harmonized Landsat–Sentinel-2 at 30 m, VIIRS), compared across dates.<sup data-cite="hrw"></sup></p></div>
+        <div><span class="chip k-records">Records</span><p>Customs and corporate records (Sayari), conflict events (UCDP), trade statistics (UN Comtrade), sanctions lists (OFAC).<sup data-cite="ucdp,comtrade,ofacSDN"></sup></p></div>
+        <div><span class="chip k-reporting">Reporting</span><p>UN, NGO and investigative sources with named sourcing: UN Monitoring Team, UNODC, Crisis Group, GI-TOC, EIA, Swissaid.</p></div>
+        <div><span class="chip k-inferred">Inferred</span><p>Our reading of the sources where nothing documents a link directly. These are hypotheses to test, and are marked as such.</p></div>
+      </div>
+      <h3>Units and safeguards</h3>
+      <ul>
+        <li><b>Grids, not pins.</b> Assessed control is drawn on a 0.25° grid (≈27 km) and monthly events on a 0.5° grid (≈55 km). No mine, village or camp is pinned.</li>
+        <li><b>Activity is not control.</b> UCDP records violence, not governance: firmly held areas can be quiet. The two layers are read together.</li>
+        <li><b>Assessed control is a sketch.</b> Zones are drawn from Crisis Group, Critical Threats, the Soufan Center and ACLED analysis, and are not a surveyed front line.<sup data-cite="crisis,ctp,soufan"></sup></li>
+        <li><b>Trade links imply no wrongdoing.</b> “Ships to” comes from customs records; only OFAC-designated entities are called sanctioned.</li>
+        <li><b>Automated, checked updates.</b> UCDP events and Comtrade data refresh monthly; a build script rejects any map feature without a valid source, date, confidence level and coordinates.</li>
+      </ul>
+      <figure class="fig"><figcaption><b>Figure 1.</b> Recorded clashes and attacks per month by actor, Jan 2023 – Oct 2026. Hover for values.<sup data-cite="ucdp"></sup></figcaption><div id="figActivity" class="figbox"></div></figure>
+    </section>
+
+    <section id="g-actors" data-view='{"bounds":[-12.5,8.4,4.8,21.4],"month":"2026-10","layers":["zones","activity"]}'>
+      <p class="kicker">3 · Context</p>
+      <h2>Who the actors are</h2>
+      <p>Three organisations compete for the same territory and the same revenue. JNIM belongs to al-Qaeda’s network; ISSP to the Islamic State’s; and the military governments fight both with Russia’s Africa Corps. Their structures matter for the research questions: they decide which way money moves, up to a global core, down from a regional office, or sideways into a state partnership.</p>
+      <p>In each diagram, the style of every line states how strong the evidence is. Solid lines are documented; dashed lines are reported or described as “likely” by the UN or the US Treasury; a struck-through line marks a link that is claimed elsewhere but not supported by this guide’s sources. Hover any line for its sources.</p>
+      <div id="orgFigs"></div>
+    </section>
+
+    <div id="rqSections"></div>
+
+    <section id="limits" data-view='{"bounds":[-12.5,8.4,4.8,21.4],"month":"2026-10","layers":["zones","activity"]}'>
+      <p class="kicker">5 · Critique</p>
+      <h2>Limits and Red Team</h2>
+      <ul class="limits-list">
+        <li><b>Blind spots.</b> The juntas restrict reporting, so event data undercount violence in Mali, Burkina Faso and Niger.</li>
+        <li><b>Resolution.</b> Free 30 m imagery cannot see pits, hamlets or a 5-hectare refinery; 10 m Sentinel-2 or commercial imagery is needed for the RQ2 test.</li>
+        <li><b>Records quality.</b> Exporter names in the Mali→Uganda records are garbled, and declared origins (Burkina Faso, South Africa, Cameroon) do not match departure.</li>
+        <li><b>Mirror gaps have many causes.</b> Transit, re-exports, valuation and origin misattribution also create gaps; 2024 partner data are incomplete.</li>
+        <li><b>Attribution.</b> State-armed VDP militias also steal cattle; not all rustling is JNIM’s.<sup data-cite="clingCattle"></sup></li>
+        <li><b>Events move fast.</b> Kidal changed hands twice in 2026; the guide corrected its own map when the army retook the town on 6 October.<sup data-cite="dwKidal"></sup></li>
+        <li><b>Missing voices.</b> Sahelian scholars and community sources are under-represented in this source list.</li>
+      </ul>
+    </section>
+
+    <section id="agenda" data-view='{"bounds":[-12.5,8.4,4.8,21.4],"month":"2026-10","layers":["zones"]}'>
+      <p class="kicker">6 · Agenda</p>
+      <h2>What to do next</h2>
+      <ol class="agenda" id="agendaList"></ol>
+    </section>
+
+    <section id="appendix" data-view='{"bounds":[-20,-6,80,46],"layers":["routes"]}'>
+      <p class="kicker">7 · Appendix</p>
+      <h2>Data, downloads and citation</h2>
+      <h3>Every feature carries</h3>
+      <table class="dict"><tbody>
+        <tr><td><code>kind</code></td><td>satellite · records · reporting · inferred</td></tr>
+        <tr><td><code>conf</code></td><td>high · medium · low</td></tr>
+        <tr><td><code>since / until</code></td><td>ISO dates, which drive the month-by-month view</td></tr>
+        <tr><td><code>src</code></td><td>keys into the source list; at least one is required</td></tr>
+        <tr><td><code>rq</code></td><td>the research questions the feature informs (added at build time)</td></tr>
+      </tbody></table>
+      <h3>Downloads</h3>
+      <ul class="downloads cols">
+        <li><a href="downloads/zones.geojson" download>Control zones (GeoJSON)</a></li>
+        <li><a href="downloads/points.geojson" download>Places & taxation points</a></li>
+        <li><a href="downloads/lines.geojson" download>Corridors & routes</a></li>
+        <li><a href="downloads/global-flows.geojson" download>Global flows</a></li>
+        <li><a href="downloads/ucdp-monthly-cells.csv" download>Monthly activity (CSV)</a></li>
+        <li><a href="downloads/gold-mirror-statistics.csv" download>Gold mirror statistics</a></li>
+        <li><a href="downloads/entities.csv" download>Company network</a></li>
+        <li><a href="downloads/research-questions.json" download>Research questions</a></li>
+      </ul>
+      <h3>How to cite</h3>
+      <p class="cite" id="howCite"></p>
+      <h3>References</h3>
+      <ol class="refs" id="refs"></ol>
+    </section>
+  </article>
+
+  <aside class="gmap" aria-label="Map that follows the text">
+    <div id="gmap"></div>
+    <div class="gmap-cap" id="gmapCap"></div>
+    <a class="pill small gmap-open" id="gmapOpen" href="#map">Open in the interactive map →</a>
+  </aside>
+</div>
+</section>
+
+<section class="view" id="view-photos" data-view="photos">
+  <div class="wrap vpad"><p class="kicker-i">The places</p><h2 class="pagetitle">Photographs</h2></div>
+    <div class="wrap vpad">
+      <p class="fine">Freely licensed photographs from Wikimedia Commons of the places on this map. They show towns, markets and livelihoods; nobody pictured is associated with any armed group. Satellites cannot show people: free imagery resolves 10–30 m, and even commercial 30 cm imagery shows crowds and vehicles, not faces.</p>
+      <div class="gallery" id="gallery"></div>
+</div>
+
+</section>
+
+<section class="view" id="view-evidence" data-view="evidence">
+  <div class="wrap vpad">
+    <p class="kicker-i">Evidence, data and method</p><h2 class="pagetitle">Sources and downloads</h2>
+    <div class="evtypes wide">
+      <div><span class="chip k-satellite">Satellite</span><p>Visible in imagery (Esri, NASA GIBS Sentinel-2).</p></div>
+      <div><span class="chip k-records">Records</span><p>Customs and corporate records (Sayari), events (UCDP), trade statistics (UN Comtrade), sanctions (OFAC).</p></div>
+      <div><span class="chip k-reporting">Reporting</span><p>UN, NGO or press with named sourcing.</p></div>
+      <div><span class="chip k-inferred">Inferred</span><p>Our reading of the sources: a hypothesis to test.</p></div>
+    </div>
+  </div>
+    <div class="wrap vpad">
+      <p class="fine">Every shape on the map cites at least one of these. Click a shape for its own sources.</p>
+      <ol class="sources" id="sourceList"></ol>
+      <h3>Download the data</h3>
+      <ul class="downloads">
+        <li><a href="downloads/zones.geojson" download>Control zones (GeoJSON)</a></li>
+        <li><a href="downloads/points.geojson" download>Places, bases &amp; taxation points (GeoJSON)</a></li>
+        <li><a href="downloads/lines.geojson" download>Corridors &amp; routes (GeoJSON)</a></li>
+        <li><a href="downloads/global-flows.geojson" download>Global flows (GeoJSON)</a></li>
+        <li><a href="downloads/ucdp-monthly-cells.csv" download>Monthly activity by 0.5° cell (CSV)</a></li>
+        <li><a href="downloads/gold-mirror-statistics.csv" download>Gold mirror statistics (CSV)</a></li>
+        <li><a href="downloads/entities.csv" download>Company network (CSV)</a></li>
+        <li><a href="downloads/sources.csv" download>All sources (CSV)</a></li>
+        <li><a href="downloads/research-questions.json" download>Research questions &amp; findings (JSON)</a></li>
+      </ul>
+      <p class="fine">Licences follow each source: UCDP and Natural Earth are open; UN Comtrade and Sayari extracts are summaries for research use. Built <span id="built"></span>.</p>
+      <p class="fine">Research design and Red Team audit: <a href="../sahel-research-questions.md">sahel-research-questions.md</a>.</p>
+</div>
+
+</section>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div><span class="foot-brand"><span class="brandmark small"></span>Tracking Trafficking</span>
+      <p>Follows how smuggled and taxed commodities finance armed groups and state forces in the central Sahel, and how that money reaches the wider world.</p></div>
+    <div><span class="foot-h">Sections</span><div id="footLinks"></div></div>
+    <div><span class="foot-h">About the data</span><p>Trade records from Sayari, events from UCDP, trade statistics from UN Comtrade, sanctions from OFAC, imagery from Esri and NASA. Trade links are not allegations of wrongdoing.</p></div>
+    <div><span class="foot-h">Limitations</span><p>Control zones are an analyst sketch; event data undercount where reporting is restricted; nothing here pins mines, villages or camps.</p></div>
+  </div>
+</footer>
 
 <div class="modal" id="help" hidden>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
@@ -208,6 +437,7 @@
   </figure>
 </div>
 
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="data.js"></script>
 <script src="ucdp.js"></script>
@@ -215,7 +445,13 @@
 <script src="org.js"></script>
 <script src="orgviz.js"></script>
 <script src="borders.js"></script>
+<script src="flows-data.js"></script>
+<script src="mirror.js"></script>
 <script src="tour.js"></script>
+<script src="router.js"></script>
 <script src="app.js"></script>
+<script src="flows.js"></script>
+<script src="guide.js"></script>
+<script>window.ROUTER.start();</script>
 </body>
 </html>

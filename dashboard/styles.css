@@ -130,7 +130,7 @@ h1 { font-size: 40px; font-weight: 800; letter-spacing: -.045em; line-height: .9
 
 /* ---------- stage ---------- */
 .stage { position: relative; overflow: hidden; }
-#map { position: absolute; inset: 0; background: var(--navy); }
+#map, #smap, #fmap { position: absolute; inset: 0; background: var(--navy); }
 .leaflet-container { font: 13px/1.45 var(--sans); background: var(--navy); }
 .vignette { position: absolute; inset: 0; pointer-events: none; z-index: 450;
   background: radial-gradient(120% 90% at 55% 45%, transparent 55%, rgba(3,4,10,.55) 100%); }

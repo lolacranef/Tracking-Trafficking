@@ -4,12 +4,20 @@ Research on how smuggled commodities (gold, cattle, rosewood, fuel) finance arme
 
 **Live site:** https://lolacranef.github.io/Tracking-Trafficking/dashboard/
 
-| Page | What it is |
-| --- | --- |
-| [Research guide](https://lolacranef.github.io/Tracking-Trafficking/dashboard/guide.html) | A long-form research report: six research questions, methods, findings with numbered citations, figures, limits and a research agenda. The map follows the text as you scroll. |
-| [Sahel map](https://lolacranef.github.io/Tracking-Trafficking/dashboard/) | Interactive dashboard: satellite before/after swipe, **change detector**, month-by-month armed-group activity (UCDP), assessed control, taxation points, corridors, photographs, a Research tab, search, shareable views and data downloads. |
-| [Global flows](https://lolacranef.github.io/Tracking-Trafficking/dashboard/flows.html) | World routes for gold, drugs, arms, fuel, cattle, rosewood, motorbikes and money; a goods → mechanism → beneficiary diagram; a **company network** (Sayari, OFAC) and **gold mirror statistics** (UN Comtrade). |
-| [sahel-research-questions.md](sahel-research-questions.md) | The original research design, literature review and Red Team audit. |
+Everything is one website with numbered sections, like Chokepoint:
+
+| # | Section | What it shows |
+| --- | --- | --- |
+| 01 | [Overview](https://lolacranef.github.io/Tracking-Trafficking/dashboard/#overview) | The question, headline numbers, research questions at a glance |
+| 02 | [Map](https://lolacranef.github.io/Tracking-Trafficking/dashboard/#map) | Natural-colour map: assessed control, monthly activity (UCDP), taxation, corridors, guided tour, satellite date comparison and change detector |
+| 03 | [Flows](https://lolacranef.github.io/Tracking-Trafficking/dashboard/#flows) | World routes for gold, drugs, arms, fuel, cattle, rosewood, motorbikes, money & crypto; goods → mechanism → beneficiary diagram; company network; gold mirror statistics |
+| 04 | [Actors](https://lolacranef.github.io/Tracking-Trafficking/dashboard/#actors) | How JNIM/al-Qaeda, the Islamic State and the juntas/Africa Corps are organised, with evidence-typed links |
+| 05 | [Research](https://lolacranef.github.io/Tracking-Trafficking/dashboard/#research) | Six research questions with status, findings, method, gaps and next steps |
+| 06 | [Report](https://lolacranef.github.io/Tracking-Trafficking/dashboard/#report) | The full research guide with a scroll-linked map, figures and citations |
+| 07 | [Photos](https://lolacranef.github.io/Tracking-Trafficking/dashboard/#photos) | Freely licensed photographs of the places |
+| 08 | [Evidence](https://lolacranef.github.io/Tracking-Trafficking/dashboard/#evidence) | Sources, evidence types and data downloads |
+
+The original research design is in [sahel-research-questions.md](sahel-research-questions.md). Old `flows.html` and `guide.html` links redirect to their sections.
 
 ## How the project is organised
 
