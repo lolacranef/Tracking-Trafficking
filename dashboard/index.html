@@ -60,37 +60,45 @@
     </section>
 
     <section class="panel" id="panel-layers">
-      <h3>Overlays</h3>
-      <div class="toggles" id="toggles"></div>
-
-      <h3>Actors</h3>
-      <ul class="legend" id="legendActors"></ul>
-
-      <h3>Monthly activity <span class="src">UCDP</span></h3>
-      <ul class="legend">
-        <li><span class="ico"><svg width="34" height="18"><circle cx="6" cy="9" r="3.5" fill="#d28e05"/><circle cx="20" cy="9" r="7" fill="#d28e05"/></svg></span>Recorded clashes and attacks in a 0.5° cell that month; size shows the count</li>
-        <li><span class="ico"><svg width="34" height="18"><circle cx="17" cy="9" r="5" fill="#d28e05"/><circle cx="17" cy="9" r="8" fill="none" stroke="#fff" stroke-width="1.5"/></svg></span><b>New ground</b>: no activity by that group in the cell in the previous 12 months</li>
-        <li><span class="ico"><svg width="34" height="18"><circle cx="17" cy="9" r="6" fill="#d28e05" opacity=".28"/></svg></span>Faded: the two previous months, to show direction</li>
-        <li><span class="ico"><svg width="34" height="18"><circle cx="17" cy="9" r="6" fill="#338ced"/><circle cx="17" cy="9" r="2" fill="#fff"/></svg></span>State activity with Russian forces recorded</li>
-      </ul>
-
-      <h3>Assessed control <span class="src">Nov 2026 sketch</span></h3>
-      <ul class="legend levels">
-        <li><span class="sw lvl-control"></span><b>Control</b> Governs, taxes, polices</li>
-        <li><span class="sw lvl-influence"></span><b>Influence</b> Moves freely, taxes or interdicts</li>
-        <li><span class="sw lvl-contested"></span><b>Contested</b> Stripes show both rivals</li>
-      </ul>
-
-      <h3>Taxation, flows &amp; places</h3>
-      <ul class="legend" id="legendMarks"></ul>
-
-      <h3>Evidence</h3>
-      <ul class="legend evidence">
-        <li><span class="chip k-satellite">Satellite</span>Visible in imagery</li>
-        <li><span class="chip k-records">Records</span>Customs, corporate or event data</li>
-        <li><span class="chip k-reporting">Reporting</span>UN, NGO or press with named sourcing</li>
-        <li><span class="chip k-inferred">Inferred</span>Our reading of the sources: a hypothesis</li>
-      </ul>
+      <div class="lsec">
+        <h3>Base map <label class="mini-switch" title="Black & white imagery"><input type="checkbox" id="bwToggle"><i></i>Black &amp; white</label></h3>
+        <div class="layerlist" id="layerList" role="radiogroup" aria-label="Imagery">
+          <label><input type="radio" name="layer" value="ESRI"><span class="lsw sw-ESRI"></span><span><b>High-res mosaic</b><small>Sharpest view · undated composite</small></span></label>
+          <label><input type="radio" name="layer" value="HLS_S30"><span class="lsw sw-HLS_S30"></span><span><b>Sentinel-2</b><small>30 m · every few days · compare dates</small></span></label>
+          <label><input type="radio" name="layer" value="HLS_L30"><span class="lsw sw-HLS_L30"></span><span><b>Landsat 8/9</b><small>30 m · compare dates</small></span></label>
+          <label><input type="radio" name="layer" value="VIIRS"><span class="lsw sw-VIIRS"></span><span><b>VIIRS true colour</b><small>375 m · daily · regional view</small></span></label>
+          <label><input type="radio" name="layer" value="BM"><span class="lsw sw-BM"></span><span><b>Night lights</b><small>Black Marble · towns & power</small></span></label>
+        </div>
+      </div>
+      <div class="lsec" id="dateSec">
+        <h4>Compare two dates <label class="mini-switch"><input type="checkbox" id="swipeToggle"><i></i>Swipe</label></h4>
+        <div class="tb-dates" id="tbDates">
+          <div class="date-pick"><span class="tag before">Before</span><button data-side="L" data-d="-1" aria-label="Day earlier">‹</button><input type="date" id="dateL"><button data-side="L" data-d="1" aria-label="Day later">›</button></div>
+          <div class="date-pick"><span class="tag after">After</span><button data-side="R" data-d="-1" aria-label="Day earlier">‹</button><input type="date" id="dateR"><button data-side="R" data-d="1" aria-label="Day later">›</button></div>
+        </div>
+        <p class="fine">Satellites pass in strips: if a date is blank, step ‹ › a day. Compare the same season.</p>
+      </div>
+      <div class="lsec">
+        <h3>Overlays</h3>
+        <div class="layercards" id="layerCards"></div>
+      </div>
+      <div class="lsec">
+        <h3>Evidence labels</h3>
+        <ul class="legend evidence">
+          <li><span class="chip k-satellite">Satellite</span>Visible in imagery</li>
+          <li><span class="chip k-records">Records</span>Customs, corporate or event data</li>
+          <li><span class="chip k-reporting">Reporting</span>UN, NGO or press with named sourcing</li>
+          <li><span class="chip k-inferred">Inferred</span>A hypothesis to test</li>
+        </ul>
+      </div>
+      <div class="lsec">
+        <h3>Look closer</h3>
+        <div class="lklist">
+          <a id="lkCop" target="_blank" rel="noopener" title="Sentinel-2 at 10 m (free account)"><b>Copernicus</b><small>Sentinel-2 at 10 m</small></a>
+          <a id="lkWv" target="_blank" rel="noopener" title="NASA Worldview, 1,000+ layers"><b>Worldview</b><small>NASA, 1,000+ layers</small></a>
+          <a id="lkFirms" target="_blank" rel="noopener" title="NASA FIRMS fire detections"><b>FIRMS</b><small>fire detections</small></a>
+        </div>
+      </div>
       <p class="fine">Zones and activity are drawn on grids (0.25° and 0.5°), never as site pins, so miners, herders and villages are not exposed.</p>
     </section>
 
@@ -137,41 +145,6 @@
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 2.5v11" stroke="currentColor" stroke-width="1.4"/><circle cx="11.2" cy="8" r="1.6" fill="currentColor"/></svg><span>Detect change</span></button>
       <button class="tb-icon" id="shareBtn" title="Copy a link to exactly this view">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M5 7.5L3.6 8.9a2.5 2.5 0 003.5 3.5L8.5 11M11 8.5l1.4-1.4a2.5 2.5 0 00-3.5-3.5L7.5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span id="shareLbl">Share</span></button>
-    </div>
-
-    <div class="imgpanel" id="imgPanel" hidden>
-      <section>
-        <h4>Imagery</h4>
-        <div class="layerlist" id="layerList" role="radiogroup" aria-label="Imagery">
-          <label><input type="radio" name="layer" value="ESRI"><span class="lsw sw-ESRI"></span><span><b>High-res mosaic</b><small>Sharpest view · undated composite</small></span></label>
-          <label><input type="radio" name="layer" value="HLS_S30"><span class="lsw sw-HLS_S30"></span><span><b>Sentinel-2</b><small>30 m · every few days · compare dates</small></span></label>
-          <label><input type="radio" name="layer" value="HLS_L30"><span class="lsw sw-HLS_L30"></span><span><b>Landsat 8/9</b><small>30 m · compare dates</small></span></label>
-          <label><input type="radio" name="layer" value="VIIRS"><span class="lsw sw-VIIRS"></span><span><b>VIIRS true colour</b><small>375 m · daily · regional view</small></span></label>
-          <label><input type="radio" name="layer" value="BM"><span class="lsw sw-BM"></span><span><b>Night lights</b><small>Black Marble · towns & power</small></span></label>
-        </div>
-      </section>
-      <section>
-        <h4>Tone</h4>
-        <div class="seg full" id="tone" role="radiogroup" aria-label="Map tone">
-          <button data-tone="midnight" class="on">Midnight</button><button data-tone="natural">Natural</button><button data-tone="mono">Mono</button>
-        </div>
-      </section>
-      <section id="dateSec">
-        <h4>Compare two dates <label class="mini-switch"><input type="checkbox" id="swipeToggle"><i></i>Swipe</label></h4>
-        <div class="tb-dates" id="tbDates">
-          <div class="date-pick"><span class="tag before">Before</span><button data-side="L" data-d="-1" aria-label="Day earlier">‹</button><input type="date" id="dateL"><button data-side="L" data-d="1" aria-label="Day later">›</button></div>
-          <div class="date-pick"><span class="tag after">After</span><button data-side="R" data-d="-1" aria-label="Day earlier">‹</button><input type="date" id="dateR"><button data-side="R" data-d="1" aria-label="Day later">›</button></div>
-        </div>
-        <p class="fine">Satellites pass in strips: if a date is blank, step ‹ › a day. Compare the same season.</p>
-      </section>
-      <section>
-        <h4>Look closer</h4>
-        <div class="lklist">
-          <a id="lkCop" target="_blank" rel="noopener" title="Sentinel-2 at 10 m (free account)"><b>Copernicus</b><small>Sentinel-2 at 10 m</small></a>
-          <a id="lkWv" target="_blank" rel="noopener" title="NASA Worldview, 1,000+ layers"><b>Worldview</b><small>NASA, 1,000+ layers</small></a>
-          <a id="lkFirms" target="_blank" rel="noopener" title="NASA FIRMS fire detections"><b>FIRMS</b><small>fire detections</small></a>
-        </div>
-      </section>
     </div>
 
     <div class="swipe" id="swipe" role="slider" aria-label="Before / after divider" aria-valuemin="0" aria-valuemax="100" tabindex="0">

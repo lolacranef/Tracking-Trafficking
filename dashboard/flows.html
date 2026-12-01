@@ -31,6 +31,7 @@
     <nav class="tabs" role="tablist">
       <button role="tab" class="tab active" data-ftab="goods">Goods</button>
       <button role="tab" class="tab" data-ftab="companies">Companies</button>
+      <button role="tab" class="tab" data-ftab="sources">Sources</button>
     </nav>
     <div class="panel active flows-panel" id="fpanel-goods">
       <h3>Filter by good <button class="linkbtn" id="showAll">Show all</button></h3>
@@ -55,6 +56,13 @@
       <div id="entDetail"></div>
     </div>
 
+    <div class="panel flows-panel" id="fpanel-sources">
+      <p class="fine">Every route, site and link on this page cites at least one of these.</p>
+      <ol class="sources" id="srcList"></ol>
+      <h3>Download</h3>
+      <ul class="downloads"><li><a href="downloads/global-flows.geojson" download>Global flows (GeoJSON)</a></li><li><a href="downloads/entities.csv" download>Company network (CSV)</a></li><li><a href="downloads/gold-mirror-statistics.csv" download>Gold mirror statistics (CSV)</a></li></ul>
+    </div>
+
     <footer class="side-foot">Trade records Sayari · UNODC · Swissaid · EIA · GI-TOC · Conflict Armament Research · UN Monitoring Team. Imagery Esri.</footer>
   </aside>
 
@@ -62,7 +70,7 @@
     <div id="map" aria-label="World map of trafficking flows"></div>
     <div class="vignette" aria-hidden="true"></div>
     <div class="toolbar slim">
-      <div class="seg" id="tone"><button data-tone="midnight" class="on">Midnight</button><button data-tone="mono">Mono</button><button data-tone="natural">Natural</button></div>
+      <label class="mini-switch tb-bw" title="Black & white imagery"><input type="checkbox" id="bwToggle"><i></i>Black &amp; white</label>
       <div class="seg" id="scope"><button data-scope="world" class="on">World</button><button data-scope="africa">Africa</button><button data-scope="sahel">Sahel</button></div>
       <span class="tb-hint">Click a route or a good to trace it</span>
     </div>

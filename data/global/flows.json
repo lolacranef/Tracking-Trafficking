@@ -43,10 +43,18 @@
    "icon": "◗"
   },
   "money": {
-   "name": "Money (ransom, payment)",
+   "name": "Money & crypto",
    "color": "#ffffff",
    "dash": "1 5",
-   "icon": "$"
+   "icon": "$",
+   "context": "Ordinary remittances are large and legitimate: about $92bn reached Africa in 2024, 2.6% of Burkina Faso’s GDP. Nothing ties them to armed groups. Documented donations to JNIM are a minor and mostly historical channel; its zakat is collected locally. In Somalia, when prosecutions cut diaspora gifts, al-Shabaab taxed the families receiving remittances instead, a pattern not yet tested in the Sahel. Crypto: no OFAC entry for a Sahel group or the gold network lists a wallet (checked 30 Nov 2026).",
+   "context_src": [
+    "unRemit",
+    "wbRemit",
+    "giJNIMkidal",
+    "rusiShabaab",
+    "ofacSDN"
+   ]
   }
  },
  "hubs": {
@@ -264,6 +272,26 @@
    12.6,
    13.3,
    "Southern Niger"
+  ],
+  "europe": [
+   4.35,
+   50.85,
+   "Western Europe (donor cells)"
+  ],
+  "gulf": [
+   46.7,
+   24.7,
+   "Gulf charities (2013)"
+  ],
+  "nigeria": [
+   13.15,
+   11.85,
+   "NE Nigeria (ISWAP, al-Furqan)"
+  ],
+  "menaka": [
+   2.4,
+   15.92,
+   "Ménaka (ISSP)"
   ]
  },
  "routes": [
@@ -861,6 +889,59 @@
    "src": [
     "sayariMoto"
    ]
+  },
+  {
+   "c": "money",
+   "id": "m-eu-donors",
+   "name": "Donations: European cells → jihadists in Mali",
+   "path": [
+    "europe",
+    "timbuktu"
+   ],
+   "kind": "reporting",
+   "conf": "low",
+   "weight": 1.4,
+   "stat": "Arrests in Germany, Italy, Netherlands, Portugal, UK",
+   "note": "Secondary literature reports European ‘cells’ (charities, intermediaries) collecting donations for the group, mostly before 2021. Small relative to local taxation; not evidence about ordinary diaspora remittances.",
+   "src": [
+    "ceris"
+   ]
+  },
+  {
+   "c": "money",
+   "id": "m-gulf",
+   "name": "Donations: Gulf charities → Mali (2013 reports)",
+   "path": [
+    "gulf",
+    "gao"
+   ],
+   "kind": "reporting",
+   "conf": "low",
+   "weight": 1.2,
+   "stat": "Reported in 2013, before JNIM formed",
+   "note": "Reports from 2013 of Qatari and Saudi charities funding jihadists in Mali. Dated and contested; kept for completeness.",
+   "src": [
+    "ceris"
+   ]
+  },
+  {
+   "c": "money",
+   "id": "m-furqan",
+   "name": "Islamic State: al-Furqan office → ISSP",
+   "path": [
+    "nigeria",
+    "niamey",
+    "menaka"
+   ],
+   "kind": "reporting",
+   "conf": "medium",
+   "weight": 2,
+   "stat": "Collects ~50% of ISWAP funds, redistributes to the Sahel",
+   "note": "The Nigeria-based al-Furqan office redistributes ISWAP revenue to the Sahel branch, mainly by hawala; the US Treasury says Islamic State has expanded virtual-asset use in Africa since 2024.",
+   "src": [
+    "gnetIS",
+    "ntfra26"
+   ]
   }
  ],
  "mechanisms": {
@@ -871,7 +952,8 @@
   "mobility": "Mobility & recruitment",
   "deal": "State deals & corruption",
   "launder": "Refining, laundering & resale",
-  "ransom": "Ransom & transfers"
+  "ransom": "Ransom & transfers",
+  "donations": "Donations & diaspora"
  },
  "beneficiaries": {
   "JNIM": {
@@ -1130,6 +1212,27 @@
    "src": [
     "research"
    ]
+  },
+  {
+   "good": "money",
+   "mechanism": "donations",
+   "actor": "JNIM",
+   "conf": "low",
+   "note": "European donor cells and 2013 Gulf charity reports; minor and mostly historical.",
+   "src": [
+    "ceris"
+   ]
+  },
+  {
+   "good": "money",
+   "mechanism": "donations",
+   "actor": "ISSP",
+   "conf": "medium",
+   "note": "Funds redistributed from ISWAP via the al-Furqan office; IS crypto fundraising in Nigeria.",
+   "src": [
+    "gnetIS",
+    "trmNigeria"
+   ]
   }
  ],
  "kpis": [
@@ -1152,6 +1255,57 @@
    "v": "10,536",
    "short": "motorbike import shipments, Mali + Burkina",
    "s": "sayariMoto"
+  }
+ ],
+ "sites": [
+  {
+   "c": "money",
+   "id": "s-dmcc",
+   "name": "Dubai: USDT settlement pilot for commodity trade",
+   "at": [
+    55.27,
+    25.2
+   ],
+   "kind": "reporting",
+   "conf": "medium",
+   "stat": "DMCC–Tether agreement, 16 Jun 2026",
+   "note": "A legitimate pilot for stablecoin payments in commodity trade, including gold. It marks where Sahel gold revenue could meet crypto rails; no Sahel case is documented.",
+   "src": [
+    "dmccTether"
+   ]
+  },
+  {
+   "c": "money",
+   "id": "s-ng-crypto",
+   "name": "Nigeria: ISIS-linked crypto fundraising",
+   "at": [
+    13.6,
+    12.4
+   ],
+   "kind": "reporting",
+   "conf": "medium",
+   "stat": "2025 campaign for UAVs and grenades (TRM Labs)",
+   "note": "Blockchain analysts traced a fundraising campaign linked to Islamic State activity in Nigeria; ISIS campaigns mostly use USDT on Tron.",
+   "src": [
+    "trmNigeria",
+    "trmIS"
+   ]
+  },
+  {
+   "c": "money",
+   "id": "s-ng-fx",
+   "name": "Nigeria: exchange firms designated by OFAC",
+   "at": [
+    7.49,
+    9.06
+   ],
+   "kind": "records",
+   "conf": "high",
+   "stat": "3 firms + 1 facilitator, 22 Jun 2026",
+   "note": "US Treasury designated a Nigeria-based ISIS-West Africa financial facilitator and three currency exchange firms handling its transfers.",
+   "src": [
+    "isWAfin26"
+   ]
   }
  ]
 }

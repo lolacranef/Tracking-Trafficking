@@ -82,6 +82,12 @@ for r in flows['routes']:
         if h not in H: err(f'route {r["id"]}: unknown hub {h}')
     if r['c'] not in flows['commodities']: err(f'route {r["id"]}: unknown good {r["c"]}')
     r['rq'] = sorted(rq_of.get(r['id'], []))
+for s_ in flows.get('sites', []):
+    check_feature(s_, 'site')
+    if s_['c'] not in flows['commodities']: err(f'site {s_["id"]}: unknown good')
+for c_ in flows['commodities'].values():
+    for k in c_.get('context_src', []):
+        if k not in S: err(f'commodity context source {k} unknown')
 for l in flows['links']:
     for k in l['src']:
         if k not in S: err(f'link {l["good"]}->{l["actor"]}: unknown source {k}')
@@ -115,7 +121,7 @@ def js(path, name, obj):
 js('data.js', 'SAHEL', {'S': S, 'ACTORS': actors, 'ZONES': ZONES, 'LINES': LINES, 'POINTS': POINTS, 'EVENTS': [[e['date'], e['label']] for e in events],
     'KPIS': kpis, 'PHOTOS': photos, 'CONFIG': cfg, 'RESEARCH': research, 'BUILT': stamp})
 js('flows-data.js', 'FLOWS', {'S': S, 'C': flows['commodities'], 'H': {k: [v[0], v[1], v[2]] for k, v in H.items()},
-    'ROUTES': [{**r, 'path': [H[h] for h in r['path']]} for r in flows['routes']], 'MECH': flows['mechanisms'], 'ACT': flows['beneficiaries'],
+    'ROUTES': [{**r, 'path': [H[h] for h in r['path']]} for r in flows['routes']], 'SITES': flows.get('sites', []), 'MECH': flows['mechanisms'], 'ACT': flows['beneficiaries'],
     'LINKS': [[l['good'], l['mechanism'], l['actor'], l['conf'], l['note'], l['src']] for l in flows['links']], 'KPIS': flows['kpis']})
 js('ucdp.js', 'UCDP', ucdp)
 js('entities.js', 'ENTITIES', ents)

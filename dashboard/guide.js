@@ -133,7 +133,7 @@ const map = L.map('gmap', { zoomControl: false, attributionControl: true, scroll
 map.attributionControl.setPrefix(false);
 const ip = map.createPane('img'); ip.style.zIndex = 210; ip.classList.add('img-pane');
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { pane: 'img', maxZoom: 15, attribution: 'Esri, Maxar · UCDP · NASA' }).addTo(map);
-map.getContainer().classList.add('tone-midnight');
+map.getContainer().classList.add('tone-natural');
 L.layerGroup((window.BORDERS || []).map((ln) => L.polyline(ln.map(([x, y]) => [y, x]), { color: '#e8eefc', weight: 1, opacity: .4, dashArray: '4 4', interactive: false }))).addTo(map);
 map.setView([14.5, -3.5], 5);
 const layer = L.layerGroup().addTo(map);

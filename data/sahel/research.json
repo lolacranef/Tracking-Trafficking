@@ -246,13 +246,26 @@
      "src": [
       "research"
      ]
+    },
+    {
+     "text": "External donations are a minor, mostly historical channel for JNIM: arrests of European donor cells and 2013 reports of Gulf charities. Ordinary diaspora remittances are not linked to armed groups in the sources.",
+     "kind": "reporting",
+     "conf": "low",
+     "ids": [
+      "m-eu-donors"
+     ],
+     "src": [
+      "ceris",
+      "giJNIMkidal"
+     ]
     }
    ],
    "gaps": [
     "Ransom is not commodity revenue; the question still needs a commodity-to-core link."
    ],
    "next": [
-    "Code every documented transfer in UN reports and sanctions designations into a network."
+    "Code every documented transfer in UN reports and sanctions designations into a network.",
+    "Test whether armed groups tax remittance recipients in the Sahel, as al-Shabaab does in Somalia."
    ],
    "view": {
     "bounds": [

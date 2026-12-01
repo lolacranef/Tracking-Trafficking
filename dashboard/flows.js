@@ -1,6 +1,7 @@
 (() => {
 'use strict';
 const { S, C, H, ROUTES, MECH, ACT, LINKS, KPIS } = window.FLOWS;
+const SITES = window.FLOWS.SITES || [];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const srcList = (keys) => (keys || []).filter((k) => S[k]).map((k) => `<li><a href="${S[k].u}" target="_blank" rel="noopener">${esc(S[k].t)}</a></li>`).join('');
@@ -13,7 +14,7 @@ const img = map.createPane('img'); img.style.zIndex = 210; img.classList.add('im
 map.createPane('routes').style.zIndex = 420;
 map.createPane('hubs').style.zIndex = 640;
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { pane: 'img', maxZoom: 9, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics' }).addTo(map);
-map.getContainer().classList.add('tone-midnight');
+map.getContainer().classList.add('tone-natural');
 const SCOPES = { world: [[-38, -90], [60, 125]], africa: [[-8, -28], [44, 60]], sahel: [[3, -20], [26, 18]] };
 const PAD = { paddingTopLeft: [30, 70], paddingBottomRight: [30, 300] };
 map.fitBounds(SCOPES.world, PAD);
@@ -60,6 +61,13 @@ function render() {
     const end = r.path[r.path.length - 1];
     routeLayer.addLayer(L.circleMarker([end[1], end[0]], { pane: 'routes', radius: 4 + w / 2, color: '#070c1e', weight: 2, fillColor: c.color, fillOpacity: 1, interactive: false }));
     r.path.forEach((h) => used.set(h[2], h));
+  }
+  for (const st of SITES) {
+    if (state.c && state.c !== st.c) continue;
+    const col = C[st.c].color;
+    const mk = L.marker([st.at[1], st.at[0]], { pane: 'hubs', icon: L.divIcon({ className: '', html: `<span class="sitepin" style="--c:${col}"></span>`, iconSize: [16, 16], iconAnchor: [8, 8] }) });
+    mk.bindPopup(routePopup(st), { maxWidth: 330 }); mk.bindTooltip(esc(st.name), { className: 'lbl hover', direction: 'top', opacity: 1 });
+    hubLayer.addLayer(mk);
   }
   for (const [name, [x, y]] of used) {
     hubLayer.addLayer(L.marker([y, x], { pane: 'hubs', interactive: false, icon: L.divIcon({ className: 'lbl capital hub', html: `<i></i>${esc(name)}`, iconSize: null, iconAnchor: [4, 4] }) }));
@@ -154,6 +162,7 @@ $('entSearch').addEventListener('input', (e) => entList(e.target.value));
 document.querySelectorAll('[data-ftab]').forEach((t) => t.addEventListener('click', () => {
   document.querySelectorAll('[data-ftab]').forEach((x) => x.classList.toggle('active', x === t));
   document.querySelectorAll('.flows-panel').forEach((p) => p.classList.toggle('active', p.id === 'fpanel-' + t.dataset.ftab));
+  if (t.dataset.ftab === 'sources') return;
   netMode = t.dataset.ftab === 'companies' ? 'companies' : 'goods';
   $('netKicker').textContent = netMode === 'companies' ? 'Company network' : 'Connections';
   $('netTitle').textContent = netMode === 'companies' ? 'Who buys Sahel gold, and who they are linked to' : 'How each flow reaches the groups';
@@ -162,6 +171,8 @@ document.querySelectorAll('[data-ftab]').forEach((t) => t.addEventListener('clic
   drawNet();
 }));
 entList();
+const usedSrc = [...new Set([...ROUTES.flatMap((r) => r.src || []), ...SITES.flatMap((x) => x.src || []), ...LINKS.flatMap((l) => l[5] || []), ...Object.values(C).flatMap((c) => c.context_src || [])])].filter((k) => S[k]);
+$('srcList').innerHTML = usedSrc.map((k) => `<li><a href="${S[k].u}" target="_blank" rel="noopener">${esc(S[k].t)}</a></li>`).join('');
 
 list(); render(); detail(); drawNet(); if (c) fitTo(ROUTES.filter((r) => r.c === c)); }
 function fitTo(rs) { const ll = rs.flatMap((r) => r.path.map(([x, y]) => [y, x])); if (ll.length) map.fitBounds(L.latLngBounds(ll).pad(0.15), PAD); }
@@ -174,6 +185,8 @@ function detail() {
   }
   const c = C[state.c], rs = ROUTES.filter((r) => r.c === state.c), ls = LINKS.filter((l) => l[0] === state.c);
   box.innerHTML = `<div class="dcard"><span class="pp-actor"><i style="background:${c.color}"></i>${esc(c.name)}</span>
+    ${c.context ? `<p class="ctx">${esc(c.context)}</p><ul class="ctxsrc">${srcList(c.context_src)}</ul>` : ''}
+    ${SITES.some((x) => x.c === state.c) ? `<h4>Sites</h4><ul class="llist">${SITES.filter((x) => x.c === state.c).map((x) => `<li><span class="dot" style="background:${c.color}"></span><div><b>${esc(x.name)}</b><small>${esc(x.stat)}</small></div></li>`).join('')}</ul>` : ''}
     <h4>Routes</h4><ol class="rlist">${rs.map((r) => `<li><button data-r="${r.id}" class="${state.route === r.id ? 'on' : ''}"><b>${esc(r.name)}</b><small>${esc(r.stat)}</small></button></li>`).join('')}</ol>
     <h4>How it reaches the groups</h4><ul class="llist">${ls.map(([, m, a, conf, note]) => `<li><span class="dot" style="background:${ACT[a].color}"></span><div><b>${esc(ACT[a].name)}</b> · ${esc(MECH[m])} <span class="conf ${conf}">${conf}</span><small>${esc(note)}</small></div></li>`).join('')}</ul>
     ${state.c === 'gold' && window.MIRROR ? mirrorHTML() : ''}</div>`;
@@ -242,11 +255,7 @@ function drawGoodsNet() {
 })();
 
 // ---------------------------------------------------------------- toolbar
-$('tone').addEventListener('click', (e) => {
-  const b = e.target.closest('[data-tone]'); if (!b) return;
-  const el = map.getContainer(); el.classList.remove('tone-midnight', 'tone-mono', 'tone-natural'); el.classList.add('tone-' + b.dataset.tone);
-  document.querySelectorAll('#tone button').forEach((x) => x.classList.toggle('on', x === b));
-});
+$('bwToggle').addEventListener('change', (e) => { const el = map.getContainer(); el.classList.toggle('tone-mono', e.target.checked); el.classList.toggle('tone-natural', !e.target.checked); });
 $('scope').addEventListener('click', (e) => {
   const b = e.target.closest('[data-scope]'); if (!b) return;
   map.fitBounds(SCOPES[b.dataset.scope], PAD);
@@ -326,6 +335,7 @@ $('entSearch').addEventListener('input', (e) => entList(e.target.value));
 document.querySelectorAll('[data-ftab]').forEach((t) => t.addEventListener('click', () => {
   document.querySelectorAll('[data-ftab]').forEach((x) => x.classList.toggle('active', x === t));
   document.querySelectorAll('.flows-panel').forEach((p) => p.classList.toggle('active', p.id === 'fpanel-' + t.dataset.ftab));
+  if (t.dataset.ftab === 'sources') return;
   netMode = t.dataset.ftab === 'companies' ? 'companies' : 'goods';
   $('netKicker').textContent = netMode === 'companies' ? 'Company network' : 'Connections';
   $('netTitle').textContent = netMode === 'companies' ? 'Who buys Sahel gold, and who they are linked to' : 'How each flow reaches the groups';

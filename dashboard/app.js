@@ -15,7 +15,7 @@ const active = (f, d) => (!f.since || f.since <= d) && (!f.until || d < f.until)
 
 // ---------------------------------------------------------------- state
 const state = {
-  layer: 'ESRI', L: '2024-11-11', R: '2026-11-01', swipe: false, ratio: 0.5, tone: 'midnight',
+  layer: 'ESRI', L: '2024-11-11', R: '2026-11-01', swipe: false, ratio: 0.5, bw: false,
   mi: MONTHS.length - 1, step: 0,
   show: { activity: true, zones: true, tax: true, fuel: true, trade: true, bases: true, gold: true, photos: true, callouts: true, labels: true },
 };
@@ -59,8 +59,8 @@ const borders = L.layerGroup(BORDERS.map((ln) => L.polyline(ln.map(([x, y]) => [
   { pane: 'borders', color: '#e8eefc', weight: 1, opacity: 0.45, dashArray: '4 4', interactive: false })));
 let tL, tR;
 function applyTone() {
-  const c = map.getContainer(); c.classList.remove('tone-midnight', 'tone-natural', 'tone-mono'); c.classList.add('tone-' + state.tone);
-  document.querySelectorAll('#tone button').forEach((b) => b.classList.toggle('on', b.dataset.tone === state.tone));
+  const c = map.getContainer(); c.classList.remove('tone-midnight', 'tone-natural', 'tone-mono'); c.classList.add(state.bw ? 'tone-mono' : 'tone-natural');
+  if ($('bwToggle')) $('bwToggle').checked = state.bw;
 }
 function renderImagery() {
   if (tL) map.removeLayer(tL); if (tR) map.removeLayer(tR);
@@ -122,7 +122,7 @@ function bbox(z) {
   if (z.circle) { const [cx, cy, km] = z.circle, d = km / 111 + CELL, k = Math.cos(cy * Math.PI / 180); return [cx - d / k, cy - d, cx + d / k, cy + d]; }
   const xs = z.poly.map((p) => p[0]), ys = z.poly.map((p) => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
 }
-const FILL = { control: 0.3, influence: 0.1, contested: 0.5 };
+const FILL = { control: 0.2, influence: 0.06, contested: 0.38 };
 const hatch = (r, z) => { if (z.level === 'contested' && r._path) r._path.setAttribute('fill', `url(#p-${z.actors[0]}-${z.actors[1]})`); };
 function renderZones() {
   zoneGroup.clearLayers(); zoneLabels.clearLayers();
@@ -147,7 +147,7 @@ function renderZones() {
       if (!has(x - CELL, y)) segs.push([[y, x], [y + CELL, x]]);
       if (!has(x + CELL, y)) segs.push([[y, x + CELL], [y + CELL, x + CELL]]);
     }
-    g.addLayer(L.polyline(segs, { pane: 'zones', color: fla ? '#ffffff' : col, weight: z.level === 'influence' ? 1.2 : 1.8, opacity: z.level === 'influence' ? 0.7 : 0.95, dashArray: fla || z.level === 'influence' ? '4 3' : null, interactive: false }));
+    g.addLayer(L.polyline(segs, { pane: 'zones', color: fla ? '#ffffff' : col, weight: z.level === 'influence' ? 1 : 1.4, opacity: z.level === 'influence' ? 0.55 : 0.8, dashArray: fla || z.level === 'influence' ? '4 3' : null, interactive: false }));
     g.bindPopup(popupHTML(z, z.level[0].toUpperCase() + z.level.slice(1)), { maxWidth: 330 });
     g.on('mouseover', () => fills.forEach((r) => { r.setStyle({ fillOpacity: Math.min(.7, FILL[z.level] + .18) }); hatch(r, z); }));
     g.on('mouseout', () => fills.forEach((r) => { r.setStyle({ fillOpacity: FILL[z.level] }); hatch(r, z); }));
@@ -165,17 +165,17 @@ const ACOL = { JNIM: ACTORS.JNIM.color, ISSP: ACTORS.ISSP.color, STATE: ACTORS.S
 const OFF = { JNIM: [-0.11, 0.11], ISSP: [0.11, 0.11], STATE: [-0.11, -0.11], FLA: [0.11, -0.11] };
 const byMonth = U.months.map(() => []); U.cells.forEach((c) => byMonth[c[1]].push(c));
 const actGroup = L.layerGroup().addTo(map);
-const rad = (n) => Math.min(20, 3 + 3.1 * Math.sqrt(n));
+const rad = (n) => Math.min(15, 2.5 + 2.4 * Math.sqrt(n));
 function renderActivity() {
   actGroup.clearLayers();
   if (!state.show.activity || state.mi > LAST_UCDP) return;
-  for (const back of [2, 1, 0]) {
+  for (const back of [1, 0]) {
     const i = state.mi - back; if (i < 0) continue;
     for (const [a, , cx, cy, n, dth, ru, nw] of byMonth[i]) {
       const k = AKEY[a], [ox, oy] = OFF[k], ll = [cy + oy, cx + ox], r = rad(n);
-      if (back) { actGroup.addLayer(L.circleMarker(ll, { pane: 'activity', radius: r, stroke: false, fillColor: ACOL[k], fillOpacity: back === 1 ? 0.3 : 0.13, interactive: false })); continue; }
-      if (nw) actGroup.addLayer(L.circleMarker(ll, { pane: 'activity', radius: r + 4.5, color: '#fff', weight: 1.6, fill: false, className: 'newground', interactive: false }));
-      const m = L.circleMarker(ll, { pane: 'activity', radius: r, color: '#070c1e', weight: 1.5, fillColor: ACOL[k], fillOpacity: 0.92 });
+      if (back) { actGroup.addLayer(L.circleMarker(ll, { pane: 'activity', radius: r, stroke: false, fillColor: ACOL[k], fillOpacity: 0.16, interactive: false })); continue; }
+      if (nw) actGroup.addLayer(L.circleMarker(ll, { pane: 'activity', radius: r + 3, color: '#fff', weight: 1.1, opacity: 0.85, fill: false, className: 'newground', interactive: false }));
+      const m = L.circleMarker(ll, { pane: 'activity', radius: r, color: 'rgba(5,8,20,.85)', weight: 1, fillColor: ACOL[k], fillOpacity: 0.88 });
       m.bindPopup(`<div class="pp"><span class="pp-actor"><i style="background:${ACOL[k]}"></i>${esc(ACTORS[k].name)}</span>
         <h4>${esc(fmtYM(U.months[i]))}: ${n} recorded event${n > 1 ? 's' : ''}</h4>
         <div class="stat"><div><b>${n}</b><span>events</span></div><div><b>${dth}</b><span>deaths (best est.)</span></div><div><b>${nw ? 'Yes' : 'No'}</b><span>new ground</span></div></div>
@@ -191,11 +191,11 @@ function renderActivity() {
 
 // ---------------------------------------------------------------- lines
 const LINE_STYLE = {
-  'fuel-block':   { color: '#ff7a4d', weight: 2.6, dashArray: '10 6', group: 'fuel' },
+  'fuel-block':   { color: '#ff7a4d', weight: 2, dashArray: '10 6', group: 'fuel' },
   'fuel-smuggle': { color: '#ff7a4d', weight: 2, dashArray: '2 8', lineCap: 'round', group: 'fuel', flow: true },
-  cattle:         { color: '#7fd18b', weight: 2.6, dashArray: '1 8', lineCap: 'round', group: 'trade', flow: true },
-  timber:         { color: '#c9a274', weight: 2.2, dashArray: '12 6', group: 'trade', flow: 'slow' },
-  convoy:         { color: '#ffffff', weight: 2.2, dashArray: '6 5', group: 'trade' },
+  cattle:         { color: '#7fd18b', weight: 2.2, dashArray: '1 8', lineCap: 'round', group: 'trade', flow: true },
+  timber:         { color: '#c9a274', weight: 1.8, dashArray: '12 6', group: 'trade', flow: 'slow' },
+  convoy:         { color: '#ffffff', weight: 1.6, dashArray: '6 5', group: 'trade' },
   'gold-export':  { color: '#f6e3a7', weight: 2.2, dashArray: '8 8', group: 'gold', flow: true },
 };
 function greatCircle([lon1, lat1], [lon2, lat2], n = 72) {
@@ -216,7 +216,7 @@ function renderLines() {
     const historic = f.until && d >= f.until;
     if (!historic && !active(f, d)) continue;
     const ll = f.gc ? greatCircle(f.gc[0], f.gc[1]) : f.path.map(([x, y]) => [y, x]);
-    const halo = L.polyline(ll, { pane: 'lines', color: st.color, opacity: historic ? 0.05 : 0.16, weight: st.weight + 7, interactive: false });
+    const halo = L.polyline(ll, { pane: 'lines', color: st.color, opacity: f.type === 'gold-export' && !historic ? 0.1 : 0, weight: st.weight + 6, interactive: false });
     const line = L.polyline(ll, { pane: 'lines', ...st, opacity: historic ? 0.35 : 0.95, interactive: false, className: st.flow && !historic ? 'flow' + (st.flow === 'slow' ? ' slow' : '') : '' });
     const hit = L.polyline(ll, { pane: 'lines', color: '#000', opacity: 0, weight: 16 });
     hit.bindPopup(popupHTML(f, historic ? 'Historic route' : null), { maxWidth: 330 });
@@ -252,10 +252,11 @@ function renderPoints() {
   for (const f of POINTS) {
     if (!state.show[PT_GROUP[f.type]] || !active(f, d)) continue;
     const c = f.actor ? ACTORS[f.actor].color : '#f6d77a', ll = [f.at[1], f.at[0]], ring = RING[f.type] || c;
-    if (f.r) ptGroup.addLayer(L.circle(ll, { radius: f.r * 1000, pane: 'lines', color: ring, weight: 1.2, dashArray: '3 5', fillColor: ring, fillOpacity: 0.06 }).bindPopup(popupHTML(f), { maxWidth: 330 }));
+    if (f.r) ptGroup.addLayer(L.circle(ll, { radius: f.r * 1000, pane: 'lines', color: ring, weight: 1, opacity: 0.6, dashArray: '2 5', fillColor: ring, fillOpacity: 0.03 }).bindPopup(popupHTML(f), { maxWidth: 330 }));
     if (f.ring) continue;
-    const small = ['base', 'town', 'base-out'].includes(f.type), sz = small ? 22 : 26;
-    const m = L.marker(ll, { icon: L.divIcon({ className: 'mk', html: badge(f.type, c, sz), iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] }), riseOnHover: true, title: f.name });
+    const small = ['base', 'town', 'base-out'].includes(f.type), plain = f.type === 'base' || f.type === 'town', sz = plain ? 12 : small ? 18 : 22;
+    const html = plain ? `<span class="pdot${f.type === 'town' ? ' besieged' : ''}" style="--c:${c}"></span>` : badge(f.type, c, sz);
+    const m = L.marker(ll, { icon: L.divIcon({ className: 'mk', html, iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2] }), riseOnHover: true, title: f.name });
     m.bindPopup(popupHTML(f), { maxWidth: 330 });
     m.bindTooltip(esc(f.name), { direction: 'right', offset: [12, 0], className: small ? 'lbl pt' : 'lbl hover', opacity: 1, permanent: small });
     ptGroup.addLayer(m);
@@ -276,7 +277,7 @@ function renderPhotos() {
   if (!state.show.photos) return;
   for (const p of PHOTOS) {
     if (!p.at) continue;
-    const m = L.marker([p.at[1], p.at[0]], { icon: L.divIcon({ className: '', html: `<div class="ph"><img src="photos/${p.key}.jpg" alt=""></div>`, iconSize: [36, 36], iconAnchor: [18, 18] }), title: p.title, zIndexOffset: 500 });
+    const m = L.marker([p.at[1], p.at[0]], { icon: L.divIcon({ className: '', html: `<div class="ph"><img src="photos/${p.key}.jpg" alt=""></div>`, iconSize: [28, 28], iconAnchor: [14, 14] }), title: p.title, zIndexOffset: 500 });
     m.bindPopup(photoPopup(p), { maxWidth: 330 });
     photoMarkers[p.key] = m; photoGroup.addLayer(m);
   }
@@ -301,13 +302,13 @@ $('gallery').addEventListener('click', (e) => {
 // ---------------------------------------------------------------- declutter by zoom
 function declutter() {
   const z = map.getZoom();
-  document.querySelectorAll('.leaflet-tooltip.pt').forEach((t) => { t.style.display = z >= 6.25 ? '' : 'none'; });
-  document.querySelectorAll('.zl').forEach((t) => { t.style.display = z >= 5.75 && z <= 8 ? '' : 'none'; });
+  document.querySelectorAll('.leaflet-tooltip.pt').forEach((t) => { t.style.display = z >= 7 ? '' : 'none'; });
+  document.querySelectorAll('.zl').forEach((t) => { t.style.display = z >= 6.25 && z <= 8 ? '' : 'none'; });
   map.getPane('zones').style.opacity = z < 7 ? 1 : z < 9 ? 0.45 : 0.12;
   map.getPane('activity').style.opacity = z < 9 ? 1 : 0.35;
   map.getPane('lines').style.opacity = z < 10 ? 1 : 0.35;
   if (state.show.gold) (z <= 4.75 ? map.addLayer(lineGroups.gold) : map.removeLayer(lineGroups.gold));
-  if (state.show.photos) (z >= 4.75 ? map.addLayer(photoGroup) : map.removeLayer(photoGroup));
+  if (state.show.photos) (z >= 6 ? map.addLayer(photoGroup) : map.removeLayer(photoGroup));
   document.querySelectorAll('.lbl.country').forEach((t) => { t.style.display = z >= 3.75 && z <= 8 ? '' : 'none'; });
   document.querySelectorAll('.lbl.capital').forEach((t) => { t.style.display = z >= 4.5 ? '' : 'none'; });
   map.getPane('markerPane').style.display = z >= 4.5 ? '' : 'none';
@@ -429,11 +430,9 @@ function syncImgUI() {
   $('dateSec').hidden = !dated; $('swipeToggle').checked = state.swipe;
   $('detectBtn').hidden = !dated;
 }
-function togglePanel(open) { const p = $('imgPanel'), o = open === undefined ? p.hidden : open; p.hidden = !o; $('imgBtn').setAttribute('aria-expanded', o); }
-$('imgBtn').addEventListener('click', (e) => { e.stopPropagation(); togglePanel(); });
-$('dateChip').addEventListener('click', (e) => { e.stopPropagation(); togglePanel(true); $('dateL').focus(); });
-$('imgPanel').addEventListener('click', (e) => e.stopPropagation());
-document.addEventListener('click', () => togglePanel(false));
+function showLayersTab(focusDates) { openTab('layers'); const el = focusDates ? $('dateSec') : $('layerList'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); if (focusDates) $('dateL').focus(); }
+$('imgBtn').addEventListener('click', () => showLayersTab(false));
+$('dateChip').addEventListener('click', () => showLayersTab(true));
 $('layerList').addEventListener('change', (e) => {
   const was = IMG[state.layer].dated; state.layer = e.target.value;
   if (IMG[state.layer].dated && !was) state.swipe = true;   // dated imagery: start in compare mode
@@ -446,31 +445,42 @@ document.querySelectorAll('.date-pick button').forEach((b) => b.addEventListener
   const k = b.dataset.side, t = new Date(state[k] + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + (+b.dataset.d));
   state[k] = t.toISOString().slice(0, 10); renderImagery();
 }));
-$('tone').addEventListener('click', (e) => { const b = e.target.closest('[data-tone]'); if (b) { state.tone = b.dataset.tone; applyTone(); } });
+$('bwToggle').addEventListener('change', (e) => { state.bw = e.target.checked; applyTone(); });
 
 // ---------------------------------------------------------------- sidebar
 $('kpis').innerHTML = KPIS.map((k) => `<a class="kpi" href="${S[k.s].u}" target="_blank" rel="noopener" title="${esc(k.l)} (source)"><b>${esc(k.v)}</b><span>${esc(k.s_ || k.short)}</span></a>`).join('');
-const TOGGLES = [
-  ['activity', 'Monthly activity', 'UCDP events'], ['zones', 'Assessed control', 'Nov 2026 sketch'], ['tax', 'Where taxation happens', 'gold · cattle · fuel'],
-  ['fuel', 'Fuel blockade & smuggling', 'corridors'], ['trade', 'Cattle, timber & convoys', 'corridors'], ['bases', 'Bases, towns & events', 'state · Russia'],
-  ['gold', 'Gold export routes', 'zoom out'], ['photos', 'Photographs', 'Commons'], ['callouts', 'Tour callouts', ''], ['labels', 'Borders & place names', ''],
+const lineSw = (t) => { const st = LINE_STYLE[t]; return `<svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="${st.color}" stroke-width="2" stroke-dasharray="${st.dashArray || ''}" stroke-linecap="round"/></svg>`; };
+const dot = (c, r = 5, ring) => `<svg width="14" height="14"><circle cx="7" cy="7" r="${r}" fill="${c}" ${ring ? 'stroke="#fff" stroke-width="1.2"' : ''}/></svg>`;
+const ACTORLEG = Object.entries(ACTORS).map(([k, a]) => `<button class="lg-item actorbtn" data-org="${{ JNIM: 'aq', FLA: 'aq', ISSP: 'is', STATE: 'state' }[k]}" title="How this group is organised">${dot(a.color)}${esc(a.name.split(' (')[0])}</button>`).join('');
+const CARDS = [
+  { k: 'activity', name: 'Monthly activity', note: 'Clashes & attacks per 0.5° cell (UCDP)',
+    leg: `${ACTORLEG}<span class="lg-item"><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="none" stroke="#fff" stroke-width="1.2"/></svg>New ground</span><span class="lg-item fine">Size = number of events · faint = last month</span>` },
+  { k: 'zones', name: 'Assessed control', note: 'Analyst sketch, Nov 2026 · 0.25° grid',
+    leg: `<span class="lg-item"><span class="sw lvl-control"></span>Control</span><span class="lg-item"><span class="sw lvl-influence"></span>Influence</span><span class="lg-item"><span class="sw lvl-contested"></span>Contested</span><span class="lg-item fine">Colour = group (see Monthly activity)</span>` },
+  { k: 'tax', name: 'Taxation', note: 'Where JNIM taxes gold, cattle and fuel',
+    leg: ['tax-gold', 'tax-cattle', 'tax-fuel'].map((t, i) => `<span class="lg-item">${badge(t, '#fff', 18)}${['Gold', 'Cattle', 'Fuel'][i]}</span>`).join('') + '<span class="lg-item fine">Dotted ring = approximate area</span>' },
+  { k: 'fuel', name: 'Fuel corridors', note: 'Blockade axes and smuggling routes',
+    leg: `<span class="lg-item">${lineSw('fuel-block')}Blockaded axis</span><span class="lg-item">${lineSw('fuel-smuggle')}Smuggling</span>` },
+  { k: 'trade', name: 'Cattle, timber & markets', note: 'Trade routes and laundering markets',
+    leg: `<span class="lg-item">${lineSw('cattle')}Cattle (inferred)</span><span class="lg-item">${lineSw('timber')}Rosewood</span><span class="lg-item">${lineSw('convoy')}Convoy route</span><span class="lg-item">${badge('market', '#fff', 18)}Market</span>` },
+  { k: 'bases', name: 'State & Russian sites', note: 'Towns, bases, refinery, key events',
+    leg: `<span class="lg-item">${dot(ACTORS.STATE.color, 4.5, true)}Held town / base</span><span class="lg-item">${badge('base-out', ACTORS.STATE.color, 18)}Abandoned 2026</span><span class="lg-item">${badge('refinery', '#fff', 18)}Refinery</span><span class="lg-item">${badge('event', '#fff', 18)}Event</span>` },
+  { k: 'gold', name: 'Gold export routes', note: 'Customs records · visible when zoomed out', leg: `<span class="lg-item">${lineSw('gold-export')}Shipments (Sayari)</span>` },
+  { k: 'photos', name: 'Photographs', note: 'Wikimedia Commons · when zoomed in', leg: '' },
+  { k: 'labels', name: 'Borders & place names', note: '', leg: '' },
+  { k: 'callouts', name: 'Tour callouts', note: '', leg: '' },
 ];
-$('toggles').innerHTML = TOGGLES.map(([k, l, s]) => `<label class="toggle"><input type="checkbox" data-k="${k}" ${state.show[k] ? 'checked' : ''}>${esc(l)}<small>${esc(s)}</small></label>`).join('');
-$('toggles').addEventListener('change', (e) => {
-  const k = e.target.dataset.k; state.show[k] = e.target.checked;
+$('layerCards').innerHTML = CARDS.map((c) => `<div class="lcard${state.show[c.k] ? ' on' : ''}" data-card="${c.k}">
+  <label class="lc-head"><span class="lc-txt"><b>${esc(c.name)}</b>${c.note ? `<small>${esc(c.note)}</small>` : ''}</span><span class="mini-switch"><input type="checkbox" data-k="${c.k}" ${state.show[c.k] ? 'checked' : ''}><i></i></span></label>
+  ${c.leg ? `<div class="lc-leg">${c.leg}</div>` : ''}</div>`).join('');
+$('layerCards').addEventListener('change', (e) => {
+  const k = e.target.dataset.k; if (!k) return; state.show[k] = e.target.checked;
+  e.target.closest('.lcard').classList.toggle('on', state.show[k]);
   if (k === 'labels') { [refLabels, borders].forEach((l) => (state.show.labels ? l.addTo(map) : map.removeLayer(l))); return; }
   if (k === 'callouts') return renderCallouts();
-  if (k === 'photos') return renderPhotos();
+  if (k === 'photos') { renderPhotos(); return declutter(); }
   setMonth(state.mi);
 });
-$('legendActors').innerHTML = Object.entries(ACTORS).map(([k, a]) =>
-  `<li><button class="actorbtn" data-org="${{ JNIM: 'aq', FLA: 'aq', ISSP: 'is', STATE: 'state' }[k]}" title="How this group is organised"><span class="sw" style="background:${a.color};${k === 'FLA' ? 'box-shadow:inset 0 0 0 1.5px #fff' : ''}"></span>${esc(a.name)} <i>structure →</i></button></li>`).join('');
-const MARKS = [['tax-gold', 'Gold taxed: zakat on miners'], ['tax-cattle', 'Cattle taken as zakat'], ['tax-fuel', 'Fuel interdiction or smuggling'], ['market', 'Laundering market'],
-  ['timber', 'Rosewood (kosso) source'], ['refinery', 'Refinery / state gold'], ['base', 'State-held base or town'], ['town', 'Besieged state town'], ['base-out', 'Post abandoned in 2026'], ['event', 'Key event']];
-$('legendMarks').innerHTML = MARKS.map(([t, l]) => `<li><span class="ico">${badge(t, ACTORS.STATE.color, 24)}</span>${esc(l)}</li>`).join('') +
-  `<li><span class="ico"><span class="ph" style="width:24px;height:24px;border-width:1.5px"><img src="photos/cattle.jpg" alt=""></span></span>Photograph (click to open)</li>` +
-  Object.entries({ 'fuel-block': 'Fuel axis under blockade', 'fuel-smuggle': 'Fuel smuggling (moves toward JNIM)', cattle: 'Cattle corridor (inferred)', timber: 'Rosewood export route', convoy: 'Convoy route', 'gold-export': 'Gold exports (customs records)' })
-    .map(([t, l]) => { const s = LINE_STYLE[t]; return `<li><span class="ico"><svg width="30" height="8"><line x1="1" y1="4" x2="29" y2="4" stroke="${s.color}" stroke-width="${s.weight}" stroke-dasharray="${s.dashArray || ''}" stroke-linecap="${s.lineCap || 'butt'}"/></svg></span>${esc(l)}</li>`; }).join('');
 $('sourceList').innerHTML = Object.values(S).map((s) => `<li><a href="${s.u}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join('');
 document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
   document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('active', x === t));
@@ -485,7 +495,6 @@ function goTo(i) {
   const s = TOUR[state.step];
   map.closePopup();
   state.layer = s.imagery; state.swipe = !!s.swipe; if (s.L) state.L = s.L; if (s.R) state.R = s.R; state.ratio = 0.5;
-  state.tone = s.tone || 'midnight';
   renderImagery(); fit(s.bounds);
   callouts = s.callouts || []; renderCallouts();
   $('stepCount').textContent = `${String(state.step + 1).padStart(2, '0')} / ${String(TOUR.length).padStart(2, '0')}`;
@@ -516,7 +525,7 @@ $('helpClose').addEventListener('click', closeHelp);
 $('helpGo').addEventListener('click', () => { closeHelp(); goTo(0); });
 help.addEventListener('click', (e) => { if (e.target === help) closeHelp(); });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { togglePanel(false); if (!help.hidden) closeHelp(); $('lightbox').hidden = true; $('orgModal').hidden = true; }
+  if (e.key === 'Escape') { if (!help.hidden) closeHelp(); $('lightbox').hidden = true; $('orgModal').hidden = true; }
   if (e.target.matches('input, select, textarea, #chart')) return;
   if (e.key === 'ArrowRight' && e.altKey) goTo(state.step + 1);
   if (e.key === 'ArrowLeft' && e.altKey) goTo(state.step - 1);
@@ -545,7 +554,7 @@ function openTab(name) {
 }
 function showRQ(id) {
   const q = RQ[id], v = q.view; stopPlay(); map.closePopup();
-  state.layer = v.imagery || 'ESRI'; state.swipe = !!v.swipe; if (v.L) state.L = v.L; if (v.R) state.R = v.R; state.tone = v.tone || 'midnight';
+  state.layer = v.imagery || 'ESRI'; state.swipe = !!v.swipe; if (v.L) state.L = v.L; if (v.R) state.R = v.R;
   renderImagery(); fit(v.bounds); setMonth(v.month || '2026-10');
   callouts = q.findings.flatMap((f) => f.ids).map((i) => [...POINTS, ...LINES].find((x) => x.id === i)).filter((x) => x && (x.at || x.path))
     .slice(0, 4).map((x) => ({ at: x.at || x.path[Math.floor(x.path.length / 2)], t: id + ' evidence', d: x.name }));
@@ -647,7 +656,7 @@ $('changeClose').addEventListener('click', () => { $('changeCard').hidden = true
 // ---------------------------------------------------------------- shareable views
 function viewHash() {
   const c = map.getCenter();
-  return '#' + new URLSearchParams({ v: `${c.lat.toFixed(3)},${c.lng.toFixed(3)},${map.getZoom().toFixed(2)}`, m: ym(), img: state.layer, t: state.tone, L: state.L, R: state.R, sw: state.swipe ? 1 : 0 }).toString();
+  return '#' + new URLSearchParams({ v: `${c.lat.toFixed(3)},${c.lng.toFixed(3)},${map.getZoom().toFixed(2)}`, m: ym(), img: state.layer, bw: state.bw ? 1 : 0, L: state.L, R: state.R, sw: state.swipe ? 1 : 0 }).toString();
 }
 $('shareBtn').addEventListener('click', () => {
   const url = location.href.split('#')[0] + viewHash();
@@ -658,7 +667,7 @@ $('shareBtn').addEventListener('click', () => {
 function applyHash() {
   const h = new URLSearchParams(location.hash.slice(1)); if (!h.get('v')) return false;
   const [lat, lng, z] = h.get('v').split(',').map(Number);
-  state.layer = IMG[h.get('img')] ? h.get('img') : state.layer; state.tone = h.get('t') || state.tone; state.L = h.get('L') || state.L; state.R = h.get('R') || state.R; state.swipe = h.get('sw') === '1';
+  state.layer = IMG[h.get('img')] ? h.get('img') : state.layer; state.bw = h.get('bw') === '1'; state.L = h.get('L') || state.L; state.R = h.get('R') || state.R; state.swipe = h.get('sw') === '1';
   renderImagery(); map.setView([lat, lng], z); if (h.get('m')) setMonth(h.get('m'));
   return true;
 }

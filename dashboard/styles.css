@@ -107,7 +107,7 @@ h1 { font-size: 40px; font-weight: 800; letter-spacing: -.045em; line-height: .9
 .legend b { color: var(--text); font-weight: 600; }
 .levels b { min-width: 72px; }
 .sw { width: 24px; height: 14px; border-radius: 4px; flex: none; }
-.lvl-control { background: rgba(210,142,5,.42); box-shadow: inset 0 0 0 1.5px #d28e05; }
+.lvl-control { background: rgba(210,142,5,.32); box-shadow: inset 0 0 0 1.4px #d28e05; }
 .lvl-influence { background: rgba(210,142,5,.14); box-shadow: inset 0 0 0 1.5px rgba(210,142,5,.7); }
 .lvl-contested { background: repeating-linear-gradient(45deg, rgba(210,142,5,.65) 0 3px, rgba(226,77,139,.65) 3px 6px); }
 .ico { width: 34px; display: inline-flex; justify-content: center; flex: none; }
@@ -214,7 +214,7 @@ input[type=date]::-webkit-calendar-picker-indicator { filter: invert(.85); }
 .lbl.zone { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
 .mk { display: flex; align-items: center; justify-content: center; }
 .mk svg { filter: drop-shadow(0 2px 4px rgba(0,0,0,.7)); }
-.ph { width: 36px; height: 36px; border-radius: 50%; border: 2px solid #fff; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.6); transition: transform .2s; background: #000; }
+.ph { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #fff; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.6); transition: transform .2s; background: #000; }
 .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ph:hover { transform: scale(1.25); }
 .leaflet-zones-pane, .leaflet-lines-pane { transition: opacity .3s; }
@@ -501,3 +501,39 @@ path.newground { animation: ng 1.8s ease-out infinite; transform-box: fill-box; 
 .lklist a:hover { border-color: rgba(255,255,255,.55); text-decoration: none; }
 .lklist b { font-weight: 600; } .lklist b::after { content: " ↗"; color: var(--text-3); }
 .lklist small { display: none; }
+
+/* ---------- calmer symbology ---------- */
+.pdot { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px #fff, 0 1px 4px rgba(0,0,0,.6); margin: 1px; }
+.pdot.besieged { background: #fff; box-shadow: 0 0 0 2px var(--c), 0 1px 4px rgba(0,0,0,.6); }
+.callout .bubble { background: rgba(8,12,28,.94); color: #fff; border: 1px solid rgba(255,255,255,.25); padding: 6px 10px; border-radius: 10px; font-size: 12px; max-width: 210px; backdrop-filter: blur(8px); }
+.callout .bubble b { font-size: 12.5px; color: #fff; }
+.callout .stem { background: rgba(255,255,255,.6); height: 16px; width: 1px; }
+.callout .dot { width: 8px; height: 8px; box-shadow: 0 0 0 3px rgba(143,216,245,.3); }
+.lbl { font-size: 11px; font-weight: 600; }
+
+/* ---------- standardized layers tab ---------- */
+.lsec { padding: 2px 0 14px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+.lsec:last-of-type { border-bottom: 0; }
+.lsec h3 { display: flex; align-items: center; justify-content: space-between; }
+.lsec[hidden] { display: none; }
+.lsec .tb-dates { display: grid; gap: 6px; }
+.lsec .date-pick input { flex: 1; }
+.lsec .tag { min-width: 58px; text-align: center; }
+.layercards { display: grid; gap: 6px; }
+.lcard { border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; background: rgba(255,255,255,.02); transition: border-color .2s, background .2s; }
+.lcard.on { border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.045); }
+.lc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
+.lc-txt b { display: block; font-size: 13px; font-weight: 600; }
+.lc-txt small { color: var(--text-3); font-size: 11px; }
+.lc-leg { display: none; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.lcard.on .lc-leg { display: flex; }
+.lg-item { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--text-2); background: none; border: 0; padding: 0; }
+.lg-item.fine { color: var(--text-3); flex-basis: 100%; }
+.lg-item.actorbtn { cursor: pointer; } .lg-item.actorbtn:hover { color: #fff; }
+.lg-item svg { flex: none; }
+
+.tb-bw { padding: 0 10px; color: var(--text-2); }
+
+.sitepin { display: block; width: 12px; height: 12px; margin: 2px; transform: rotate(45deg); background: var(--c); border: 1.5px solid #05060c; box-shadow: 0 0 0 1.5px var(--c), 0 2px 6px rgba(0,0,0,.6); }
+.dcard .ctx { font-size: 12.5px; color: #d9deea; background: rgba(255,255,255,.04); border-left: 2px solid var(--ice); padding: 8px 10px; border-radius: 0 8px 8px 0; margin: 8px 0 4px; }
+.ctxsrc { padding-left: 16px; margin: 0 0 6px; font-size: 11px; }
