@@ -48,7 +48,7 @@ const EXTRA = {
     fig: () => chain([['Mine, herd, fuel stop', 'documented', 'cash, zakat, goods'], ['Local trader', 'documented', 'cash, mobile money'], ['Exporter', 'reported', 'banks, hawala'], ['Hub: Entebbe, Dubai, Istanbul', 'documented', 'customs records'], ['Settlement in stablecoins (USDT)', 'reported', 'DMCC–Tether pilot, 2026'], ['Exchange cash-out (KYC)', 'none', 'no Sahel case public']],
       `<b>Figure 7.</b> Where conversion to crypto could happen. Solid = documented for Sahel commodities; striped = reported in the wider trade; hollow = no public evidence.${cite('itiJNIM', 'dmccTether', 'ofacSDN')}`) },
 };
-const TITLES = { RQ1: '3.1', RQ2: '3.2', RQ3: '3.3', RQ4: '3.4', RQ5: '3.5', RQ6: '3.6' };
+const TITLES = { RQ1: '4.1', RQ2: '4.2', RQ3: '4.3', RQ4: '4.4', RQ5: '4.5', RQ6: '4.6' };
 $('rqSections').innerHTML = RESEARCH.questions.map((q) => {
   const x = EXTRA[q.id], v = { ...q.view, layers: x.layers, goods: x.goods };
   return `<section id="${q.id.toLowerCase()}" class="rqsec" data-view='${JSON.stringify(v)}'>
@@ -184,6 +184,7 @@ let ticking = false;
 window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; pickSection(); }); } }, { passive: true });
 window.addEventListener('scroll', () => { const h = document.documentElement; $('progress').style.width = (100 * h.scrollTop / (h.scrollHeight - h.clientHeight)) + '%'; }, { passive: true });
 
+if (window.ORG && window.renderOrg) $('orgFigs').innerHTML = window.ORG.diagrams.map((dg, i) => `<figure class="fig orgfig"><figcaption><b>Figure ${8 + i}.</b></figcaption>${window.renderOrg(dg, { S, cite: (keys) => cite(...keys) })}</figure>`).join('');
 activityChart(); mirrorChart(); numberCitations();
 window.addEventListener('resize', () => { activityChart(); });
 pickSection();

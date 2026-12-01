@@ -53,6 +53,8 @@
 
     <section class="panel" id="panel-research">
       <p class="lead-q" id="leadQ"></p>
+      <h3>Who’s who</h3>
+      <div class="orgbtns" id="orgBtns"></div>
       <div id="rqList"></div>
       <a class="pill guide-link" href="guide.html">Read the full research guide →</a>
     </section>
@@ -197,6 +199,13 @@
   </div>
 </div>
 
+<div class="modal" id="orgModal" hidden>
+  <div class="modal-card wide" role="dialog" aria-modal="true" aria-label="Organisation diagram">
+    <button class="icon-btn close" id="orgClose" aria-label="Close">×</button>
+    <div id="orgBody"></div>
+  </div>
+</div>
+
 <div class="lightbox" id="lightbox" hidden>
   <figure>
     <button class="icon-btn close" id="lbClose" aria-label="Close">×</button>
@@ -209,6 +218,8 @@
 <script src="data.js"></script>
 <script src="ucdp.js"></script>
 <script src="entities.js"></script>
+<script src="org.js"></script>
+<script src="orgviz.js"></script>
 <script src="borders.js"></script>
 <script src="tour.js"></script>
 <script src="app.js"></script>

@@ -1,0 +1,592 @@
+{
+ "_note": "Organisation diagrams. Coordinates are in a 1000-unit-wide viewBox. Edge types: command (hierarchy/allegiance), alliance, money_documented, money_reported, money_disputed, revenue, revenue_reported, none (claimed elsewhere but not supported by our sources).",
+ "diagrams": [
+  {
+   "id": "aq",
+   "title": "JNIM and the al-Qaeda network",
+   "height": 620,
+   "lede": "JNIM is a coalition that pledged allegiance to al-Qaeda through AQIM. Money is reported to move up the chain, from the Sahel to the wider network, the reverse of the usual franchise model.",
+   "nodes": [
+    {
+     "id": "core",
+     "x": 70,
+     "y": 20,
+     "w": 320,
+     "h": 74,
+     "tone": "aq",
+     "label": "al-Qaeda core",
+     "sub": "Saif al-Adel, de facto leader (UN)",
+     "src": [
+      "apSaif"
+     ]
+    },
+    {
+     "id": "aqap",
+     "x": 610,
+     "y": 20,
+     "w": 320,
+     "h": 74,
+     "tone": "aq",
+     "label": "AQAP",
+     "sub": "Yemen affiliate"
+    },
+    {
+     "id": "aqim",
+     "x": 300,
+     "y": 160,
+     "w": 300,
+     "h": 74,
+     "tone": "aq",
+     "label": "AQIM",
+     "sub": "North Africa affiliate"
+    },
+    {
+     "id": "fla",
+     "x": 730,
+     "y": 160,
+     "w": 240,
+     "h": 74,
+     "tone": "fla",
+     "label": "FLA",
+     "sub": "Tuareg separatists · formed Nov 2024",
+     "src": [
+      "flaSW"
+     ]
+    },
+    {
+     "id": "jnim",
+     "x": 40,
+     "y": 300,
+     "w": 920,
+     "h": 130,
+     "tone": "aqgroup",
+     "label": "JNIM coalition (2017)",
+     "sub": "Leader Iyad ag Ghali · both he and Amadou Kouffa are OFAC-designated",
+     "src": [
+      "jnimOrigins",
+      "ofacSDN"
+     ],
+     "children": [
+      "Ansar Dine",
+      "Katiba Macina",
+      "al-Mourabitoun",
+      "AQIM Sahara branch"
+     ]
+    },
+    {
+     "id": "r-gold",
+     "x": 20,
+     "y": 520,
+     "w": 172,
+     "h": 64,
+     "tone": "rev",
+     "label": "Gold",
+     "sub": "zakat on miners"
+    },
+    {
+     "id": "r-cattle",
+     "x": 212,
+     "y": 520,
+     "w": 172,
+     "h": 64,
+     "tone": "rev",
+     "label": "Cattle",
+     "sub": "zakat & theft"
+    },
+    {
+     "id": "r-fuel",
+     "x": 404,
+     "y": 520,
+     "w": 172,
+     "h": 64,
+     "tone": "rev",
+     "label": "Fuel",
+     "sub": "taxes & blockade"
+    },
+    {
+     "id": "r-ransom",
+     "x": 596,
+     "y": 520,
+     "w": 172,
+     "h": 64,
+     "tone": "rev",
+     "label": "Kidnap ransom",
+     "sub": "~$50m case (UN)"
+    },
+    {
+     "id": "r-wood",
+     "x": 788,
+     "y": 520,
+     "w": 192,
+     "h": 64,
+     "tone": "revnone",
+     "label": "Rosewood",
+     "sub": "not linked to JNIM"
+    }
+   ],
+   "edges": [
+    {
+     "from": "jnim",
+     "to": "aqim",
+     "type": "command",
+     "label": "allegiance",
+     "dx": -150
+    },
+    {
+     "from": "aqim",
+     "to": "core",
+     "type": "command",
+     "dx": -40
+    },
+    {
+     "from": "jnim",
+     "to": "aqim",
+     "type": "money_reported",
+     "dx": -60,
+     "label": "ransom share",
+     "src": [
+      "ransom"
+     ]
+    },
+    {
+     "from": "jnim",
+     "to": "core",
+     "type": "money_reported",
+     "dx": -330,
+     "src": [
+      "unMT38",
+      "ransom"
+     ]
+    },
+    {
+     "from": "jnim",
+     "to": "aqap",
+     "type": "money_reported",
+     "dx": 140,
+     "src": [
+      "ransom"
+     ]
+    },
+    {
+     "from": "fla",
+     "to": "jnim",
+     "type": "alliance",
+     "label": "joint offensive, Apr 2026",
+     "src": [
+      "offensives",
+      "flaSW"
+     ]
+    },
+    {
+     "from": "r-gold",
+     "to": "jnim",
+     "type": "revenue",
+     "src": [
+      "jied",
+      "gitocJNIM"
+     ]
+    },
+    {
+     "from": "r-cattle",
+     "to": "jnim",
+     "type": "revenue",
+     "src": [
+      "gitocJNIM"
+     ]
+    },
+    {
+     "from": "r-fuel",
+     "to": "jnim",
+     "type": "revenue",
+     "src": [
+      "unNewsFuel",
+      "blockadeWiki"
+     ]
+    },
+    {
+     "from": "r-ransom",
+     "to": "jnim",
+     "type": "revenue",
+     "src": [
+      "unMT38"
+     ]
+    },
+    {
+     "from": "r-wood",
+     "to": "jnim",
+     "type": "none",
+     "label": "no source links rosewood to JNIM",
+     "src": [
+      "eia"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "is",
+   "title": "The Islamic State chain into the Sahel",
+   "height": 640,
+   "lede": "ISSP sits at the end of a managed chain: Islamic State’s core runs its affiliates through a General Directorate of Provinces, whose regional al-Furqan office collects from ISWAP in Nigeria and redistributes to the Sahel. Money tends to flow down and sideways.",
+   "nodes": [
+    {
+     "id": "iscore",
+     "x": 330,
+     "y": 20,
+     "w": 340,
+     "h": 70,
+     "tone": "is",
+     "label": "Islamic State core",
+     "sub": "Syria / Iraq"
+    },
+    {
+     "id": "gdp",
+     "x": 290,
+     "y": 135,
+     "w": 420,
+     "h": 74,
+     "tone": "is",
+     "label": "General Directorate of Provinces",
+     "sub": "manages affiliates · head al-Minuki killed 16 May 2026",
+     "src": [
+      "stateGDP",
+      "isWAfin26"
+     ]
+    },
+    {
+     "id": "furqan",
+     "x": 290,
+     "y": 255,
+     "w": 420,
+     "h": 74,
+     "tone": "is",
+     "label": "Maktab al-Furqan",
+     "sub": "West Africa & Sahel office · likely Nigeria-based",
+     "src": [
+      "gnetIS",
+      "stateGDP"
+     ]
+    },
+    {
+     "id": "fx",
+     "x": 20,
+     "y": 255,
+     "w": 230,
+     "h": 74,
+     "tone": "rev",
+     "label": "Nigerian exchange firms",
+     "sub": "3 designated by OFAC, Jun 2026",
+     "src": [
+      "isWAfin26"
+     ]
+    },
+    {
+     "id": "iswap",
+     "x": 40,
+     "y": 400,
+     "w": 340,
+     "h": 74,
+     "tone": "is",
+     "label": "ISWAP",
+     "sub": "Lake Chad basin · the richer branch"
+    },
+    {
+     "id": "issp",
+     "x": 620,
+     "y": 400,
+     "w": 340,
+     "h": 74,
+     "tone": "is",
+     "label": "IS Sahel Province (ISSP)",
+     "sub": "Ménaka · Tillabéri · Oudalan",
+     "src": [
+      "soufan",
+      "sahelwatch"
+     ]
+    },
+    {
+     "id": "r-iswap",
+     "x": 40,
+     "y": 540,
+     "w": 340,
+     "h": 64,
+     "tone": "rev",
+     "label": "Taxation, smuggling, natural resources",
+     "sub": "moved by hawala & online remittance"
+    },
+    {
+     "id": "r-arms",
+     "x": 560,
+     "y": 540,
+     "w": 200,
+     "h": 64,
+     "tone": "rev",
+     "label": "Weapons",
+     "sub": "southern Libya networks"
+    },
+    {
+     "id": "r-local",
+     "x": 780,
+     "y": 540,
+     "w": 200,
+     "h": 64,
+     "tone": "revinf",
+     "label": "Local taxation",
+     "sub": "ISSP-specific data thin"
+    }
+   ],
+   "edges": [
+    {
+     "from": "gdp",
+     "to": "iscore",
+     "type": "command"
+    },
+    {
+     "from": "furqan",
+     "to": "gdp",
+     "type": "command"
+    },
+    {
+     "from": "iswap",
+     "to": "furqan",
+     "type": "command",
+     "dx": -60,
+     "dy": -22
+    },
+    {
+     "from": "issp",
+     "to": "furqan",
+     "type": "command",
+     "dx": -60,
+     "dy": -22
+    },
+    {
+     "from": "iswap",
+     "to": "furqan",
+     "type": "money_reported",
+     "dx": 60,
+     "label": "~50% of ISWAP funds",
+     "src": [
+      "gnetIS"
+     ],
+     "dy": 12
+    },
+    {
+     "from": "furqan",
+     "to": "issp",
+     "type": "money_reported",
+     "dx": 130,
+     "label": "redistributed to Sahel",
+     "src": [
+      "gnetIS"
+     ],
+     "dy": 12
+    },
+    {
+     "from": "fx",
+     "to": "iswap",
+     "type": "money_documented",
+     "label": "transfers",
+     "src": [
+      "isWAfin26"
+     ]
+    },
+    {
+     "from": "r-iswap",
+     "to": "iswap",
+     "type": "revenue",
+     "src": [
+      "fatf25"
+     ]
+    },
+    {
+     "from": "r-arms",
+     "to": "issp",
+     "type": "revenue",
+     "src": [
+      "cted"
+     ]
+    },
+    {
+     "from": "r-local",
+     "to": "issp",
+     "type": "revenue_reported",
+     "src": [
+      "soufan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "state",
+   "title": "The juntas and Russia’s Africa Corps",
+   "height": 600,
+   "lede": "The other side of the war economy runs through the state. The military governments hold the towns with Africa Corps and are building state-controlled gold infrastructure with Russian partners. How Russia is paid is the least documented link in this guide.",
+   "nodes": [
+    {
+     "id": "mod",
+     "x": 640,
+     "y": 20,
+     "w": 320,
+     "h": 70,
+     "tone": "state",
+     "label": "Russian Ministry of Defence",
+     "sub": "military-intelligence oversight",
+     "src": [
+      "africaCorps"
+     ]
+    },
+    {
+     "id": "ac",
+     "x": 640,
+     "y": 150,
+     "w": 320,
+     "h": 84,
+     "tone": "state",
+     "label": "Africa Corps",
+     "sub": "est. Dec 2023 · sole Russian force in Mali since Wagner left (6 Jun 2025)",
+     "src": [
+      "africaCorps"
+     ]
+    },
+    {
+     "id": "juntas",
+     "x": 40,
+     "y": 140,
+     "w": 430,
+     "h": 120,
+     "tone": "stategroup",
+     "label": "Military governments",
+     "sub": "Mali · Burkina Faso · Niger",
+     "children": [
+      "National armies",
+      "VDP militias (Burkina)"
+     ]
+    },
+    {
+     "id": "soroma",
+     "x": 40,
+     "y": 340,
+     "w": 280,
+     "h": 74,
+     "tone": "state",
+     "label": "SOROMA-SA refinery",
+     "sub": "62% Malian state · 200 t/yr",
+     "src": [
+      "biRefinery"
+     ]
+    },
+    {
+     "id": "yadran",
+     "x": 420,
+     "y": 340,
+     "w": 220,
+     "h": 74,
+     "tone": "state",
+     "label": "Yadran Group",
+     "sub": "Russian minority partner",
+     "src": [
+      "bbcRefinery"
+     ]
+    },
+    {
+     "id": "r-gold",
+     "x": 40,
+     "y": 490,
+     "w": 280,
+     "h": 64,
+     "tone": "rev",
+     "label": "Industrial & refined gold",
+     "sub": "state revenue"
+    },
+    {
+     "id": "r-wood",
+     "x": 600,
+     "y": 490,
+     "w": 180,
+     "h": 64,
+     "tone": "rev",
+     "label": "Rosewood exports",
+     "sub": "officials & traders, despite a ban"
+    },
+    {
+     "id": "r-cattle",
+     "x": 800,
+     "y": 490,
+     "w": 180,
+     "h": 64,
+     "tone": "rev",
+     "label": "Cattle theft",
+     "sub": "by VDP militias"
+    }
+   ],
+   "edges": [
+    {
+     "from": "ac",
+     "to": "mod",
+     "type": "command"
+    },
+    {
+     "from": "ac",
+     "to": "juntas",
+     "type": "alliance",
+     "label": "security partnership",
+     "src": [
+      "offensives"
+     ]
+    },
+    {
+     "from": "juntas",
+     "to": "ac",
+     "type": "money_disputed",
+     "dx": 0,
+     "label": "payment channel disputed",
+     "src": [
+      "research"
+     ]
+    },
+    {
+     "from": "soroma",
+     "to": "juntas",
+     "type": "command",
+     "label": "state stake"
+    },
+    {
+     "from": "yadran",
+     "to": "soroma",
+     "type": "alliance",
+     "src": [
+      "bbcRefinery"
+     ]
+    },
+    {
+     "from": "r-gold",
+     "to": "soroma",
+     "type": "revenue",
+     "src": [
+      "biRefinery"
+     ]
+    },
+    {
+     "from": "r-wood",
+     "to": "juntas",
+     "type": "revenue",
+     "dx": 60,
+     "src": [
+      "eia"
+     ],
+     "dy": -75
+    },
+    {
+     "from": "r-cattle",
+     "to": "juntas",
+     "type": "revenue_reported",
+     "dx": 0,
+     "src": [
+      "clingCattle"
+     ],
+     "dy": -95
+    }
+   ]
+  }
+ ]
+}

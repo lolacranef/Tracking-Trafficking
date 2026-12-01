@@ -442,7 +442,7 @@ $('toggles').addEventListener('change', (e) => {
   setMonth(state.mi);
 });
 $('legendActors').innerHTML = Object.entries(ACTORS).map(([k, a]) =>
-  `<li><span class="sw" style="background:${a.color};${k === 'FLA' ? 'box-shadow:inset 0 0 0 1.5px #fff' : ''}"></span>${esc(a.name)}</li>`).join('');
+  `<li><button class="actorbtn" data-org="${{ JNIM: 'aq', FLA: 'aq', ISSP: 'is', STATE: 'state' }[k]}" title="How this group is organised"><span class="sw" style="background:${a.color};${k === 'FLA' ? 'box-shadow:inset 0 0 0 1.5px #fff' : ''}"></span>${esc(a.name)} <i>structure →</i></button></li>`).join('');
 const MARKS = [['tax-gold', 'Gold taxed: zakat on miners'], ['tax-cattle', 'Cattle taken as zakat'], ['tax-fuel', 'Fuel interdiction or smuggling'], ['market', 'Laundering market'],
   ['timber', 'Rosewood (kosso) source'], ['refinery', 'Refinery / state gold'], ['base', 'State-held base or town'], ['town', 'Besieged state town'], ['base-out', 'Post abandoned in 2026'], ['event', 'Key event']];
 $('legendMarks').innerHTML = MARKS.map(([t, l]) => `<li><span class="ico">${badge(t, ACTORS.STATE.color, 24)}</span>${esc(l)}</li>`).join('') +
@@ -494,7 +494,7 @@ $('helpClose').addEventListener('click', closeHelp);
 $('helpGo').addEventListener('click', () => { closeHelp(); goTo(0); });
 help.addEventListener('click', (e) => { if (e.target === help) closeHelp(); });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { if (!help.hidden) closeHelp(); $('lightbox').hidden = true; }
+  if (e.key === 'Escape') { if (!help.hidden) closeHelp(); $('lightbox').hidden = true; $('orgModal').hidden = true; }
   if (e.target.matches('input, select, textarea, #chart')) return;
   if (e.key === 'ArrowRight' && e.altKey) goTo(state.step + 1);
   if (e.key === 'ArrowLeft' && e.altKey) goTo(state.step - 1);
@@ -533,6 +533,14 @@ document.addEventListener('click', (e) => {
   const c = e.target.closest('.rqchip'); if (c) { openTab('research'); const el = $('rq-' + c.dataset.rq); if (el) { el.querySelector('details').open = true; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1400); } }
   const b = e.target.closest('[data-show-rq]'); if (b) showRQ(b.dataset.showRq);
 });
+
+// ---------------------------------------------------------------- who's who (organisation diagrams)
+const ORGD = (window.ORG || { diagrams: [] }).diagrams;
+$('orgBtns').innerHTML = ORGD.map((d) => `<button class="orgbtn org-${d.id}" data-org="${d.id}"><b>${esc(d.title)}</b><small>${esc(d.lede.split('.')[0])}.</small></button>`).join('');
+function openOrg(id) { const d = ORGD.find((x) => x.id === id); if (!d || !window.renderOrg) return; $('orgBody').innerHTML = window.renderOrg(d, { S }) + `<p class="fine"><a href="guide.html#actors">Read the context in the research guide →</a></p>`; $('orgModal').hidden = false; }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-org]'); if (b) openOrg(b.dataset.org); });
+$('orgClose').addEventListener('click', () => { $('orgModal').hidden = true; });
+$('orgModal').addEventListener('click', (e) => { if (e.target.id === 'orgModal') $('orgModal').hidden = true; });
 
 // ---------------------------------------------------------------- search
 const INDEX = [

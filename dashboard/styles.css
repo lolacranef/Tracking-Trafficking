@@ -412,3 +412,33 @@ path.newground { animation: ng 1.8s ease-out infinite; transform-box: fill-box; 
 .mrow small { display: block; color: var(--text-2); font-size: 11px; }
 .mchart text { fill: var(--text-3); font-size: 9.5px; font-family: var(--sans); }
 .lg { display: inline-block; width: 9px; height: 9px; border-radius: 2px; vertical-align: -1px; }
+
+/* organisation diagrams */
+.org { background: var(--glass-2); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px 12px; }
+.org-head b { display: block; font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
+.org-head p { font-family: var(--sans) !important; font-size: 13px !important; color: var(--text-2) !important; margin: 4px 0 10px !important; line-height: 1.5 !important; }
+.orgsvg { width: 100%; height: auto; display: block; }
+.orgsvg .olabel { fill: #fff; font: 800 16px var(--sans); letter-spacing: -.01em; }
+.orgsvg .olabel.dim, .orgsvg .onode:has(.dim) .osub { fill: #8a92a6; }
+.orgsvg .osub { fill: #b6bccb; font: 400 12px var(--sans); }
+.orgsvg .ochild { fill: rgba(5,8,20,.75); stroke: rgba(255,255,255,.18); }
+.orgsvg .ochildt { fill: #e8ecf5; font: 600 12.5px var(--sans); }
+.orgsvg .olab-bg { fill: #0b1124; stroke: rgba(255,255,255,.18); }
+.orgsvg .olab { fill: #d9deea; font: 600 11px var(--sans); }
+.orgsvg .oq { fill: #ff8a65; font: 800 12px var(--sans); }
+.orgsvg .oedge { cursor: help; }
+.orgsvg .oedge:hover path:last-of-type { filter: drop-shadow(0 0 4px rgba(255,255,255,.5)); }
+.olegend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 11.5px; color: var(--text-2); font-family: var(--sans); }
+.olegend span { display: inline-flex; align-items: center; gap: 6px; }
+.osrc { display: block; font-size: 11.5px; color: var(--text-3); margin-top: 8px; font-family: var(--sans); }
+.orgbtns { display: grid; gap: 8px; margin-bottom: 12px; }
+.orgbtn { text-align: left; border: 1px solid var(--line); border-left: 3px solid; border-radius: 12px; background: var(--glass-2); padding: 9px 12px; cursor: pointer; }
+.orgbtn:hover { border-color: rgba(255,255,255,.5); }
+.orgbtn b { display: block; font-size: 13.5px; }
+.orgbtn small { color: var(--text-2); font-size: 11.5px; }
+.org-aq { border-left-color: var(--jnim); } .org-is { border-left-color: var(--issp); } .org-state { border-left-color: var(--state); }
+.modal-card.wide { max-width: 980px; width: 100%; max-height: 92vh; overflow: auto; padding: 22px; }
+.actorbtn { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--text-2); font-size: 13px; text-align: left; }
+.actorbtn i { font-style: normal; color: var(--ice); font-size: 11px; opacity: 0; transition: opacity .2s; }
+.actorbtn:hover i { opacity: 1; }
+.guide-page .orgfig figcaption { margin: 0 0 6px; }

@@ -21,7 +21,7 @@ S = {**load('data', REGION, 'sources.json'), **load('data', 'global', 'sources.j
 actors = load('data', REGION, 'actors.json')
 zones_g = load('data', REGION, 'zones.geojson'); lines_g = load('data', REGION, 'lines.geojson'); points_g = load('data', REGION, 'points.geojson')
 photos = load('data', REGION, 'photos.json'); events = load('data', REGION, 'events.json'); kpis = load('data', REGION, 'kpis.json')
-research = load('data', REGION, 'research.json'); flows = load('data', 'global', 'flows.json'); ents = load('data', 'global', 'entities.json')
+research = load('data', REGION, 'research.json'); flows = load('data', 'global', 'flows.json'); ents = load('data', 'global', 'entities.json'); org = load('data', 'global', 'org.json')
 ucdp = load('data', 'derived', 'ucdp_monthly.json')
 mirror = load('data', 'derived', 'comtrade_gold.json') if os.path.exists(J('data', 'derived', 'comtrade_gold.json')) else None
 
@@ -91,6 +91,18 @@ for e in ents['edges']:
     for k in e['src']:
         if k not in S: err(f'entity edge source {k} unknown')
 
+ETYPES = {'command', 'alliance', 'money_documented', 'money_reported', 'money_disputed', 'revenue', 'revenue_reported', 'none'}
+for dg in org['diagrams']:
+    nid = {n['id'] for n in dg['nodes']}
+    for n in dg['nodes']:
+        for k in n.get('src', []):
+            if k not in S: err(f'org {dg["id"]}/{n["id"]}: unknown source {k}')
+    for e in dg['edges']:
+        if e['from'] not in nid or e['to'] not in nid: err(f'org {dg["id"]}: edge {e["from"]}->{e["to"]} unknown node')
+        if e['type'] not in ETYPES: err(f'org {dg["id"]}: bad edge type {e["type"]}')
+        if e['type'] not in ('command',) and not e.get('src'): err(f'org {dg["id"]}: {e["from"]}->{e["to"]} ({e["type"]}) needs a source')
+        for k in e.get('src', []):
+            if k not in S: err(f'org {dg["id"]}: unknown source {k}')
 if errors:
     print('\n'.join('✗ ' + e for e in errors)); print(f'{len(errors)} problem(s)'); sys.exit(1)
 print(f'✓ valid: {len(ZONES)} zones, {len(LINES)} lines, {len(POINTS)} points, {len(flows["routes"])} routes, {len(S)} sources, {len(research["questions"])} research questions')
@@ -107,6 +119,7 @@ js('flows-data.js', 'FLOWS', {'S': S, 'C': flows['commodities'], 'H': {k: [v[0],
     'LINKS': [[l['good'], l['mechanism'], l['actor'], l['conf'], l['note'], l['src']] for l in flows['links']], 'KPIS': flows['kpis']})
 js('ucdp.js', 'UCDP', ucdp)
 js('entities.js', 'ENTITIES', ents)
+js('org.js', 'ORG', org)
 if mirror: js('mirror.js', 'MIRROR', mirror)
 
 # downloads
