@@ -90,7 +90,7 @@ function timeline() {
     s += `<line x1="${padL}" x2="${W - padR}" y1="${base}" y2="${base}" class="tl-base"/>`;
     U.totals[a].forEach((v, i) => {
       const h = v ? Math.max(1.5, (v / max) * (rowH - 4)) : 0;
-      s += `<rect x="${x(i) + 1}" y="${base - h}" width="${Math.max(1, bw - 2)}" height="${h}" rx="${Math.min(2, h / 2)}" fill="${c}" ${a === 'FLA' ? 'fill-opacity=".85"' : ''}/>`;
+      s += `<rect class="tl-bar" style="--i:${i}" x="${x(i) + 1}" y="${base - h}" width="${Math.max(1, bw - 2)}" height="${h}" rx="${Math.min(2, h / 2)}" fill="${c}" ${a === 'FLA' ? 'fill-opacity=".85"' : ''}/>`;
       s += `<rect class="tl-hit" x="${x(i)}" y="${y0}" width="${bw}" height="${rowH}" data-a="${a}" data-i="${i}"/>`;
     });
   });
@@ -206,7 +206,7 @@ function actorProfiles() {
   const spark = (a) => {
     if (!U) return ''; const v = U.totals[a], mx = Math.max(...ACT_ORDER.flatMap((b) => U.totals[b])), w = 220, h = 40;
     const pts = v.map((y, i) => `${(i / (v.length - 1) * w).toFixed(1)},${(h - 2 - y / mx * (h - 4)).toFixed(1)}`).join(' ');
-    return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-label="Monthly events involving ${esc(a)}"><polyline points="0,${h - 2} ${pts} ${w},${h - 2}" fill="${ACTORS[a].color}" fill-opacity=".14" stroke="none"/><polyline points="${pts}" fill="none" stroke="${ACTORS[a].color}" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+    return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-label="Monthly events involving ${esc(a)}"><polyline points="0,${h - 2} ${pts} ${w},${h - 2}" fill="${ACTORS[a].color}" fill-opacity=".14" stroke="none"/><polyline class="spk-line" pathLength="1" points="${pts}" fill="none" stroke="${ACTORS[a].color}" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
       <small class="sparkcap">Monthly events, ${U.months[0].slice(0, 4)}–${U.months[U.months.length - 1].slice(0, 4)} (shared scale) · ${v.reduce((p, q) => p + q, 0).toLocaleString()} total</small>`;
   };
   $('actorCards').innerHTML = ACT_ORDER.filter((a) => ACTORS[a] && ACTORS[a].profile).map((a) => {

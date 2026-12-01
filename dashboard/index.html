@@ -7,11 +7,13 @@
 <meta name="description" content="How commodity flows finance both sides of the war in the central Sahel: map, global flows, actors, research questions, report and evidence in one place.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="guide.css">
 <link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='1' y='1' width='38' height='38' rx='11' fill='%230b1430'/%3E%3Cpath d='M7 11.5C15 11.5 16 20 23 20' stroke='%23d28e05' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M7 20H23' stroke='%23338ced' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M7 28.5C15 28.5 16 20 23 20' stroke='%23e24d8b' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M23 20H33' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='20' r='4' fill='white'/%3E%3C/svg%3E">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="patterns"></defs></svg>
@@ -20,7 +22,7 @@
 <header class="site-top" id="siteTop">
   <div class="site-top-in">
     <a class="brandlock" href="#overview" aria-label="Tracking Trafficking home">
-      <span class="brandmark" aria-hidden="true"></span>
+      <svg class="brandmark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a2b66"/><stop offset="1" stop-color="#050816"/></linearGradient></defs><rect x="1" y="1" width="38" height="38" rx="11" fill="url(#bmg)" stroke="rgba(143,216,245,.5)"/><path d="M7 11.5C15 11.5 16 20 23 20" stroke="#d28e05" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M7 20H23" stroke="#338ced" stroke-width="2.6" stroke-linecap="round"/><path d="M7 28.5C15 28.5 16 20 23 20" stroke="#e24d8b" stroke-width="2.6" fill="none" stroke-linecap="round"/><path class="bm-out" d="M23 20H33" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="23" cy="20" r="3.8" fill="#fff"/><circle class="bm-pulse" cx="23" cy="20" r="3.8" fill="none" stroke="#8fd8f5"/></svg>
       <span><b>Tracking Trafficking</b><small>Sahel war economies · how commodities finance both sides</small></span>
     </a>
     <span class="banner">Research dashboard · as of 30 Nov 2026</span>
@@ -33,16 +35,24 @@
 </header>
 
 <section class="view" id="view-overview" data-view="overview">
-  <div class="wrap hero">
+  <div class="hero-shell"><div class="hero-viz" id="heroViz" aria-hidden="true"></div><div class="wrap hero">
     <p class="kicker-i">Conflict finance in the central Sahel · intelligence as of 30 November 2026</p>
     <h1 class="mega">Sahel War Economies</h1>
     <h2 class="sub">Who profits when gold, fuel, cattle and timber cross a war zone?</h2>
     <p class="dek">JNIM, al-Qaeda’s affiliate, taxes the countryside; the military governments and Russia’s Africa Corps hold the towns and the state gold trade. This dashboard follows the goods and the money between them, using satellites, customs records, conflict events, trade statistics and sanctions lists, and labels how strong the evidence is for every claim.</p>
     <div class="cta-row"><a class="pill solid" href="#map" data-tour="1">Begin the guided tour</a><a class="pill" href="#report">Read the report</a><a class="pill ghostpill" href="#flows">Follow the money worldwide</a></div>
-  </div>
+  </div></div>
   <div class="wrap">
     <div class="kpis wide" id="kpis"></div>
     <div class="kpis wide" id="fkpis"></div>
+    <section class="story-wrap">
+      <div class="sw-head"><span class="eyebrow">How it changed</span><h3 class="sw-title">Five turning points, 2023–2026</h3><p>Watch the fighting rise and fall around each turning point. The chart plays through by itself, or you can pick a moment.</p></div>
+      <div class="story" id="ovStory"></div>
+    </section>
+    <section class="gap-wrap">
+      <div class="sw-head"><span class="eyebrow">Follow the gold</span><h3 class="sw-title">The gap in the books</h3><p>What Sahel governments say they exported, compared with what their trading partners say they received. Where the two don’t match, gold left the books.</p></div>
+      <div class="gap" id="ovGap"></div>
+    </section>
     <h3 class="sec-h">The places <a class="sec-more" href="#photos">All photographs →</a></h3>
     <div class="ovphotos" id="ovPhotos"></div>
     <h3 class="sec-h">Case files <a class="sec-more" href="#cases">All eight cases →</a></h3>
@@ -501,6 +511,8 @@
 <script src="flows.js"></script>
 <script src="guide.js"></script>
 <script src="pages.js"></script>
+<script src="dots.js"></script>
+<script src="motion.js"></script>
 <script>window.ROUTER.start();</script>
 </body>
 </html>
